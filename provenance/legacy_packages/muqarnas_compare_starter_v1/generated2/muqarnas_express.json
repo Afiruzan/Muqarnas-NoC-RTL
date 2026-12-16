@@ -1,0 +1,47 @@
+{
+  "model": "Muqarnas-NoC current 4x4 RTL graph",
+  "config_hex": "0x7df7df",
+  "routers": 21,
+  "terminals": 16,
+  "router_ids": {
+    "PE_tiles": "0..15",
+    "domain_switches": "16..19",
+    "root_switch": 20
+  },
+  "pe_to_domain": {
+    "0": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "1": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "2": [
+      8,
+      9,
+      12,
+      13
+    ],
+    "3": [
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  "backbone_undirected_links": 20,
+  "enabled_lateral_undirected_links": 20,
+  "total_undirected_router_links": 40,
+  "tile_policy": "terminal-only; direct lateral transfer only if source and destination are directly connected; otherwise use hierarchy",
+  "mapping_functions": {
+    "mq_dom": "(((pe >> 2) >> 1) << 1) + ((pe & 3) >> 1)",
+    "mq_loc": "(((pe >> 2) & 1) << 1) + (pe & 1)",
+    "mq_pe": "((((d >> 1) << 1) + (l >> 1)) * 4) + ((d & 1) << 1) + (l & 1)"
+  },
+  "important_scope": "This graph is a functional topology abstraction. It does not by itself reproduce RTL buffers, arbitration timing, fixed disabled ports, 40-bit flit datapath, or full physical area/power."
+}

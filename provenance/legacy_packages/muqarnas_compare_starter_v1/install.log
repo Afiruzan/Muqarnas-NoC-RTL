@@ -1,0 +1,6 @@
+PATCH_INSTALLED
+Backups:
+/tmp/booksim_installtest2/src/networks/anynet.cpp.bak_muqarnas_20261115T180612
+/tmp/booksim_installtest2/src/networks/anynet.hpp.bak_muqarnas_20261115T180612
+/tmp/booksim_installtest2/src/main.cpp.bak_muqarnas_20261115T180612
+Next: cd <booksim-src> && make -j2

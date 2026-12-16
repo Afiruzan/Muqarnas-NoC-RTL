@@ -1,0 +1,17 @@
+config,R,S,C,K,num_ms,cycles,passed,tile,warning_count,warnings,log_file
+A,1,1,16,32,16,8576,True,"T_R=1, T_S=1, T_C=16, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_A_ms16.log
+A,1,1,16,32,32,8464,True,"T_R=1, T_S=1, T_C=16, T_K=2, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_A_ms32.log
+A,1,1,16,32,64,8408,True,"T_R=1, T_S=1, T_C=16, T_K=4, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_A_ms64.log
+A,1,1,16,32,128,4268,True,"T_R=1, T_S=1, T_C=16, T_K=8, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_A_ms128.log
+B,1,1,32,32,16,16712,True,"T_R=1, T_S=1, T_C=4, T_K=4, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_B_ms16.log
+B,1,1,32,32,32,16928,True,"T_R=1, T_S=1, T_C=32, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_B_ms32.log
+B,1,1,32,32,64,16800,True,"T_R=1, T_S=1, T_C=32, T_K=2, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_B_ms64.log
+B,1,1,32,32,128,16728,True,"T_R=1, T_S=1, T_C=32, T_K=4, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_B_ms128.log
+C,3,3,16,32,16,29920,True,"T_R=3, T_S=3, T_C=1, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_C_ms16.log
+C,3,3,16,32,32,25795,True,"T_R=3, T_S=3, T_C=1, T_K=3, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_C_ms32.log
+C,3,3,16,32,64,12850,True,"T_R=3, T_S=3, T_C=1, T_K=7, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_C_ms64.log
+C,3,3,16,32,128,12855,True,"T_R=3, T_S=3, T_C=2, T_K=7, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_C_ms128.log
+D,3,3,32,32,16,59616,True,"T_R=3, T_S=3, T_C=1, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_D_ms16.log
+D,3,3,32,32,32,51491,True,"T_R=3, T_S=3, T_C=1, T_K=3, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_D_ms32.log
+D,3,3,32,32,64,25650,True,"T_R=3, T_S=3, T_C=1, T_K=7, T_G=1, T_N=1, T_X'=1, T_Y'=1",1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/sweep_D_ms64.log
+D,3,3,32,32,128,25655,True,"T_R=3, T_S=3, T_C=2, T_K=7, T_G=1, T_N=1, T_X'=1, T_Y'=1",0,,results/sweep_D_ms128.log

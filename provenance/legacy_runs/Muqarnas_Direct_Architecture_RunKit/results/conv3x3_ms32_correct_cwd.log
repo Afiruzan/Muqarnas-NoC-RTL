@@ -1,0 +1,33 @@
+Changing layer_name to conv3x3_ms32_correct_cwd
+Changing R to 3
+Changing S to 3
+Changing C to 16
+Changing G to 1
+Changing K to 16
+Changing N to 1
+Changing X to 8
+Changing Y to 8
+Changing strides to 1
+Changing generate_tile to performance
+Changing num_ms to 32
+Changing dn_bw to 4
+Changing rn_bw to 4
+Changing rn_type to ASNETWORK
+Changing accumulation_buffer to 1
+Changing print_stats to 1
+Output Size: (X'=6, Y'=6)
+Generating a tile automatically...
+Using generator <Auto> and target <performance>
+Using mRNA as Tile Generator for CONV layer
+WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile
+Generated tile: <T_R=3, T_S=3, T_C=1, T_K=3, T_G=1, T_N=1, T_X'=1, T_Y'=1>
+Loading Tile: <T_R=3, T_S=3, T_C=1, T_K=3, T_G=1, T_N=1, T_X'=1, T_Y'=1>
+Printing stats
+Number of cycles running: 14070
+Time mem: 0
+Time lt: 0
+Time as: 0
+Time ms: 0
+Time ds: 0
+[1;32mTest passed correctly [0m
+

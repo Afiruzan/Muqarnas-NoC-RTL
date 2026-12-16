@@ -1,0 +1,32 @@
+Changing layer_name to muqarnas_conv1x1
+Changing R to 1
+Changing S to 1
+Changing C to 16
+Changing G to 1
+Changing K to 16
+Changing N to 1
+Changing X to 8
+Changing Y to 8
+Changing strides to 1
+Changing generate_tile to performance
+Changing num_ms to 16
+Changing dn_bw to 4
+Changing rn_bw to 4
+Changing rn_type to ASNETWORK
+Changing accumulation_buffer to 1
+Changing print_stats to 1
+Output Size: (X'=8, Y'=8)
+Generating a tile automatically...
+Using generator <Auto> and target <performance>
+Using mRNA as Tile Generator for CONV layer
+Generated tile: <T_R=1, T_S=1, T_C=16, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1>
+Loading Tile: <T_R=1, T_S=1, T_C=16, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1>
+Printing stats
+Number of cycles running: 4288
+Time mem: 0
+Time lt: 0
+Time as: 0
+Time ms: 0
+Time ds: 0
+[1;32mTest passed correctly [0m
+

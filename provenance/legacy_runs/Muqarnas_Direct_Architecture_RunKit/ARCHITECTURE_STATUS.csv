@@ -1,0 +1,10 @@
+Architecture,Scope,Official source/tool,Direct simulation status in this environment,Comparison track,Requirement before table entry
+Muqarnas-NoC,NoC graph+RTL,BookSim2 and local RTL,Existing graph experiments only; no DNN-layer cycle model,Network-level and layer-level integration needed,Generate layer-driven packet traces and verify routing/reconfiguration
+ReNoC,Reconfigurable NoC,DOI:10.1145/2043662.2043669,Not executed,Network-level,Faithful switch/link configuration policy and reconfiguration cost
+MAERI,Flexible DNN accelerator fabric,https://github.com/maeri-project/MAERI_bsv; https://github.com/maeri-project/MAERI_bsv_sim_framework,Not executed in current workspace,Layer-level,Original BSV/BSC flow and exact layer/config; STONNE proxy is separately labeled
+FEATHER,NEST+BIRRD accelerator,https://github.com/maeri-project/FEATHER,Not executed in current workspace,Layer-level,Official MINISA workflow and identical layer/array/buffer settings
+ROZK,Reconfigurable NoC + zero-skipping accelerator,DOI:10.1109/JSSC.2025.3604814,No executable public source established here,Layer-level,Executable model/RTL plus equal sparsity and workload
+PAC-NoC,Aggregated multicast NoC,DOI:10.1109/TVLSI.2026.3717165,No executable public source established here,Network-level with multicast semantics,Executable model with shared multicast workload and topology
+SMART/OpenSMART,Single-cycle multi-hop NoC,https://synergy.ece.gatech.edu/tools/opensmart/,Not executed; access may be required,Network-level,Faithful bypass model and link delay/setup parameters
+GARNET 2.0,NoC model in gem5,https://synergy.ece.gatech.edu/tools/garnet/,Not installed in current workspace,Network-level,gem5 build and identical traffic/configuration
+STONNE,Generic DNN accelerator simulator incl. flexible fabrics,https://github.com/stonne-simulator/stonne,Not installed in current workspace; run script provided,Layer-level,Run layers and log exact fabric, compute and bandwidth parameters

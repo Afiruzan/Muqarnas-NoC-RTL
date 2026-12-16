@@ -1,0 +1,1 @@
+architecture,implementation_or_simulator,version,workload_id,seed,compute_units,precision,input_buffer_bytes,weight_buffer_bytes,output_buffer_bytes,distribution_bw,reduction_bw,cycles,mac_utilization,dram_bytes,buffer_accesses,energy_nj,area_mm2,status,log_path,notes

@@ -1,0 +1,30 @@
+=== Muqarnas / STONNE experiment manifest ===
+Date: 2026-10-29T17:49:32+03:30
+Host: Linux user-VMware-Virtual-Platform 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+
+=== Python ===
+Python 3.14.4
+
+=== Git: RunKit ===
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+
+=== Git: STONNE ===
+22634b8b7668c2691bc2df8f612232d90839df20
+
+=== STONNE binary ===
+external/stonne/stonne/stonne: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=aacb2bf7bc317f74e46967e5fe53897055856ed7, for GNU/Linux 3.2.0, not stripped
+6b57126976e9c5df63924321d309d2fb78be68de16615f1d3dab2a3a6d0edc2d  external/stonne/stonne/stonne
+
+=== Energy parameters ===
+368338ebc1c65f2eeb1fe4fa63b94505293219aa55244ce52d4e0d181d93065b  external/stonne/stonne/parameters/mRNA_energy_parameters.txt
+
+=== Sensitivity CSV ===
+e46a79cb817239d27d01091db1ec20d56cf10b6afa6f0a1f21b17b2913471919  results/stonne_sensitivity_summary.csv
+
+=== Workload configuration ===
+conv1x1: R=1 S=1 C=16 K=16 G=1 N=1 X=8 Y=8 stride=1
+conv3x3: R=3 S=3 C=16 K=16 G=1 N=1 X=8 Y=8 stride=1
+num_ms: 16, 32, 64
+dn_bw=4 rn_bw=4 rn_type=ASNETWORK accumulation_buffer=1
+tile generation: performance

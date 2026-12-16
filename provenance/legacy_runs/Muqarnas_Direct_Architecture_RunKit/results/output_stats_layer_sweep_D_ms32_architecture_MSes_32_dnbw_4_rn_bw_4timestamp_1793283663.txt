@@ -1,0 +1,4455 @@
+{
+    "hardwareConfiguration" : {
+        "print_stats_enabled" : 1,
+        "DSNetwork" : {
+            "n_switches_traversed_by_cycle" : 23
+        },
+        "DSwitch" : {
+            "latency" : 1,
+            "input_ports" : 1,
+            "output_ports" : 2,
+            "port_width" : 16
+        },
+        "MSNetwork" : {
+            "multiplier_network_type" : "LINEAR",
+            "ms_rows" : 0,
+            "ms_columns" : 0,
+            "ms_size" : 32
+        },
+        "MSwitch" : {
+            "latency" : 1,
+            "input_ports" : 1,
+            "output_ports" : 1,
+            "forwarding_ports" : 1,
+            "port_width" : 16,
+            "buffers_capacity" : 2048
+        },
+        "ReduceNetwork" : {
+            "reduce_network_type" : "ASNETWORK",
+            "accumulation_buffer_enabled" : 1
+        },
+        "ASwitch" : {
+            "latency" : 1,
+            "input_ports" : 2,
+            "output_ports" : 1,
+            "forwarding_ports" : 1,
+            "port_width" : 16,
+            "buffers_capacity" : 256
+        },
+        "LookUpTable" : {
+            "latency" : 1,
+            "port_width" : 1
+        },
+        "SDMemory" : {
+            "mem_controller_type" : "MAERI_DENSE_WORKLOAD",
+            "write_buffers_capacity" : 256,
+            "dn_bw" : 4,
+            "rn_bw" : 4,
+            "port_width" : 16
+        }
+    },
+    "LayerConfiguration" : {
+        "Layer_Type" : 0,
+        "R" : 3,
+        "S" : 3,
+        "C" : 32,
+        "K" : 32,
+        "G" : 1,
+        "N" : 1,
+        "X" : 8,
+        "Y" : 8,
+        "X_" : 6,
+        "Y_" : 6
+    },
+    "TileConfiguration" : {
+        "T_R" : 3,
+        "T_S" : 3,
+        "T_C" : 1,
+        "T_K" : 3,
+        "T_G" : 1,
+        "T_N" : 1,
+        "T_X_" : 1,
+        "T_Y_" : 1,
+        "VN_Size" : 9,
+        "Num_VNs" : 3,
+        "folding_enabled" : 0
+    },
+    "ASNetworkConfiguration" : {
+        "ASwitchConfiguration" : [
+            [
+                {
+                    "Configuration" : "FW_2_2",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 2,
+                    "InputID" : 6,
+                    "Send_result_to_memory" : 1
+                }
+            ],
+            [
+                {
+                    "Configuration" : "FW_2_2",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 6,
+                    "Send_result_to_memory" : 1
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 0,
+                    "InputID" : 6,
+                    "Send_result_to_memory" : 1
+                }
+            ],
+            [
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 6,
+                    "Send_result_to_memory" : 1
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 0,
+                    "Send_result_to_memory" : 1
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 1,
+                    "Send_result_to_memory" : 1
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 2,
+                    "InputID" : 7,
+                    "Send_result_to_memory" : 0
+                }
+            ],
+            [
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 7,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 0,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 1,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 2,
+                    "InputID" : 0,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 2,
+                    "InputID" : 1,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_3_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "RECEIVE",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 0,
+                    "Send_result_to_memory" : 1
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "SEND",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 1,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 0,
+                    "InputID" : 7,
+                    "Send_result_to_memory" : 0
+                }
+            ],
+            [
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 7,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 2,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 3,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_3_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "RECEIVE",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 2,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_1_1_PLUS_FW_1_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "SEND",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 3,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 2,
+                    "InputID" : 2,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 2,
+                    "InputID" : 3,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_3_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "RECEIVE",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 2,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "SEND",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 3,
+                    "InputID" : 3,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "SEND",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 4,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_3_1",
+                    "Augmented_link_enabled" : 1,
+                    "Augmented_link_direction" : "RECEIVE",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 0,
+                    "InputID" : 5,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 4,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 1,
+                    "BusID" : 1,
+                    "InputID" : 5,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 1,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 2,
+                    "InputID" : 4,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 2,
+                    "InputID" : 5,
+                    "Send_result_to_memory" : 0
+                },
+                {
+                    "Configuration" : "ADD_2_1",
+                    "Augmented_link_enabled" : 0,
+                    "Augmented_link_direction" : "NOT_CONFIGURED",
+                    "Left_child_enabled" : 0,
+                    "Right_child_enabled" : 0,
+                    "BusID" : 2,
+                    "InputID" : 8,
+                    "Send_result_to_memory" : 0
+                }
+            ]
+        ]
+    },
+    "MSNetworkConfiguration" : {
+        "MSwitchConfiguration" : [
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 0
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 1
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : 2
+            },
+            {
+                "VN" : -1
+            },
+            {
+                "VN" : -1
+            },
+            {
+                "VN" : -1
+            },
+            {
+                "VN" : -1
+            },
+            {
+                "VN" : -1
+            }
+        ]
+    },
+    "GlobalStats" : {
+        "N_cycles" : 51491
+    },
+    "DSNetworkStats" : {
+        "DSTreeStats" : [
+            {
+                "DSwitchStats" : [
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 10659,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 40832,
+                            "N_left_sends" : 20416,
+                            "N_right_sends" : 20416
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 31075,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 20416,
+                            "N_left_sends" : 4928,
+                            "N_right_sends" : 15488
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 31075,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 20416,
+                            "N_left_sends" : 15488,
+                            "N_right_sends" : 4928
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 46563,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 4928,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 13024,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 13024
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 46563,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 4928,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 2464
+                        }
+                    ]
+                ]
+            },
+            {
+                "DSwitchStats" : [
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 99,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 51392,
+                            "N_left_sends" : 30976,
+                            "N_right_sends" : 20416
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 20515,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 30976,
+                            "N_left_sends" : 15488,
+                            "N_right_sends" : 15488
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 31075,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 20416,
+                            "N_left_sends" : 4928,
+                            "N_right_sends" : 15488
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 13024,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 13024
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 46563,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 4928,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 13024,
+                            "N_right_sends" : 2464
+                        }
+                    ]
+                ]
+            },
+            {
+                "DSwitchStats" : [
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 99,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 51392,
+                            "N_left_sends" : 20416,
+                            "N_right_sends" : 30976
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 31075,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 20416,
+                            "N_left_sends" : 15488,
+                            "N_right_sends" : 4928
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 20515,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 30976,
+                            "N_left_sends" : 15488,
+                            "N_right_sends" : 15488
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 13024
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 46563,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 4928,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 13024,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 36003,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 15488,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 13024
+                        }
+                    ]
+                ]
+            },
+            {
+                "DSwitchStats" : [
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 33539,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 17952,
+                            "N_left_sends" : 17952,
+                            "N_right_sends" : 0
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 33539,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 17952,
+                            "N_left_sends" : 4928,
+                            "N_right_sends" : 13024
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 51491,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 0,
+                            "N_left_sends" : 0,
+                            "N_right_sends" : 0
+                        }
+                    ],
+                    [
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 46563,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 4928,
+                            "N_left_sends" : 2464,
+                            "N_right_sends" : 2464
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 38467,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 13024,
+                            "N_left_sends" : 13024,
+                            "N_right_sends" : 0
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 51491,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 0,
+                            "N_left_sends" : 0,
+                            "N_right_sends" : 0
+                        },
+                        {
+                            "Total_cycles" : 51491,
+                            "Idle_cycles" : 51491,
+                            "N_broadcasts" : 0,
+                            "N_unicasts" : 0,
+                            "N_left_sends" : 0,
+                            "N_right_sends" : 0
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "MSNetworkStats" : {
+        "MSwitchStats" : [
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 10560,
+                "N_inputs_receive_from_memory" : 2112,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 2112,
+                    "N_pushes" : 2112,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 31
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 38819,
+                "N_multiplications" : 12672,
+                "N_input_forwardings_send" : 10560,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 12672,
+                "N_weights_receive_from_memory" : 352,
+                "N_weight_fifo_flush" : 10,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 1
+                ,"ActivationFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "WeightFifo" : {
+                    "N_pops" : 12992,
+                    "N_pushes" : 13024,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 32
+                },
+                "PsumFifo" : {
+                    "N_pops" : 12672,
+                    "N_pushes" : 12672,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 10560,
+                    "N_pushes" : 10560,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 1
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 51491,
+                "N_multiplications" : 0,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 0,
+                "N_weights_receive_from_memory" : 0,
+                "N_weight_fifo_flush" : 0,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 0
+                ,"ActivationFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "WeightFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "PsumFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 51491,
+                "N_multiplications" : 0,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 0,
+                "N_weights_receive_from_memory" : 0,
+                "N_weight_fifo_flush" : 0,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 0
+                ,"ActivationFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "WeightFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "PsumFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 51491,
+                "N_multiplications" : 0,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 0,
+                "N_weights_receive_from_memory" : 0,
+                "N_weight_fifo_flush" : 0,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 0
+                ,"ActivationFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "WeightFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "PsumFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 51491,
+                "N_multiplications" : 0,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 0,
+                "N_weights_receive_from_memory" : 0,
+                "N_weight_fifo_flush" : 0,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 0
+                ,"ActivationFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "WeightFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "PsumFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            },
+            {
+                "Total_cycles" : 51491,
+                "Idle_cycles" : 51491,
+                "N_multiplications" : 0,
+                "N_input_forwardings_send" : 0,
+                "N_input_forwardings_receive" : 0,
+                "N_inputs_receive_from_memory" : 0,
+                "N_weights_receive_from_memory" : 0,
+                "N_weight_fifo_flush" : 0,
+                "N_psums_receive" : 0,
+                "N_psum_forwarding_send" : 0,
+                "N_configurations" : 0
+                ,"ActivationFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "WeightFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "PsumFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingInputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                },
+                "ForwardingOutputFifo" : {
+                    "N_pops" : 0,
+                    "N_pushes" : 0,
+                    "N_fronts" : 0,
+                    "Max_occupancy" : 0
+                }
+            }
+        ]
+    },
+    "ASNetworkStats" : {
+        "ASwitchStats" : [
+            [
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ],
+            [
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ],
+            [
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 12672,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 268
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 12672,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 2
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 0
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ],
+            [
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 268
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 64
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 33
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 0
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 12672,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 12672,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 800
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 12672,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 2
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 0
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ],
+            [
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 63
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 12672,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 86
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 54
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 12672,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 12672,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 64
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 12672,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 12672,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 12672,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 64
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 32
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 38819,
+                    "N_2_1_sums" : 12672,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 2
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 12672,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 1
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 0
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "Idle_cycles" : 51491,
+                    "N_2_1_sums" : 0,
+                    "N_2_1_comps" : 0,
+                    "N_3_1_sums" : 0,
+                    "N_3_1_comps" : 0,
+                    "N_parent_send" : 0,
+                    "N_augmentendLink_send" : 0,
+                    "N_memory_send" : 0,
+                    "N_configurations" : 0
+                    ,"InputPsumLeftFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputPsumRightFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputPsumFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "InputForwardingFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ]
+        ],
+        "AccumulationBufferStats" : {
+            "AccumulatorStats" : [
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 12276,
+                    "N_memory_send" : 396,
+                    "N_receives" : 12672,
+                    "N_register_reads" : 12276,
+                    "N_register_writes" : 12672,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 12276,
+                    "N_memory_send" : 396,
+                    "N_receives" : 12672,
+                    "N_register_reads" : 12276,
+                    "N_register_writes" : 12672,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 12276,
+                    "N_memory_send" : 396,
+                    "N_receives" : 12672,
+                    "N_register_reads" : 12276,
+                    "N_register_writes" : 12672,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 12672,
+                        "N_pushes" : 12672,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                },
+                {
+                    "Total_cycles" : 51491,
+                    "N_adds" : 0,
+                    "N_memory_send" : 0,
+                    "N_receives" : 0,
+                    "N_register_reads" : 0,
+                    "N_register_writes" : 0,
+                    "N_configurations" : 1
+                    ,"InputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    "OutputFifo" : {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                }
+            ]
+        }    },
+    "SDMemoryStats" : {
+        "Total_cycles" : 51491,
+        "N_SRAM_weight_reads" : 9216,
+        "N_SRAM_input_reads" : 50688,
+        "N_SRAM_psum_reads" : 0,
+        "N_SRAM_psum_writes" : 1152,
+        "Dataflow" : "CNN_DATAFLOW",
+        "STA_sparsity" : 0,
+        "STR_sparsity" : 0,
+        "STA_vectors_at_once_avg" : 0,
+        "STA_vectors_at_once_max" : 0,
+        "N_reconfigurations" : 0,
+        "N_SRAM_read_ports_weights_use" : [
+            2816,
+            2816,
+            2816,
+            1056
+        ],
+        "N_SRAM_read_ports_inputs_use" : [
+            38016,
+            48576,
+            48576,
+            16896
+        ],
+        "N_SRAM_read_ports_psums_use" : [
+            0,
+            0,
+            0,
+            0
+        ],
+        "N_SRAM_write_ports_use" : [
+            396,
+            396,
+            0,
+            396
+        ]
+    },
+    "CollectionBusStats" : {
+        "CollectionBusLineStats" : [
+            {
+                "Total_cycles" : 51491,
+                "N_Times_conflicts" : 0,
+                "N_Conflicts_Average" : 0,
+                "N_sends" : 396,
+                "n_inputs_receive" : [
+                    396,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+                ,"input_fifos_stats" : [
+                    {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                ]
+            },
+            {
+                "Total_cycles" : 51491,
+                "N_Times_conflicts" : 0,
+                "N_Conflicts_Average" : 0,
+                "N_sends" : 396,
+                "n_inputs_receive" : [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    396,
+                    0,
+                    0
+                ]
+                ,"input_fifos_stats" : [
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                ]
+            },
+            {
+                "Total_cycles" : 51491,
+                "N_Times_conflicts" : 0,
+                "N_Conflicts_Average" : 0,
+                "N_sends" : 0,
+                "n_inputs_receive" : [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+                ,"input_fifos_stats" : [
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                ]
+            },
+            {
+                "Total_cycles" : 51491,
+                "N_Times_conflicts" : 0,
+                "N_Conflicts_Average" : 0,
+                "N_sends" : 396,
+                "n_inputs_receive" : [
+                    396,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+                ,"input_fifos_stats" : [
+                    {
+                        "N_pops" : 396,
+                        "N_pushes" : 396,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 1
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    },
+                    {
+                        "N_pops" : 0,
+                        "N_pushes" : 0,
+                        "N_fronts" : 0,
+                        "Max_occupancy" : 0
+                    }
+                ]
+            }
+        ]
+    }
+}

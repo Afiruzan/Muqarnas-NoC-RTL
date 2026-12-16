@@ -1,0 +1,7 @@
+workload,num_ms,tile,cycles,passed,warning_count,warnings,log_file
+conv1x1,16,"T_R=1, T_S=1, T_C=16, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",4288,True,0,,results/conv1x1_ms16_correct_cwd.log
+conv1x1,32,"T_R=1, T_S=1, T_C=16, T_K=2, T_G=1, T_N=1, T_X'=1, T_Y'=1",4232,True,0,,results/conv1x1_ms32_correct_cwd.log
+conv1x1,64,"T_R=1, T_S=1, T_C=16, T_K=4, T_G=1, T_N=1, T_X'=1, T_Y'=1",4204,True,0,,results/conv1x1_ms64_correct_cwd.log
+conv3x3,16,"T_R=3, T_S=3, T_C=1, T_K=1, T_G=1, T_N=1, T_X'=1, T_Y'=1",14960,True,1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/conv3x3_ms16_correct_cwd.log
+conv3x3,32,"T_R=3, T_S=3, T_C=1, T_K=3, T_G=1, T_N=1, T_X'=1, T_Y'=1",14070,True,1,"WARNING: R * C > num_ms , mRNA might not be able to generate a CONV tile",results/conv3x3_ms32_correct_cwd.log
+conv3x3,64,"T_R=3, T_S=3, T_C=1, T_K=7, T_G=1, T_N=1, T_X'=1, T_Y'=1",7710,True,0,,results/conv3x3_ms64_correct_cwd.log

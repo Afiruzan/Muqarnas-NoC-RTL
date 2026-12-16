@@ -1,0 +1,10 @@
+component,status,detail
+"source_download","PASS","GitHub reachable"
+"FEATHER","NOT_RUN","Python 3.13 required by current MINISA quick-start; install compatible environment"
+"STONNE_MAERI_like","PASS","Two conv workloads simulated"
+"MAERI_BSV","NOT_RUN","bsc (Bluespec compiler) missing; install it before the official RTL simulation"
+"ReNoC","NOT_RUN","No faithful reference implementation configured"
+"ROZK","NOT_RUN","No executable reference model installed"
+"PAC-NoC","NOT_RUN","No executable reference model installed"
+"SMART_OpenSMART","NOT_RUN","OpenSMART model/RTL not present or access unavailable"
+"GARNET","NOT_RUN","gem5/Garnet not installed; use a dedicated NoC run"

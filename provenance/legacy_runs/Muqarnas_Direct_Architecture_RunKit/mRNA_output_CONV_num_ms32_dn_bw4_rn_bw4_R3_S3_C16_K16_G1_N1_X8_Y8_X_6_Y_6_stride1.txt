@@ -1,0 +1,280 @@
+Model Name: STONNE
+Layer Type: CONV
+Layer Number: 1
+Total number of Multiplier Switches: 32
+Total number of Mapping Strategies: 2
+
+==================================================================
+Mapping Strategy 0: 
+Tile Size: <T_X = 3, T_Y = 3, T_C = 1, T_K = 3, T_N = 1, T_X' = 1, T_Y' = 1>
+Average utilization rate: 0.769231
+
+-------------------------------------------------------------------
+Configuration 0
+
+Mapping: - Size of Virtual Neuron (VN): 9
+- Number of VNs: 3
+- Number of Idle Multiplier Switches: 5
+
+Distribute Network: 
+- Number of unicast in weights: (27) 
+- Number of multicast in weights: (0) 
+- Size of multicast in weights: (0) 
+- Number of unicast in inputs: (9) (3) 
+- Number of multicast in inputs: (9) 
+- Size of unicast in inputs: (3) 
+- Number of access between distribute switches: 85536
+- Normalized energy of distribute network 4.58746e-305
+
+Reduce Network: 
+- Number of reduce operations: 82944
+- Number of access between reduce switches: 196992
+- Normalized energy of Reduce Network: 1.50135e-304 ( accessing RSs = 1.0565e-304, reduce operation = 4.44844e-305 )
+
+Multiplier Network: 
+- Number of multiplications: 93312
+- Number of register access of the multiplier switch: 134784
+- Number of forward access between multiplier switches: 51840
+- Normalized energy of Multiplier Network: 1.50135e-304 ( forward energy = 2.78028e-305, accessing local buffer in MS = 7.22872e-305, multiply operations = 5.0045e-305 )
+
+Virtual Neuron Address Table (VNAT): 
+- Number of outputs expected (single control step): 3
+
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 2592
+- Number of inputs read: 13824
+- Number of outputs write: 10368
+- Number of input data streams: 3456
+- Number of weight data streams: 96
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 3456
+- Runtime cycles: 5280
+- Peak utilization rate in configuration 0 is: 0.84375
+- Average utilization rate in configuration 0 is: 0.75
+
+Code Size: 
+- Code size is: 48
+
+-------------------------------------------------------------------
+Configuration 1
+
+Mapping: - Size of Virtual Neuron (VN): 16
+- Number of VNs: 2
+- Number of Idle Multiplier Switches: 0
+
+Distribute Network: 
+- Number of unicast in weights: (0) 
+- Number of multicast in weights: (0) 
+- Size of multicast in weights: (0) 
+- Number of unicast in inputs: (32) 
+- Number of multicast in inputs: (0) 
+- Size of unicast in inputs: (0) 
+- Number of access between distribute switches: 46080
+- Normalized energy of distribute network 2.47136e-305
+
+Reduce Network: 
+- Number of reduce operations: 8640
+- Number of access between reduce switches: 17280
+- Normalized energy of Reduce Network: 1.39014e-305 ( accessing RSs = 9.26759e-306, reduce operation = 4.63379e-306 )
+
+Multiplier Network: 
+- Number of multiplications: 0
+- Number of register access of the multiplier switch: 9216
+- Number of forward access between multiplier switches: 0
+- Normalized energy of Multiplier Network: 4.94271e-306 ( forward energy = 0, accessing local buffer in MS = 4.94271e-306, multiply operations = 0 )
+
+Virtual Neuron Address Table (VNAT): 
+- Number of outputs expected: 0
+
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 0
+- Number of inputs read: 9216
+- Number of outputs write: 576
+- Number of input data streams: 288
+- Number of weight data streams: 0
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 288
+- Runtime cycles: 2304
+- Peak utilization rate in configuration 1 is: 1
+- Average utilization rate in configuration 1 is: 1
+
+Code Size: 
+- Code size is: 24
+
+-------------------------------------------------------------------
+Total Configurations: 
+
+Mapping: Distribute Network: 
+- Number of access between distribute switches: 131616
+- Normalized energy of distribute network 7.05881e-305
+
+Reduce Network: 
+- Number of reduce operations: 91584
+- Number of access between reduce switches: 214272
+- Normalized energy of Reduce Network: 1.64036e-304 ( accessing RSs = 1.14918e-304, reduce operation = 4.91182e-305 )
+
+Multiplier Network: 
+- Number of multiplications: 93312
+- Number of register access of the multiplier switch: 144000
+- Number of forward access between multiplier switches: 51840
+- Normalized energy of Multiplier Network: 1.55078e-304 ( forward energy = 2.78028e-305, accessing local buffer in MS = 7.72299e-305, multiply operations = 5.0045e-305 )
+
+Virtual Neuron Address Table (VNAT): 
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 2592
+- Number of inputs read: 23040
+- Number of outputs write: 10944
+- Number of input data streams: 3744
+- Number of weight data streams: 96
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 3744
+- Runtime cycles: 7584
+Code Size: 
+- Code size is: 72
+
+- Dram energy is: 2.99506e-306
+- Average utilization rate throughout the whole layer: 0.769231
+
+==================================================================
+Mapping Strategy 1: 
+Tile Size: <T_X = 3, T_Y = 3, T_C = 3, T_K = 1, T_N = 1, T_X' = 1, T_Y' = 1>
+Average utilization rate: 0.755879
+
+-------------------------------------------------------------------
+Configuration 0
+
+Mapping: - Size of Virtual Neuron (VN): 27
+- Number of VNs: 1
+- Number of Idle Multiplier Switches: 5
+
+Distribute Network: 
+- Number of unicast in weights: (27) 
+- Number of multicast in weights: (0) 
+- Size of multicast in weights: (0) 
+- Number of unicast in inputs: (27) (9) 
+- Number of multicast in inputs: (27) 
+- Size of unicast in inputs: (1) 
+- Number of access between distribute switches: 90720
+- Normalized energy of distribute network 4.86548e-305
+
+Reduce Network: 
+- Number of reduce operations: 89856
+- Number of access between reduce switches: 186624
+- Normalized energy of Reduce Network: 1.48281e-304 ( accessing RSs = 1.0009e-304, reduce operation = 4.81915e-305 )
+
+Multiplier Network: 
+- Number of multiplications: 93312
+- Number of register access of the multiplier switch: 134784
+- Number of forward access between multiplier switches: 51840
+- Normalized energy of Multiplier Network: 1.50135e-304 ( forward energy = 2.78028e-305, accessing local buffer in MS = 7.22872e-305, multiply operations = 5.0045e-305 )
+
+Virtual Neuron Address Table (VNAT): 
+- Number of outputs expected (single control step): 1
+
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 2592
+- Number of inputs read: 41472
+- Number of outputs write: 3456
+- Number of input data streams: 3456
+- Number of weight data streams: 96
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 3456
+- Runtime cycles: 13344
+- Peak utilization rate in configuration 0 is: 0.84375
+- Average utilization rate in configuration 0 is: 0.75
+
+Code Size: 
+- Code size is: 96
+
+-------------------------------------------------------------------
+Configuration 1
+
+Mapping: - Size of Virtual Neuron (VN): 6
+- Number of VNs: 5
+- Number of Idle Multiplier Switches: 2
+
+Distribute Network: 
+- Number of unicast in weights: (0) 
+- Number of multicast in weights: (0) 
+- Size of multicast in weights: (0) 
+- Number of unicast in inputs: (30) 
+- Number of multicast in inputs: (0) 
+- Size of unicast in inputs: (0) 
+- Number of access between distribute switches: 17400
+- Normalized energy of distribute network 9.33195e-306
+
+Reduce Network: 
+- Number of reduce operations: 2900
+- Number of access between reduce switches: 6380
+- Normalized energy of Reduce Network: 4.97704e-306 ( accessing RSs = 3.42171e-306, reduce operation = 1.55532e-306 )
+
+Multiplier Network: 
+- Number of multiplications: 0
+- Number of register access of the multiplier switch: 3480
+- Number of forward access between multiplier switches: 0
+- Normalized energy of Multiplier Network: 1.86639e-306 ( forward energy = 0, accessing local buffer in MS = 1.86639e-306, multiply operations = 0 )
+
+Virtual Neuron Address Table (VNAT): 
+- Number of outputs expected: 0
+
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 0
+- Number of inputs read: 3480
+- Number of outputs write: 580
+- Number of input data streams: 116
+- Number of weight data streams: 0
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 116
+- Runtime cycles: 928
+- Peak utilization rate in configuration 1 is: 0
+- Average utilization rate in configuration 1 is: 0.931034
+
+Code Size: 
+- Code size is: 24
+
+-------------------------------------------------------------------
+Total Configurations: 
+
+Mapping: Distribute Network: 
+- Number of access between distribute switches: 108120
+- Normalized energy of distribute network 5.79868e-305
+
+Reduce Network: 
+- Number of reduce operations: 92756
+- Number of access between reduce switches: 193004
+- Normalized energy of Reduce Network: 1.53258e-304 ( accessing RSs = 1.03512e-304, reduce operation = 4.97468e-305 )
+
+Multiplier Network: 
+- Number of multiplications: 93312
+- Number of register access of the multiplier switch: 138264
+- Number of forward access between multiplier switches: 51840
+- Normalized energy of Multiplier Network: 1.52001e-304 ( forward energy = 2.78028e-305, accessing local buffer in MS = 7.41536e-305, multiply operations = 5.0045e-305 )
+
+Virtual Neuron Address Table (VNAT): 
+On-chip Scratchpad memory (Prefetch buffer): 
+- Number of weights read: 2592
+- Number of inputs read: 44952
+- Number of outputs write: 4036
+- Number of input data streams: 3572
+- Number of weight data streams: 96
+- Normalized energy of accessing on-chip Scratchpad Memory: 0 ( SPM input read = 0, SPM weight read = 0, SPM write = 0 )
+
+Performance: 
+- Number of control steps: 3572
+- Runtime cycles: 14272
+Code Size: 
+- Code size is: 120
+
+- Dram energy is: 1.34735e-306
+- Average utilization rate throughout the whole layer: 0.755879
+

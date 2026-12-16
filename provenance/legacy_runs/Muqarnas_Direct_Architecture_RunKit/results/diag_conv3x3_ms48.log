@@ -1,0 +1,12 @@
+Changing layer_name to diag_conv3x3_ms48
+Changing R to 3
+Changing S to 3
+Changing C to 16
+Changing G to 1
+Changing K to 16
+Changing N to 1
+Changing X to 8
+Changing Y to 8
+Changing strides to 1
+Changing generate_tile to performance
+Error: -num_ms must be power of 2
