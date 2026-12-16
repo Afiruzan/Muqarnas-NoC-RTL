@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Firuzan
     given-names: Arash
+doi: "10.5281/zenodo.25305054"
 license: Apache-2.0
 repository-code: "https://github.com/Afiruzan/Muqarnas-NoC-RTL"
 abstract: >-
