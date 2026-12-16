@@ -2,6 +2,12 @@
 
 [![DOI](https://zenodo.org/badge/github/1499637214.svg)](https://doi.org/10.5281/zenodo.25305054)
 
+## Project video
+
+[![Watch the Muqarnas-NoC project video](https://img.youtube.com/vi/Y8XynyEK3i0/hqdefault.jpg)](https://youtu.be/Y8XynyEK3i0)
+
+[**Watch the project video on YouTube**](https://youtu.be/Y8XynyEK3i0)
+
 Research RTL, verification, simulation, and provenance repository for the Muqarnas Network-on-Chip project.
 
 **Project license:** Apache-2.0 for original project-authored source code and documentation, subject to the scope described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).  
