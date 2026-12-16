@@ -1,0 +1,141 @@
+%Error: Cannot find file containing module: 'rtl/common'
+        ... Looked in:
+             rtl/common
+             rtl/common.v
+             rtl/common.sv
+             rtl/common
+             rtl/common.v
+             rtl/common.sv
+             obj_dir/rtl/common
+             obj_dir/rtl/common.v
+             obj_dir/rtl/common.sv
+%Error: rtl/common/mq_fifo.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/common/mq_fifo.sv:4:40: Define or directive not defined: '`MQ_W'
+    4 | module mq_fifo #(parameter integer W = `MQ_W, parameter integer DEPTH = 4) (
+      |                                        ^~~~~
+%Error: rtl/common/mq_fifo.sv:4:45: syntax error, unexpected ',', expecting IDENTIFIER-for-type
+    4 | module mq_fifo #(parameter integer W = `MQ_W, parameter integer DEPTH = 4) (
+      |                                             ^
+%Error: rtl/common/mq_fifo.sv:4:74: syntax error, unexpected ')', expecting ';'
+    4 | module mq_fifo #(parameter integer W = `MQ_W, parameter integer DEPTH = 4) (
+      |                                                                          ^
+%Error: rtl/common/mq_fifo.sv:6:5: syntax error, unexpected input, expecting IDENTIFIER or do or final or randomize
+    6 |     input  wire                     rst_n,
+      |     ^~~~~
+%Error: rtl/common/mq_fifo.sv:7:5: syntax error, unexpected input, expecting IDENTIFIER or do or final or randomize
+    7 |     input  wire                     push,
+      |     ^~~~~
+%Error: rtl/common/mq_fifo.sv:8:5: syntax error, unexpected input, expecting IDENTIFIER or do or final or randomize
+    8 |     input  wire [W-1:0]             din,
+      |     ^~~~~
+%Error: rtl/common/mq_fifo.sv:9:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+    9 |     output wire                     full,
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:10:5: syntax error, unexpected input, expecting IDENTIFIER or do or final or randomize
+   10 |     input  wire                     pop,
+      |     ^~~~~
+%Error: rtl/common/mq_fifo.sv:11:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+   11 |     output wire [W-1:0]             dout,
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:12:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+   12 |     output wire                     empty,
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:13:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+   13 |     output wire [$clog2(DEPTH):0]   count,
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:14:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+   14 |     output wire                     ovf,
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:15:5: syntax error, unexpected output, expecting IDENTIFIER or do or final or randomize
+   15 |     output wire                     unf
+      |     ^~~~~~
+%Error: rtl/common/mq_fifo.sv:20:5: syntax error, unexpected assign
+   20 |     assign count = wr - rd;
+      |     ^~~~~~
+%Error: rtl/common/mq_rr_arb.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/router/mq_switch.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/router/mq_switch.sv:24:14: Cannot find include file: 'mq_funcs.svh'
+   24 |     `include "mq_funcs.svh"
+      |              ^~~~~~~~~~~~~~
+%Error: rtl/router/mq_switch.sv:14:21: Define or directive not defined: '`MQ_W'
+   14 |     input  wire [NP*`MQ_W-1:0]     in_flit,
+      |                     ^~~~~
+%Error: rtl/router/mq_switch.sv:17:21: Define or directive not defined: '`MQ_W'
+   17 |     output wire [NP*`MQ_W-1:0]     out_flit,
+      |                     ^~~~~
+%Error: rtl/router/mq_switch.sv:25:29: Define or directive not defined: '`MQ_W'
+   25 |     localparam integer W  = `MQ_W;
+      |                             ^~~~~
+%Error: rtl/router/mq_switch.sv:25:34: syntax error, unexpected ';', expecting IDENTIFIER-for-type
+   25 |     localparam integer W  = `MQ_W;
+      |                                  ^
+%Error: rtl/router/mq_tile.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/router/mq_tile.sv:41:14: Cannot find include file: 'mq_funcs.svh'
+   41 |     `include "mq_funcs.svh"
+      |              ^~~~~~~~~~~~~~
+%Error: rtl/router/mq_tile.sv:14:18: Define or directive not defined: '`MQ_W'
+   14 |     input  wire [`MQ_W-1:0]      tx_flit,
+      |                  ^~~~~
+%Error: rtl/router/mq_tile.sv:17:18: Define or directive not defined: '`MQ_W'
+   17 |     output wire [`MQ_W-1:0]      rx_flit,
+      |                  ^~~~~
+%Error: rtl/router/mq_tile.sv:21:18: Define or directive not defined: '`MQ_W'
+   21 |     output wire [`MQ_W-1:0]      up_out_flit,
+      |                  ^~~~~
+%Error: rtl/router/mq_tile.sv:24:18: Define or directive not defined: '`MQ_W'
+   24 |     input  wire [`MQ_W-1:0]      up_in_flit,
+      |                  ^~~~~
+%Error: rtl/router/mq_tile.sv:28:20: Define or directive not defined: '`MQ_W'
+   28 |     output wire [3*`MQ_W-1:0]    lat_out_flit,
+      |                    ^~~~~
+%Error: rtl/router/mq_tile.sv:31:20: Define or directive not defined: '`MQ_W'
+   31 |     input  wire [3*`MQ_W-1:0]    lat_in_flit,
+      |                    ^~~~~
+%Error: rtl/router/mq_tile.sv:42:33: Define or directive not defined: '`MQ_W'
+   42 |     localparam integer W      = `MQ_W;
+      |                                 ^~~~~
+%Error: rtl/router/mq_tile.sv:42:38: syntax error, unexpected ';', expecting IDENTIFIER-for-type
+   42 |     localparam integer W      = `MQ_W;
+      |                                      ^
+%Error: rtl/endpoint/mq_pe_endpoint.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/endpoint/mq_pe_endpoint.sv:8:18: Define or directive not defined: '`MQ_W'
+    8 |     input  wire [`MQ_W-1:0]    app_tx_flit,
+      |                  ^~~~~
+%Error: rtl/endpoint/mq_pe_endpoint.sv:11:18: Define or directive not defined: '`MQ_W'
+   11 |     output wire [`MQ_W-1:0]    net_tx_flit,
+      |                  ^~~~~
+%Error: rtl/endpoint/mq_pe_endpoint.sv:14:18: Define or directive not defined: '`MQ_W'
+   14 |     input  wire [`MQ_W-1:0]    net_rx_flit,
+      |                  ^~~~~
+%Error: rtl/endpoint/mq_pe_endpoint.sv:17:18: Define or directive not defined: '`MQ_W'
+   17 |     output wire [`MQ_W-1:0]    app_rx_flit,
+      |                  ^~~~~
+%Error: rtl/top/muqarnas_noc16.sv:1:10: Cannot find include file: 'mq_defs.svh'
+    1 | `include "mq_defs.svh"
+      |          ^~~~~~~~~~~~~
+%Error: rtl/top/muqarnas_noc16.sv:29:14: Cannot find include file: 'mq_funcs.svh'
+   29 |     `include "mq_funcs.svh"
+      |              ^~~~~~~~~~~~~~
+%Error: rtl/top/muqarnas_noc16.sv:12:21: Define or directive not defined: '`MQ_W'
+   12 |     input  wire [16*`MQ_W-1:0]       tx_flit,
+      |                     ^~~~~
+%Error: rtl/top/muqarnas_noc16.sv:15:21: Define or directive not defined: '`MQ_W'
+   15 |     output wire [16*`MQ_W-1:0]       rx_flit,
+      |                     ^~~~~
+%Error: rtl/top/muqarnas_noc16.sv:30:28: Define or directive not defined: '`MQ_W'
+   30 |     localparam integer W = `MQ_W;
+      |                            ^~~~~
+%Error: rtl/top/muqarnas_noc16.sv:30:33: syntax error, unexpected ';', expecting IDENTIFIER-for-type
+   30 |     localparam integer W = `MQ_W;
+      |                                 ^
+%Error: Exiting due to 44 error(s)
