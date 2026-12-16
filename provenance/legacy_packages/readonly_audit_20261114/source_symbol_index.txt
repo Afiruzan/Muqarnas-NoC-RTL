@@ -1,0 +1,1022 @@
+rtl/endpoint/mq_pe_endpoint.sv:8:    input  wire [`MQ_W-1:0]    app_tx_flit,
+rtl/endpoint/mq_pe_endpoint.sv:11:    output wire [`MQ_W-1:0]    net_tx_flit,
+rtl/endpoint/mq_pe_endpoint.sv:14:    input  wire [`MQ_W-1:0]    net_rx_flit,
+rtl/endpoint/mq_pe_endpoint.sv:17:    output wire [`MQ_W-1:0]    app_rx_flit,
+rtl/endpoint/mq_pe_endpoint.sv:23:    assign net_tx_flit  = app_tx_flit;
+rtl/endpoint/mq_pe_endpoint.sv:26:    assign app_rx_flit  = net_rx_flit;
+rtl/original/muqarnas_route_unit.sv:2:// This is route-selection RTL, not a complete buffered router datapath.
+rtl/original/muqarnas_route_unit.sv:3:module muqarnas_route_unit #(
+rtl/original/muqarnas_route_unit.sv:10:    input  logic                  mesh_mode,
+rtl/original/muqarnas_route_unit.sv:11:    input  logic                  axial_enable,
+rtl/original/muqarnas_route_unit.sv:12:    input  logic                  diagonal_enable,
+rtl/original/muqarnas_route_unit.sv:13:    input  logic [N_MOTIFS-1:0]   diagonal_choice, // 0=main diagonal, 1=anti-diagonal
+rtl/original/muqarnas_route_unit.sv:18:    output logic                  route_error,
+rtl/original/muqarnas_route_unit.sv:21:    localparam integer SIDE = (N_PES == 16) ? 4 : 16;
+rtl/original/muqarnas_route_unit.sv:22:    localparam integer DOMAIN_SIZE = (N_PES == 16) ? 2 : 4;
+rtl/original/muqarnas_route_unit.sv:23:    localparam integer DOMAINS_PER_SIDE = SIDE / DOMAIN_SIZE;
+rtl/original/muqarnas_route_unit.sv:24:    localparam integer MOTIFS_PER_DOMAIN = (DOMAIN_SIZE/2) * (DOMAIN_SIZE/2);
+rtl/original/muqarnas_route_unit.sv:25:    localparam integer ROOT_ID = N_PES + N_DOMAINS + N_REGIONS;
+rtl/original/muqarnas_route_unit.sv:56:        route_error      = 1'b0;
+rtl/original/muqarnas_route_unit.sv:69:            route_error = 1'b1;
+rtl/original/muqarnas_route_unit.sv:71:            route_error = 1'b1;
+rtl/original/muqarnas_route_unit.sv:76:            if (mesh_mode) begin
+rtl/original/muqarnas_route_unit.sv:78:                    route_error = 1'b1;
+rtl/original/muqarnas_route_unit.sv:107:                        if (axial_enable && ((row_delta + col_delta) == 1))
+rtl/original/muqarnas_route_unit.sv:109:                        if (diagonal_enable && (row_delta == 1) && (col_delta == 1)) begin
+rtl/original/muqarnas_route_unit.sv:121:                                if (((diagonal_choice[motif_index] == 1'b0) && main_diag) ||
+rtl/original/muqarnas_route_unit.sv:122:                                    ((diagonal_choice[motif_index] == 1'b1) && !main_diag))
+rtl/original/muqarnas_route_unit.sv:156:                route_error = 1'b1;
+rtl/original/muqarnas_route_unit.sv:163:// diagonal enable bits; asserting both is forbidden. A deployed config register
+rtl/original/muqarnas_route_unit.sv:168:    input  logic [2*N_MOTIFS-1:0] diagonal_enable_pair,
+rtl/original/muqarnas_route_unit.sv:175:            if (diagonal_enable_pair[2*i] && diagonal_enable_pair[2*i+1])
+rtl/original/tb_muqarnas_route_unit.sv:2:module tb_muqarnas_route_unit;
+rtl/original/tb_muqarnas_route_unit.sv:3:    logic mesh16, axial16, diagonal16;
+rtl/original/tb_muqarnas_route_unit.sv:8:    logic mesh256, axial256, diagonal256;
+rtl/original/tb_muqarnas_route_unit.sv:16:    muqarnas_route_unit #(.N_PES(16)) dut16 (
+rtl/original/tb_muqarnas_route_unit.sv:17:        .mesh_mode(mesh16), .axial_enable(axial16), .diagonal_enable(diagonal16),
+rtl/original/tb_muqarnas_route_unit.sv:18:        .diagonal_choice(choice16), .current_node_id(cur16), .destination_pe_id(dst16),
+rtl/original/tb_muqarnas_route_unit.sv:19:        .next_hop_valid(valid16), .deliver(deliver16), .route_error(err16), .next_hop_node_id(next16)
+rtl/original/tb_muqarnas_route_unit.sv:21:    muqarnas_route_unit #(.N_PES(256)) dut256 (
+rtl/original/tb_muqarnas_route_unit.sv:22:        .mesh_mode(mesh256), .axial_enable(axial256), .diagonal_enable(diagonal256),
+rtl/original/tb_muqarnas_route_unit.sv:23:        .diagonal_choice(choice256), .current_node_id(cur256), .destination_pe_id(dst256),
+rtl/original/tb_muqarnas_route_unit.sv:24:        .next_hop_valid(valid256), .deliver(deliver256), .route_error(err256), .next_hop_node_id(next256)
+rtl/original/tb_muqarnas_route_unit.sv:27:        .diagonal_enable_pair(pair_en), .config_valid(config_ok)
+rtl/original/tb_muqarnas_route_unit.sv:57:        mesh16=0; axial16=0; diagonal16=0; choice16=4'b0000;
+rtl/original/tb_muqarnas_route_unit.sv:59:        mesh256=0; axial256=0; diagonal256=0; choice256=64'b0;
+rtl/original/tb_muqarnas_route_unit.sv:63:        // 16 PE: local axial shortcut, main diagonal, orientation exclusion, hierarchy.
+rtl/original/tb_muqarnas_route_unit.sv:64:        axial16=1; expect16(0,1,1,1'b1,1'b0);
+rtl/original/tb_muqarnas_route_unit.sv:65:        axial16=0; diagonal16=1; choice16=4'b0000;
+rtl/original/tb_muqarnas_route_unit.sv:67:        choice16[0]=1'b1; expect16(0,5,16,1'b1,1'b0); // main diagonal now disabled
+rtl/original/tb_muqarnas_route_unit.sv:68:        expect16(1,4,4,1'b1,1'b0); // selected anti-diagonal is enabled
+rtl/original/tb_muqarnas_route_unit.sv:69:        diagonal16=0; choice16=4'b0000;
+rtl/original/tb_muqarnas_route_unit.sv:76:        // Mesh-mode XY route starts by moving one column at a time.
+rtl/original/tb_muqarnas_route_unit.sv:77:        mesh16=1; expect16(0,15,1,1'b1,1'b0);
+rtl/original/tb_muqarnas_route_unit.sv:80:        mesh256=0;
+rtl/original/tb_muqarnas_route_unit.sv:91:        if (config_ok !== 1'b1) $fatal(1,"legal diagonal config rejected");
+rtl/original/tb_muqarnas_route_unit.sv:93:        if (config_ok !== 1'b0) $fatal(1,"crossing diagonals both enabled but config accepted");
+rtl/original/tb_muqarnas_route_unit.sv:95:        $display("PASS: route-unit directed checks and diagonal configuration guard.");
+rtl/original/run_rtl_tests.sh:6:  iverilog -g2012 -Wall -s tb_muqarnas_route_unit -o build/tb_route.vvp \
+rtl/original/run_rtl_tests.sh:7:    muqarnas_route_unit.sv tb_muqarnas_route_unit.sv
+rtl/original/run_rtl_tests.sh:8:  vvp build/tb_route.vvp | tee logs/route_unit_test.log
+rtl/original/run_rtl_tests.sh:10:  verilator --binary --timing --top-module tb_muqarnas_route_unit \
+rtl/original/run_rtl_tests.sh:11:    -Wall -Wno-fatal --Mdir build/obj_dir muqarnas_route_unit.sv tb_muqarnas_route_unit.sv \
+rtl/original/run_rtl_tests.sh:13:  build/obj_dir/Vtb_muqarnas_route_unit | tee logs/route_unit_test.log
+rtl/original/MANIFEST.original.sha256:2:b83627f1d3a702ec167cca9d932696288292ffae3eb62af0e47f4bb40d55711c  muqarnas_route_unit.sv
+rtl/original/MANIFEST.original.sha256:4:08b6c4ade6cba85445559240a5d958451c66a204e1a9eeb916a8cf87d69c273e  tb_muqarnas_route_unit.sv
+rtl/common/mq_rr_arb.sv.bak:2:// Round-robin arbiter with grant LOCK: once a requester is granted and the transfer has not completed
+rtl/common/mq_rr_arb.sv.bak:3:// (advance==0), the grant is held, so the output flit stays stable while valid && !ready.
+rtl/common/mq_rr_arb.sv.bak:4:module mq_rr_arb #(parameter integer N = 4) (
+rtl/common/mq_rr_arb.sv.bak:11:    localparam integer PW = (N > 1) ? $clog2(N) : 1;
+rtl/common/mq_fifo.sv.width.bak:2:// Synchronous FWFT FIFO, DEPTH must be a power of two (>=2). push/pop are expected to be handshake-qualified
+rtl/common/mq_fifo.sv.width.bak:4:module mq_fifo #(parameter integer W = `MQ_W, parameter integer DEPTH = 4) (
+rtl/common/mq_fifo.sv.width.bak:17:    localparam integer AW = $clog2(DEPTH);
+rtl/common/mq_rr_arb.sv.bak.20261026_203342:3:module mq_rr_arb #(parameter integer N = 4) (
+rtl/common/mq_rr_arb.sv.bak.20261026_203342:10:    localparam integer PW = (N > 1) ? $clog2(N) : 1;
+rtl/common/mq_funcs.svh:2:// muqarnas_route_unit, SIDE=4, DOMAIN_SIZE=2). Tile-local index (loc): 0=top-left 1=top-right 2=bottom-left 3=bottom-right.
+rtl/common/mq_fifo.sv:2:// Synchronous FWFT FIFO, DEPTH must be a power of two (>=2). push/pop are expected to be handshake-qualified
+rtl/common/mq_fifo.sv:4:module mq_fifo #(parameter integer W = `MQ_W, parameter integer DEPTH = 4) (
+rtl/common/mq_fifo.sv:17:    localparam integer AW = $clog2(DEPTH);
+rtl/common/mq_fifo.sv:18:    localparam [AW:0] DEPTH_COUNT = (AW+1)'(DEPTH);
+rtl/common/mq_rr_arb.sv:3:module mq_rr_arb #(parameter integer N = 4) (
+rtl/common/mq_rr_arb.sv:10:    localparam integer PW = (N > 1) ? $clog2(N) : 1;
+rtl/common/mq_rr_arb.sv:11:    localparam [PW:0] N_EXT = N;
+rtl/common/mq_rr_arb.sv:12:    localparam [PW-1:0] LAST_IDX = N - 1;
+rtl/common/mq_rr_arb.sv.broken:2:// Round-robin arbiter with grant LOCK: once a requester is granted and the transfer has not completed
+rtl/common/mq_rr_arb.sv.broken:3:// (advance==0), the grant is held, so the output flit stays stable while valid && !ready.
+rtl/common/mq_rr_arb.sv.broken:4:module mq_rr_arb #(parameter integer N = 4) (
+rtl/common/mq_rr_arb.sv.broken:11:    localparam integer PW = (N > 1) ? $clog2(N) : 1;
+rtl/common/mq_rr_arb.sv.width.bak:3:module mq_rr_arb #(parameter integer N = 4) (
+rtl/common/mq_rr_arb.sv.width.bak:10:    localparam integer PW = (N > 1) ? $clog2(N) : 1;
+rtl/common/mq_defs.svh:2://   Single-flit packet, 40 bits: [39:36] dst PE id, [35:32] src PE id, [31:16] pid, [15:0] payload.
+rtl/common/mq_defs.svh:3://   pid == 0 is reserved (never used by a legal packet).
+rtl/routing/muqarnas_route_unit.sv:2:// This is route-selection RTL, not a complete buffered router datapath.
+rtl/routing/muqarnas_route_unit.sv:3:module muqarnas_route_unit #(
+rtl/routing/muqarnas_route_unit.sv:10:    input  logic                  mesh_mode,
+rtl/routing/muqarnas_route_unit.sv:11:    input  logic                  axial_enable,
+rtl/routing/muqarnas_route_unit.sv:12:    input  logic                  diagonal_enable,
+rtl/routing/muqarnas_route_unit.sv:13:    input  logic [N_MOTIFS-1:0]   diagonal_choice, // 0=main diagonal, 1=anti-diagonal
+rtl/routing/muqarnas_route_unit.sv:18:    output logic                  route_error,
+rtl/routing/muqarnas_route_unit.sv:21:    localparam integer SIDE = (N_PES == 16) ? 4 : 16;
+rtl/routing/muqarnas_route_unit.sv:22:    localparam integer DOMAIN_SIZE = (N_PES == 16) ? 2 : 4;
+rtl/routing/muqarnas_route_unit.sv:23:    localparam integer DOMAINS_PER_SIDE = SIDE / DOMAIN_SIZE;
+rtl/routing/muqarnas_route_unit.sv:24:    localparam integer MOTIFS_PER_DOMAIN = (DOMAIN_SIZE/2) * (DOMAIN_SIZE/2);
+rtl/routing/muqarnas_route_unit.sv:25:    localparam integer ROOT_ID = N_PES + N_DOMAINS + N_REGIONS;
+rtl/routing/muqarnas_route_unit.sv:56:        route_error      = 1'b0;
+rtl/routing/muqarnas_route_unit.sv:69:            route_error = 1'b1;
+rtl/routing/muqarnas_route_unit.sv:71:            route_error = 1'b1;
+rtl/routing/muqarnas_route_unit.sv:76:            if (mesh_mode) begin
+rtl/routing/muqarnas_route_unit.sv:78:                    route_error = 1'b1;
+rtl/routing/muqarnas_route_unit.sv:107:                        if (axial_enable && ((row_delta + col_delta) == 1))
+rtl/routing/muqarnas_route_unit.sv:109:                        if (diagonal_enable && (row_delta == 1) && (col_delta == 1)) begin
+rtl/routing/muqarnas_route_unit.sv:112:                            // FIX-1 (see CHANGELOG.md): a diagonal link exists only inside ONE aligned
+rtl/routing/muqarnas_route_unit.sv:113:                            // 2x2 motif. Without this check, in 256-PE mode a diagonal pair straddling
+rtl/routing/muqarnas_route_unit.sv:125:                                if (((diagonal_choice[motif_index] == 1'b0) && main_diag) ||
+rtl/routing/muqarnas_route_unit.sv:126:                                    ((diagonal_choice[motif_index] == 1'b1) && !main_diag))
+rtl/routing/muqarnas_route_unit.sv:161:                route_error = 1'b1;
+rtl/routing/muqarnas_route_unit.sv:168:// diagonal enable bits; asserting both is forbidden. A deployed config register
+rtl/routing/muqarnas_route_unit.sv:173:    input  logic [2*N_MOTIFS-1:0] diagonal_enable_pair,
+rtl/routing/muqarnas_route_unit.sv:180:            if (diagonal_enable_pair[2*i] && diagonal_enable_pair[2*i+1])
+rtl/router/mq_tile.sv:2:// PE/router tile. TERMINAL-ONLY: it injects packets (from its PE) and ejects packets (to its PE); it never
+rtl/router/mq_tile.sv:3:// forwards transit traffic. A locally injected packet leaves on the tree uplink or, if the destination is in the
+rtl/router/mq_tile.sv:5:// tile (single-hop express rule). Lateral index k: 0 = H (loc^1), 1 = V (loc^2), 2 = D (loc^3).
+rtl/router/mq_tile.sv:8:    parameter integer DEPTH = 4
+rtl/router/mq_tile.sv:14:    input  wire [`MQ_W-1:0]      tx_flit,
+rtl/router/mq_tile.sv:17:    output wire [`MQ_W-1:0]      rx_flit,
+rtl/router/mq_tile.sv:21:    output wire [`MQ_W-1:0]      up_out_flit,
+rtl/router/mq_tile.sv:24:    input  wire [`MQ_W-1:0]      up_in_flit,
+rtl/router/mq_tile.sv:28:    output wire [3*`MQ_W-1:0]    lat_out_flit,
+rtl/router/mq_tile.sv:31:    input  wire [3*`MQ_W-1:0]    lat_in_flit,
+rtl/router/mq_tile.sv:35:    output wire                  err_pulse,       // illegal injected packet (self-send or wrong src) dropped
+rtl/router/mq_tile.sv:42:    localparam integer W      = `MQ_W;
+rtl/router/mq_tile.sv:43:    localparam integer MY_DOM = mq_dom(PE);
+rtl/router/mq_tile.sv:44:    localparam integer MY_LOC = mq_loc(PE);
+rtl/router/mq_tile.sv:45:    localparam [3:0] PE_ID = 4'(PE);
+rtl/router/mq_tile.sv:46:    localparam integer CW     = $clog2(DEPTH) + 1;
+rtl/router/mq_tile.sv:49:    wire [3:0] t_dst = tx_flit[39:36];
+rtl/router/mq_tile.sv:50:    wire [3:0] t_src = tx_flit[35:32];
+rtl/router/mq_tile.sv:73:    assign up_out_flit   = tx_flit;
+rtl/router/mq_tile.sv:75:    assign lat_out_flit  = {tx_flit, tx_flit, tx_flit};
+rtl/router/mq_tile.sv:81:    wire [4*W-1:0] e_in_f = {lat_in_flit, up_in_flit};
+rtl/router/mq_tile.sv:88:            mq_fifo #(.W(W), .DEPTH(DEPTH)) u_fifo (
+rtl/router/mq_tile.sv:100:    mq_rr_arb #(.N(4)) u_arb (.clk(clk), .rst_n(rst_n), .req(e_req), .advance(rx_ready), .grant(e_gnt));
+rtl/router/mq_tile.sv:102:    assign rx_flit  = (e_head[0*W +: W] & {W{e_gnt[0]}}) | (e_head[1*W +: W] & {W{e_gnt[1]}}) |
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:3:// and for the root (NP=4: port d = domain d). Input-queued (FIFO per input), per-output round-robin
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:4:// arbitration, valid/ready on every port. Route is purely destination based (tree route).
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:9:    parameter integer DEPTH   = 4
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:14:    input  wire [NP*`MQ_W-1:0]     in_flit,
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:17:    output wire [NP*`MQ_W-1:0]     out_flit,
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:22:    output wire [7:0]              occ             // total flits buffered
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:25:    localparam integer W  = `MQ_W;
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:26:    localparam integer CW = $clog2(DEPTH) + 1;
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:42:            mq_fifo #(.W(W), .DEPTH(DEPTH)) u_fifo (
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:44:                .push(in_valid[gi] & ~f_full[gi]), .din(in_flit[gi*W +: W]), .full(f_full[gi]),
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:56:            mq_rr_arb #(.N(NP)) u_arb (
+rtl/router/mq_switch.sv.bak_outvalid_20261027_070707:67:            assign out_flit[go*W +: W] = mux;
+rtl/router/mq_switch.sv:3:// and for the root (NP=4: port d = domain d). Input-queued (FIFO per input), per-output round-robin
+rtl/router/mq_switch.sv:4:// arbitration, valid/ready on every port. Route is purely destination based (tree route).
+rtl/router/mq_switch.sv:9:    parameter integer DEPTH   = 4
+rtl/router/mq_switch.sv:14:    input  wire [NP*`MQ_W-1:0]     in_flit,
+rtl/router/mq_switch.sv:17:    output wire [NP*`MQ_W-1:0]     out_flit,
+rtl/router/mq_switch.sv:22:    output wire [7:0]              occ             // total flits buffered
+rtl/router/mq_switch.sv:25:    localparam integer W  = `MQ_W;
+rtl/router/mq_switch.sv:26:    localparam integer CW = $clog2(DEPTH) + 1;
+rtl/router/mq_switch.sv:42:            mq_fifo #(.W(W), .DEPTH(DEPTH)) u_fifo (
+rtl/router/mq_switch.sv:44:                .push(in_valid[gi] & ~f_full[gi]), .din(in_flit[gi*W +: W]), .full(f_full[gi]),
+rtl/router/mq_switch.sv:56:            mq_rr_arb #(.N(NP)) u_arb (
+rtl/router/mq_switch.sv:67:            assign out_flit[go*W +: W] = mux;
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:3:// and for the root (NP=4: port d = domain d). Input-queued (FIFO per input), per-output round-robin
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:4:// arbitration, valid/ready on every port. Route is purely destination based (tree route).
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:9:    parameter integer DEPTH   = 4
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:14:    input  wire [NP*`MQ_W-1:0]     in_flit,
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:17:    output wire [NP*`MQ_W-1:0]     out_flit,
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:22:    output wire [7:0]              occ             // total flits buffered
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:25:    localparam integer W  = `MQ_W;
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:26:    localparam integer CW = $clog2(DEPTH) + 1;
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:42:            mq_fifo #(.W(W), .DEPTH(DEPTH)) u_fifo (
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:44:                .push(in_valid[gi] & ~f_full[gi]), .din(in_flit[gi*W +: W]), .full(f_full[gi]),
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:56:            mq_rr_arb #(.N(NP)) u_arb (
+rtl/router/mq_switch.sv.bak_route_decode_20261027_065421:67:            assign out_flit[go*W +: W] = mux;
+rtl/top/muqarnas_noc16.sv:2:// Muqarnas-NoC, 16 PEs: 16 PE/router tiles, 4 domain switches (regional level), 1 root switch.
+rtl/top/muqarnas_noc16.sv:5:// Illegal configuration (both diagonals of a domain, crossing links) is REJECTED and never applied.
+rtl/top/muqarnas_noc16.sv:6:// A legal request is committed only when no tile holds a stalled (valid && !ready) packet, so that a
+rtl/top/muqarnas_noc16.sv:7:// presented packet never changes output channel while it is waiting.
+rtl/top/muqarnas_noc16.sv:8:module muqarnas_noc16 #(parameter integer DEPTH = 4) (
+rtl/top/muqarnas_noc16.sv:12:    input  wire [16*`MQ_W-1:0]       tx_flit,
+rtl/top/muqarnas_noc16.sv:15:    output wire [16*`MQ_W-1:0]       rx_flit,
+rtl/top/muqarnas_noc16.sv:17:    input  wire [23:0]               cfg_in,
+rtl/top/muqarnas_noc16.sv:18:    input  wire                      cfg_we,
+rtl/top/muqarnas_noc16.sv:19:    output wire                      cfg_reject,
+rtl/top/muqarnas_noc16.sv:20:    output wire                      cfg_pending,
+rtl/top/muqarnas_noc16.sv:21:    output wire [23:0]               cfg_active,
+rtl/top/muqarnas_noc16.sv:30:    localparam integer W = `MQ_W;
+rtl/top/muqarnas_noc16.sv:33:    reg [23:0] cfg_reg, cfg_next;
+rtl/top/muqarnas_noc16.sv:34:    reg        cfg_pend;
+rtl/top/muqarnas_noc16.sv:35:    reg        cfg_ok;
+rtl/top/muqarnas_noc16.sv:38:        cfg_ok = 1'b1;
+rtl/top/muqarnas_noc16.sv:40:            if (cfg_in[cd*6 + 4] && cfg_in[cd*6 + 5]) cfg_ok = 1'b0;   // crossing diagonals forbidden
+rtl/top/muqarnas_noc16.sv:42:    assign cfg_reject  = cfg_we & ~cfg_ok;
+rtl/top/muqarnas_noc16.sv:43:    assign cfg_pending = cfg_pend;
+rtl/top/muqarnas_noc16.sv:44:    assign cfg_active  = cfg_reg;
+rtl/top/muqarnas_noc16.sv:48:            cfg_reg <= 24'd0; cfg_next <= 24'd0; cfg_pend <= 1'b0;
+rtl/top/muqarnas_noc16.sv:50:            if (cfg_we && cfg_ok) begin cfg_next <= cfg_in; cfg_pend <= 1'b1; end
+rtl/top/muqarnas_noc16.sv:51:            else if (cfg_pend && !any_stalled) begin cfg_reg <= cfg_next; cfg_pend <= 1'b0; end
+rtl/top/muqarnas_noc16.sv:77:                localparam integer PE = mq_pe(d, l);
+rtl/top/muqarnas_noc16.sv:79:                assign t_link_en[PE*3 + 0] = cfg_reg[d*6 + (l >> 1)];
+rtl/top/muqarnas_noc16.sv:80:                assign t_link_en[PE*3 + 1] = cfg_reg[d*6 + 2 + (l & 1)];
+rtl/top/muqarnas_noc16.sv:81:                assign t_link_en[PE*3 + 2] = cfg_reg[d*6 + 4 + (((l == 1) || (l == 2)) ? 1 : 0)];
+rtl/top/muqarnas_noc16.sv:84:                    .tx_valid(tx_valid[PE]), .tx_flit(tx_flit[PE*W +: W]), .tx_ready(tx_ready[PE]),
+rtl/top/muqarnas_noc16.sv:85:                    .rx_valid(rx_valid[PE]), .rx_flit(rx_flit[PE*W +: W]), .rx_ready(rx_ready[PE]),
+rtl/top/muqarnas_noc16.sv:86:                    .up_out_valid(t_up_out_v[PE]), .up_out_flit(t_up_out_f[PE*W +: W]), .up_out_ready(t_up_out_r[PE]),
+rtl/top/muqarnas_noc16.sv:87:                    .up_in_valid(t_up_in_v[PE]),   .up_in_flit(t_up_in_f[PE*W +: W]),   .up_in_ready(t_up_in_r[PE]),
+rtl/top/muqarnas_noc16.sv:88:                    .lat_out_valid(t_lat_out_v[PE*3 +: 3]), .lat_out_flit(t_lat_out_f[PE*3*W +: 3*W]),
+rtl/top/muqarnas_noc16.sv:90:                    .lat_in_valid(t_lat_in_v[PE*3 +: 3]),   .lat_in_flit(t_lat_in_f[PE*3*W +: 3*W]),
+rtl/top/muqarnas_noc16.sv:104:                    localparam integer PP = mq_pe(d, l ^ (k + 1));
+rtl/top/muqarnas_noc16.sv:112:                .in_valid(sw_in_v[d*5 +: 5]), .in_flit(sw_in_f[d*5*W +: 5*W]), .in_ready(sw_in_r[d*5 +: 5]),
+rtl/top/muqarnas_noc16.sv:113:                .out_valid(sw_out_v[d*5 +: 5]), .out_flit(sw_out_f[d*5*W +: 5*W]), .out_ready(sw_out_r[d*5 +: 5]),
+rtl/top/muqarnas_noc16.sv:127:        .in_valid(root_in_v), .in_flit(root_in_f), .in_ready(root_in_r),
+rtl/top/muqarnas_noc16.sv:128:        .out_valid(root_out_v), .out_flit(root_out_f), .out_ready(root_out_r),
+tb/mq_hs_checker.sv:3://   if valid && !ready in cycle n then in cycle n+1 valid must still be 1 AND the flit must be unchanged.
+tb/mq_hs_checker.sv:8:    input  wire [N*W-1:0]     flit,
+tb/mq_hs_checker.sv:22:                    if (!valid[i] || (flit[i*W +: W] !== pf[i*W +: W])) nv = nv + 1;
+tb/mq_hs_checker.sv:24:            pv <= valid; pr <= ready; pf <= flit;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:4:// Latency definition: cycles from the TX handshake (network accepts the flit) to the RX handshake at the
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:7:    localparam integer W    = `MQ_W;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:8:    localparam integer MAXP = 65536;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:9:    localparam integer QD   = 512;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:15:    reg  [16*W-1:0]   tx_flit_r;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:18:    wire [16*W-1:0]   rx_flit;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:20:    reg  [23:0]       cfg_in;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:21:    reg               cfg_we;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:22:    wire              cfg_reject, cfg_pending;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:23:    wire [23:0]       cfg_active;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:31:        .tx_valid(tx_valid), .tx_flit(tx_flit_r), .tx_ready(tx_ready),
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:32:        .rx_valid(rx_valid), .rx_flit(rx_flit), .rx_ready(rx_ready_r),
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:33:        .cfg_in(cfg_in), .cfg_we(cfg_we), .cfg_reject(cfg_reject), .cfg_pending(cfg_pending),
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:34:        .cfg_active(cfg_active), .err_cnt(err_cnt), .ovf_any(ovf_any), .unf_any(unf_any),
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:38:    mq_hs_checker #(.N(16)) c_up   (.clk(clk), .rst_n(rst_n), .valid(dut.t_up_out_v),  .flit(dut.t_up_out_f),  .ready(dut.t_up_out_r),  .violations(viol_up));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:39:    mq_hs_checker #(.N(48)) c_lat  (.clk(clk), .rst_n(rst_n), .valid(dut.t_lat_out_v), .flit(dut.t_lat_out_f), .ready(dut.t_lat_out_r), .violations(viol_lat));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:40:    mq_hs_checker #(.N(20)) c_sw   (.clk(clk), .rst_n(rst_n), .valid(dut.sw_out_v),    .flit(dut.sw_out_f),    .ready(dut.sw_out_r),    .violations(viol_sw));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:41:    mq_hs_checker #(.N(4))  c_root (.clk(clk), .rst_n(rst_n), .valid(dut.root_out_v),  .flit(dut.root_out_f),  .ready(dut.root_out_r),  .violations(viol_root));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:42:    mq_hs_checker #(.N(16)) c_rx   (.clk(clk), .rst_n(rst_n), .valid(rx_valid),        .flit(rx_flit),         .ready(rx_ready_r),      .violations(viol_rx));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:106:            // Packet scoreboard entries are initialized individually before use.
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:119:    // ------------------------------------------------------------ packet creation / checking
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:120:    reg [W-1:0] new_flit;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:121:    task build_flit(input integer src, input integer dst, input integer sf);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:134:                new_flit = {dst[3:0], src[3:0], pid, pay};
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:137:                new_flit = {dst[3:0], sf[3:0], 16'h0000, 16'hBAD0};
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:145:            pid = tx_flit_r[i*W + 16 +: 16];
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:159:                n_unknown = n_unknown + 1; tb_error("rx of unknown/unsent packet");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:161:                n_dup = n_dup + 1; tb_error("duplicate packet delivery");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:164:                    n_misdel = n_misdel + 1; tb_error("packet delivered to wrong PE");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:207:                    3: begin                                         // nearest neighbour (mesh adjacency)
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:241:                    rxf = rx_flit[i_pe*W +: W];
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:254:                        build_flit(i_pe, qd_i, qs_i);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:255:                        tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:260:                            build_flit(i_pe, g_dst, i_pe);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:261:                            tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:277:        if (ovf_any) tb_error("FIFO overflow attempt (push while full)");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:278:        if (unf_any) tb_error("FIFO underflow attempt (pop while empty)");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:286:            gen_on = 1'b0; meas_on = 1'b0; tx_valid = 16'd0; cfg_we = 1'b0; cfg_in = 24'd0;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:296:    task cfg_write(input [23:0] v);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:298:            @(negedge clk); cfg_in = v; cfg_we = 1'b1;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:299:            @(negedge clk); cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:302:    task cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:306:            while (cfg_pending && t < 5000) begin @(negedge clk); t = t + 1; end
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:307:            if (cfg_pending) tb_error("config commit timeout");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:339:                tb_error("drain timeout: packets stuck / lost (possible deadlock)");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:356:            if (lost != 0) begin tb_errors = tb_errors + 1; $display("FAIL: test %0d: %0d packets LOST", test_id, lost); end
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:375:    function integer last_lat;     // latency of most recently created legal packet
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:404:            cfg_write(cv); cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:432:    reg [23:0] cfg_before;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:441:        rst_n = 1'b1; tx_valid = 16'd0; tx_flit_r = {(16*W){1'b0}}; rx_ready_r = {16{1'b1}}; cfg_in = 24'd0; cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:447:        fd_pkt = $fopen("results/raw/packets_directed.csv", "w");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:451:        $fdisplay(fd_met, "pattern,cfg_mode,rate_per_1000,seed,warmup_cycles,measure_cycles,created,accepted,delivered,dup,corrupt,misdelivered,pdr_lt_1,mean_latency_cycles,median_latency,p95_latency,p99_latency,max_latency,accepted_flits_per_cycle_per_pe,delivered_flits_per_cycle_per_pe,injection_stall_cycles,mean_buffered_flits,max_buffered_flits,arb_conflicts");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:461:        if (cfg_active !== 24'd0) tb_error("cfg not zero after reset");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:465:        // ---- T02 single packet, far destination (inter-domain: tile-switch-root-switch-tile)
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:466:        start_test(2, "single_packet_inter_domain");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:472:        // ---- T03 adjacent PEs: tree-only vs express
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:473:        start_test(3, "adjacent_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:475:        cfg_write(rep6(6'h0F)); cfg_wait; enqueue(0, 1, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:476:        $display("  PE0->PE1 latency: tree-only=%0d express=%0d", lat_t, lat_x);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:477:        if (!(lat_x < lat_t)) tb_error("express latency not lower than tree latency");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:480:        // ---- T04 non-adjacent (diagonal) PEs inside a domain
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:481:        start_test(4, "diagonal_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:483:        cfg_write(rep6(6'h10)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:484:        cfg_write(rep6(6'h20)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_d = last_lat(1'b0);   // anti-diagonal enabled: 0->5 is MAIN -> tree
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:486:        if (!(lat_x < lat_dt)) tb_error("diagonal express not faster");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:487:        if (lat_d != lat_dt) tb_error("wrong-orientation diagonal must fall back to tree latency");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:495:            if (cm_i == 1) begin cfg_write(rep6(6'h1F)); cfg_wait; end
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:520:        if (conf_sum == 0) tb_error("no arbitration conflict observed under 15-to-1 contention");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:521:        $display("  arbitration conflicts observed = %0d", conf_sum);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:524:        // ---- T10 backpressure: destination PE9 stalls, FIFOs fill, then recovery
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:525:        start_test(10, "backpressure_fifo_full_recovery");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:530:        if (n_rcv != 0) tb_error("packet delivered to a stalled PE");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:533:        $display("  during stall: max buffered flits=%0d, pending sources mask=%h", occ_max, tx_valid);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:548:        cfg_write(rep6(6'h0F)); cfg_wait; cfg_before = cfg_active;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:549:        @(negedge clk); cfg_in = {6'h00, 6'h30, 6'h00, 6'h00}; cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:550:        if (cfg_reject !== 1'b1) tb_error("config with both diagonals of a domain was NOT rejected");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:551:        @(negedge clk); cfg_we = 1'b0; repeat (5) @(negedge clk);
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:552:        if (cfg_active !== cfg_before) tb_error("rejected config altered the active configuration");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:553:        if (cfg_pending) tb_error("rejected config left pending");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:554:        @(negedge clk); cfg_in = rep6(6'h1F); cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:555:        if (cfg_reject !== 1'b0) tb_error("legal config rejected");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:556:        @(negedge clk); cfg_we = 1'b0; cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:557:        if (cfg_active !== rep6(6'h1F)) tb_error("legal config not applied");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:565:            rnd(rr1); s = rr1 % 7; cfg_write(rep6(vlist[s]));
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:569:        // ---- T14 illegal injected packets: self-send and wrong source field are dropped + counted
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:570:        start_test(14, "illegal_packets_dropped_and_counted");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:574:        enqueue(2, 11, 2);     // one legal packet in between
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:576:        if (n_bad_sent != 2) tb_error("expected exactly 2 illegal packets consumed");
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:591:        enqueue(1, 14, 1); drain(300);                    // one legal delivered packet (pid 1)
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:601:        rxf = {4'd14, 4'd1, 16'd999, 16'h1234}; check_rx(14, rxf);   if (st_errs != 1) begin selftest_mode = 1'b0; tb_error("checker missed UNKNOWN packet"); selftest_mode = 1'b1; end
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:605:        // lost-packet detector: pretend a sent packet never arrived
+tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024:612:        if (lat_x < 1) tb_error("lost-packet scan failed to detect missing packet");
+tb/tb_unit_arb.sv:2:module tb_unit_arb;
+tb/tb_unit_arb.sv:5:    mq_rr_arb #(.N(5)) dut (.clk(clk), .rst_n(rst_n), .req(req), .advance(adv), .grant(gnt));
+tb/tb_unit_arb.sv:25:        if (errors == 0) $display("UNIT_ARB: PASS"); else $display("UNIT_ARB: FAIL");
+tb/tb_openloop_muqarnas_noc16.sv:5:    parameter integer SRC_Q_DEPTH = 64,
+tb/tb_openloop_muqarnas_noc16.sv:8:    localparam integer N_PE = 16;
+tb/tb_openloop_muqarnas_noc16.sv:9:    localparam integer W = `MQ_W;
+tb/tb_openloop_muqarnas_noc16.sv:14:    reg [N_PE*W-1:0] tx_flit;
+tb/tb_openloop_muqarnas_noc16.sv:17:    wire [N_PE*W-1:0] rx_flit;
+tb/tb_openloop_muqarnas_noc16.sv:19:    reg [23:0] cfg_in;
+tb/tb_openloop_muqarnas_noc16.sv:20:    reg cfg_we;
+tb/tb_openloop_muqarnas_noc16.sv:21:    wire cfg_reject;
+tb/tb_openloop_muqarnas_noc16.sv:22:    wire cfg_pending;
+tb/tb_openloop_muqarnas_noc16.sv:23:    wire [23:0] cfg_active;
+tb/tb_openloop_muqarnas_noc16.sv:31:    reg [W-1:0] q_flit [0:N_PE-1][0:SRC_Q_DEPTH-1];
+tb/tb_openloop_muqarnas_noc16.sv:42:    reg packet_seen [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:43:    reg packet_accepted [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:44:    reg packet_delivered [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:45:    reg packet_dropped [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:46:    integer packet_src [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:47:    integer packet_dst [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:48:    integer packet_payload [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:49:    integer packet_phase [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:50:    integer packet_offer_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:51:    integer packet_queued_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:52:    integer packet_accept_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:53:    integer packet_delivery_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv:111:    integer cfg_mode;
+tb/tb_openloop_muqarnas_noc16.sv:114:    integer fd_packets;
+tb/tb_openloop_muqarnas_noc16.sv:181:        .tx_flit(tx_flit),
+tb/tb_openloop_muqarnas_noc16.sv:184:        .rx_flit(rx_flit),
+tb/tb_openloop_muqarnas_noc16.sv:186:        .cfg_in(cfg_in),
+tb/tb_openloop_muqarnas_noc16.sv:187:        .cfg_we(cfg_we),
+tb/tb_openloop_muqarnas_noc16.sv:188:        .cfg_reject(cfg_reject),
+tb/tb_openloop_muqarnas_noc16.sv:189:        .cfg_pending(cfg_pending),
+tb/tb_openloop_muqarnas_noc16.sv:190:        .cfg_active(cfg_active),
+tb/tb_openloop_muqarnas_noc16.sv:203:        .flit(tx_flit),
+tb/tb_openloop_muqarnas_noc16.sv:212:        .flit(rx_flit),
+tb/tb_openloop_muqarnas_noc16.sv:318:    task offer_packet(
+tb/tb_openloop_muqarnas_noc16.sv:352:                ((pid < 1) || (pid > MAX_PID) || packet_seen[pid])) begin
+tb/tb_openloop_muqarnas_noc16.sv:367:                packet_seen[pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv:368:                packet_src[pid] = src;
+tb/tb_openloop_muqarnas_noc16.sv:369:                packet_dst[pid] = dst;
+tb/tb_openloop_muqarnas_noc16.sv:370:                packet_payload[pid] = payload;
+tb/tb_openloop_muqarnas_noc16.sv:371:                packet_phase[pid] = phase;
+tb/tb_openloop_muqarnas_noc16.sv:372:                packet_offer_cycle[pid] = offer_cycle;
+tb/tb_openloop_muqarnas_noc16.sv:373:                packet_queued_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv:374:                packet_accept_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv:375:                packet_delivery_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv:387:                    q_flit[src][slot] = {dst[3:0], src[3:0], pid[15:0], payload[15:0]};
+tb/tb_openloop_muqarnas_noc16.sv:391:                    packet_queued_cycle[pid] = offer_cycle;
+tb/tb_openloop_muqarnas_noc16.sv:396:                    packet_dropped[pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv:430:                    tx_flit[pe*W +: W] = q_flit[pe][q_head[pe]];
+tb/tb_openloop_muqarnas_noc16.sv:439:                offer_packet(trace_cycle[trace_cursor],
+tb/tb_openloop_muqarnas_noc16.sv:465:                    offer_packet(current_tick, pe, 0, -1, 0);
+tb/tb_openloop_muqarnas_noc16.sv:565:                "mode,pattern,seed,cfg_mode,src_queue_depth,overflow_policy,warmup_cycles,measurement_cycles,offered_total,queued_total,accepted_total,delivered_total,dropped_total,undelivered_total,offered_measurement,queued_measurement,accepted_measurement,delivered_measurement,dropped_measurement,undelivered_measurement,offered_event_window_packets_per_cycle,accepted_event_window_packets_per_cycle,delivered_event_window_packets_per_cycle,offered_event_window_packets_per_cycle_per_pe,accepted_event_window_packets_per_cycle_per_pe,delivered_event_window_packets_per_cycle_per_pe,source_wait_mean_cycles,network_latency_mean_cycles,end_to_end_mean_cycles,latency_samples,protocol_errors,policy_errors,drain_complete");
+tb/tb_openloop_muqarnas_noc16.sv:568:                mode_name, pattern_name, seed, cfg_mode, SRC_Q_DEPTH,
+tb/tb_openloop_muqarnas_noc16.sv:583:                "pe,offered_packets,queued_packets,accepted_packets,delivered_packets,dropped_packets,offered_packets_per_cycle,accepted_packets_per_cycle,delivered_packets_per_cycle");
+tb/tb_openloop_muqarnas_noc16.sv:594:            $fdisplay(fd_packets,
+tb/tb_openloop_muqarnas_noc16.sv:597:                if (packet_seen[pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv:598:                    status_code = packet_delivered[pid] ? 3 :
+tb/tb_openloop_muqarnas_noc16.sv:599:                                  packet_dropped[pid] ? 4 :
+tb/tb_openloop_muqarnas_noc16.sv:600:                                  packet_accepted[pid] ? 2 : 5;
+tb/tb_openloop_muqarnas_noc16.sv:601:                    $fdisplay(fd_packets, "%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%s",
+tb/tb_openloop_muqarnas_noc16.sv:602:                        pid, packet_src[pid], packet_dst[pid],
+tb/tb_openloop_muqarnas_noc16.sv:603:                        packet_payload[pid], packet_phase[pid],
+tb/tb_openloop_muqarnas_noc16.sv:604:                        packet_offer_cycle[pid], packet_queued_cycle[pid],
+tb/tb_openloop_muqarnas_noc16.sv:605:                        packet_accept_cycle[pid], packet_delivery_cycle[pid],
+tb/tb_openloop_muqarnas_noc16.sv:607:                        packet_dropped[pid] ? "SOURCE_QUEUE_FULL" : "");
+tb/tb_openloop_muqarnas_noc16.sv:626:                    temp_pid = tx_flit[p*W + 16 +: 16];
+tb/tb_openloop_muqarnas_noc16.sv:628:                        !packet_seen[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv:629:                        packet_accepted[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv:630:                        packet_dropped[temp_pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv:634:                        packet_accepted[temp_pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv:635:                        packet_accept_cycle[temp_pid] = run_cycle;
+tb/tb_openloop_muqarnas_noc16.sv:638:                        if (packet_phase[temp_pid])
+tb/tb_openloop_muqarnas_noc16.sv:649:                    temp_pid = rx_flit[p*W + 16 +: 16];
+tb/tb_openloop_muqarnas_noc16.sv:650:                    temp_src = rx_flit[p*W + 32 +: 4];
+tb/tb_openloop_muqarnas_noc16.sv:651:                    temp_dst = rx_flit[p*W + 36 +: 4];
+tb/tb_openloop_muqarnas_noc16.sv:652:                    temp_payload = rx_flit[p*W +: 16];
+tb/tb_openloop_muqarnas_noc16.sv:654:                        !packet_seen[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv:655:                        !packet_accepted[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv:656:                        packet_delivered[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv:657:                        (temp_src != packet_src[temp_pid]) ||
+tb/tb_openloop_muqarnas_noc16.sv:659:                        (temp_dst != packet_dst[temp_pid]) ||
+tb/tb_openloop_muqarnas_noc16.sv:660:                        (temp_payload != packet_payload[temp_pid])) begin
+tb/tb_openloop_muqarnas_noc16.sv:665:                        packet_delivered[temp_pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv:666:                        packet_delivery_cycle[temp_pid] = run_cycle;
+tb/tb_openloop_muqarnas_noc16.sv:669:                        if (packet_phase[temp_pid])
+tb/tb_openloop_muqarnas_noc16.sv:676:                        if (packet_phase[temp_pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv:677:                            temp_source_wait = packet_accept_cycle[temp_pid] -
+tb/tb_openloop_muqarnas_noc16.sv:678:                                               packet_offer_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv:680:                                                   packet_accept_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv:682:                                              packet_offer_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv:699:        tx_flit = {(N_PE*W){1'b0}};
+tb/tb_openloop_muqarnas_noc16.sv:701:        cfg_in = 24'd0;
+tb/tb_openloop_muqarnas_noc16.sv:702:        cfg_we = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:739:        cfg_mode = 0;
+tb/tb_openloop_muqarnas_noc16.sv:756:        if ($value$plusargs("cfg=%d", cfg_mode)) begin end
+tb/tb_openloop_muqarnas_noc16.sv:778:        if ((cfg_mode != 0) && (cfg_mode != 1))
+tb/tb_openloop_muqarnas_noc16.sv:779:            $fatal(1, "cfg must be 0 (tree-only) or 1 (express)");
+tb/tb_openloop_muqarnas_noc16.sv:782:            packet_seen[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:783:            packet_accepted[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:784:            packet_delivered[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:785:            packet_dropped[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:786:            packet_accept_cycle[i] = -1;
+tb/tb_openloop_muqarnas_noc16.sv:787:            packet_delivery_cycle[i] = -1;
+tb/tb_openloop_muqarnas_noc16.sv:812:        file_path = $sformatf("%s/packet_events.csv", outdir);
+tb/tb_openloop_muqarnas_noc16.sv:813:        fd_packets = $fopen(file_path, "w");
+tb/tb_openloop_muqarnas_noc16.sv:814:        if (fd_packets == 0) $fatal(1, "Cannot open packet output: %s", file_path);
+tb/tb_openloop_muqarnas_noc16.sv:825:        cfg_in = (cfg_mode == 0) ? 24'd0 : 24'h7df7df;
+tb/tb_openloop_muqarnas_noc16.sv:826:        cfg_we = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv:828:        cfg_we = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv:830:        while (cfg_pending && (i < 20)) begin
+tb/tb_openloop_muqarnas_noc16.sv:834:        if (cfg_pending || cfg_reject || (cfg_active != cfg_in))
+tb/tb_openloop_muqarnas_noc16.sv:862:            if (packet_seen[i] &&
+tb/tb_openloop_muqarnas_noc16.sv:863:                !packet_delivered[i] &&
+tb/tb_openloop_muqarnas_noc16.sv:864:                !packet_dropped[i]) begin
+tb/tb_openloop_muqarnas_noc16.sv:866:                if (packet_phase[i])
+tb/tb_openloop_muqarnas_noc16.sv:891:            $display("OPENLOOP_ERROR: packet conservation failed");
+tb/tb_openloop_muqarnas_noc16.sv:896:        $fclose(fd_packets);
+tb/tb_route_exhaustive.sv:2:// Exhaustive/near-exhaustive walk of the route unit (works on rtl/original or rtl/routing version).
+tb/tb_route_exhaustive.sv:4://   * a PE->PE hop is legal only inside one domain: axial = Manhattan distance 1 (needs axial_enable);
+tb/tb_route_exhaustive.sv:5://     diagonal = pair inside ONE aligned 2x2 motif, orientation selected by diagonal_choice[motif];
+tb/tb_route_exhaustive.sv:6://   * every walk must terminate with 'deliver' within the hop bound, and never raise route_error for legal ids.
+tb/tb_route_exhaustive.sv:7:module tb_route_exhaustive;
+tb/tb_route_exhaustive.sv:8:    reg mesh, ax, dg;
+tb/tb_route_exhaustive.sv:12:    muqarnas_route_unit #(.N_PES(16)) u16 (.mesh_mode(mesh), .axial_enable(ax), .diagonal_enable(dg), .diagonal_choice(ch16),
+tb/tb_route_exhaustive.sv:13:        .current_node_id(c16), .destination_pe_id(d16), .next_hop_valid(v16), .deliver(dl16), .route_error(e16), .next_hop_node_id(n16));
+tb/tb_route_exhaustive.sv:14:    muqarnas_route_unit #(.N_PES(256)) u256 (.mesh_mode(mesh), .axial_enable(ax), .diagonal_enable(dg), .diagonal_choice(ch256),
+tb/tb_route_exhaustive.sv:15:        .current_node_id(c256), .destination_pe_id(d256), .next_hop_valid(v256), .deliver(dl256), .route_error(e256), .next_hop_node_id(n256));
+tb/tb_route_exhaustive.sv:25:    function integer edge_legal; input integer N; input integer a; input integer b; input integer axial; input integer diag; input [63:0] choice;
+tb/tb_route_exhaustive.sv:33:                if (dr + dc == 1) edge_legal = axial;
+tb/tb_route_exhaustive.sv:53:                if (e16) begin errors = errors + 1; $display("ERR16 route_error cur=%0d dst=%0d", cur, d); done = 1; end
+tb/tb_route_exhaustive.sv:58:                    if (!mesh && cur < 16 && nx < 16 && !edge_legal(16, cur, nx, ax, dg, {60'd0, ch16})) begin
+tb/tb_route_exhaustive.sv:79:                if (e256) begin errors = errors + 1; $display("ERR256 route_error cur=%0d dst=%0d", cur, d); done = 1; end
+tb/tb_route_exhaustive.sv:84:                    if (!mesh && cur < 256 && nx < 256 && !edge_legal(256, cur, nx, ax, dg, ch256)) begin
+tb/tb_route_exhaustive.sv:101:        errors = 0; illegal_edges = 0; walks = 0; undelivered = 0; maxh16 = 0; maxh256 = 0; mesh = 0;
+tb/tb_route_exhaustive.sv:109:        // 256 PE: 4 (axial,diag) combos x 4 choice patterns, all sources, destinations sampled with stride 3
+tb/tb_route_exhaustive.sv:115:        // mesh mode: hop count must equal Manhattan distance
+tb/tb_route_exhaustive.sv:116:        mesh = 1; ax = 0; dg = 0; ch16 = 0; ch256 = 0;
+tb/tb_route_exhaustive.sv:120:            if (hops != sd) begin errors = errors + 1; $display("MESH16 hop mismatch %0d->%0d hops=%0d manhattan=%0d", s, d, hops, sd); end
+tb/tb_route_exhaustive.sv:122:        mesh = 0;
+tb/tb_route_exhaustive.sv:127:        mesh = 1; c16 = 16; d16 = 3; #1; if (!e16) begin errors = errors + 1; $display("FAIL: mesh with switch node not flagged"); end
+tb/tb_route_exhaustive.sv:128:        mesh = 0;
+tb/tb_route_exhaustive.sv:129:        $display("ROUTE_EXH: walks=%0d undelivered=%0d illegal_direct_edges=%0d errors=%0d", walks, undelivered, illegal_edges, errors);
+tb/tb_route_exhaustive.sv:130:        if (errors == 0) $display("ROUTE_EXH: PASS"); else $display("ROUTE_EXH: FAIL");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:5:    parameter integer SRC_Q_DEPTH = 64,
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:8:    localparam integer N_PE = 16;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:9:    localparam integer W = `MQ_W;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:14:    reg [N_PE*W-1:0] tx_flit;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:17:    wire [N_PE*W-1:0] rx_flit;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:19:    reg [23:0] cfg_in;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:20:    reg cfg_we;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:21:    wire cfg_reject;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:22:    wire cfg_pending;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:23:    wire [23:0] cfg_active;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:31:    reg [W-1:0] q_flit [0:N_PE-1][0:SRC_Q_DEPTH-1];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:42:    reg packet_seen [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:43:    reg packet_accepted [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:44:    reg packet_delivered [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:45:    reg packet_dropped [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:46:    integer packet_src [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:47:    integer packet_dst [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:48:    integer packet_payload [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:49:    integer packet_phase [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:50:    integer packet_offer_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:51:    integer packet_queued_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:52:    integer packet_accept_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:53:    integer packet_delivery_cycle [0:MAX_PID];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:111:    integer cfg_mode;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:114:    integer fd_packets;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:181:        .tx_flit(tx_flit),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:184:        .rx_flit(rx_flit),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:186:        .cfg_in(cfg_in),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:187:        .cfg_we(cfg_we),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:188:        .cfg_reject(cfg_reject),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:189:        .cfg_pending(cfg_pending),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:190:        .cfg_active(cfg_active),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:203:        .flit(tx_flit),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:212:        .flit(rx_flit),
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:318:    task offer_packet(
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:352:                ((pid < 1) || (pid > MAX_PID) || packet_seen[pid])) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:367:                packet_seen[pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:368:                packet_src[pid] = src;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:369:                packet_dst[pid] = dst;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:370:                packet_payload[pid] = payload;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:371:                packet_phase[pid] = phase;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:372:                packet_offer_cycle[pid] = offer_cycle;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:373:                packet_queued_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:374:                packet_accept_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:375:                packet_delivery_cycle[pid] = -1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:387:                    q_flit[src][slot] = {dst[3:0], src[3:0], pid[15:0], payload[15:0]};
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:391:                    packet_queued_cycle[pid] = offer_cycle;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:396:                    packet_dropped[pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:430:                    tx_flit[pe*W +: W] = q_flit[pe][q_head[pe]];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:439:                offer_packet(trace_cycle[trace_cursor],
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:465:                    offer_packet(current_tick, pe, 0, -1, 0);
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:565:                "mode,pattern,seed,cfg_mode,src_queue_depth,overflow_policy,warmup_cycles,measurement_cycles,offered_total,queued_total,accepted_total,delivered_total,dropped_total,undelivered_total,offered_measurement,queued_measurement,accepted_measurement,delivered_measurement,dropped_measurement,undelivered_measurement,offered_event_window_packets_per_cycle,accepted_event_window_packets_per_cycle,delivered_event_window_packets_per_cycle,offered_event_window_packets_per_cycle_per_pe,accepted_event_window_packets_per_cycle_per_pe,delivered_event_window_packets_per_cycle_per_pe,source_wait_mean_cycles,network_latency_mean_cycles,end_to_end_mean_cycles,latency_samples,protocol_errors,policy_errors,drain_complete");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:568:                mode_name, pattern_name, seed, cfg_mode, SRC_Q_DEPTH,
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:583:                "pe,offered_packets,queued_packets,accepted_packets,delivered_packets,dropped_packets,offered_packets_per_cycle,accepted_packets_per_cycle,delivered_packets_per_cycle");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:594:            $fdisplay(fd_packets,
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:597:                if (packet_seen[pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:598:                    status_code = packet_delivered[pid] ? 3 :
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:599:                                  packet_dropped[pid] ? 4 :
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:600:                                  packet_accepted[pid] ? 2 : 5;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:601:                    $fdisplay(fd_packets, "%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%s",
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:602:                        pid, packet_src[pid], packet_dst[pid],
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:603:                        packet_payload[pid], packet_phase[pid],
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:604:                        packet_offer_cycle[pid], packet_queued_cycle[pid],
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:605:                        packet_accept_cycle[pid], packet_delivery_cycle[pid],
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:607:                        packet_dropped[pid] ? "SOURCE_QUEUE_FULL" : "");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:626:                    temp_pid = tx_flit[p*W + 16 +: 16];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:628:                        !packet_seen[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:629:                        packet_accepted[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:630:                        packet_dropped[temp_pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:634:                        packet_accepted[temp_pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:635:                        packet_accept_cycle[temp_pid] = run_cycle;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:638:                        if (packet_phase[temp_pid])
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:649:                    temp_pid = rx_flit[p*W + 16 +: 16];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:650:                    temp_src = rx_flit[p*W + 32 +: 4];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:651:                    temp_dst = rx_flit[p*W + 36 +: 4];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:652:                    temp_payload = rx_flit[p*W +: 16];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:654:                        !packet_seen[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:655:                        !packet_accepted[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:656:                        packet_delivered[temp_pid] ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:657:                        (temp_src != packet_src[temp_pid]) ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:659:                        (temp_dst != packet_dst[temp_pid]) ||
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:660:                        (temp_payload != packet_payload[temp_pid])) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:665:                        packet_delivered[temp_pid] = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:666:                        packet_delivery_cycle[temp_pid] = run_cycle;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:669:                        if (packet_phase[temp_pid])
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:676:                        if (packet_phase[temp_pid]) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:677:                            temp_source_wait = packet_accept_cycle[temp_pid] -
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:678:                                               packet_offer_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:680:                                                   packet_accept_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:682:                                              packet_offer_cycle[temp_pid];
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:699:        tx_flit = {(N_PE*W){1'b0}};
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:701:        cfg_in = 24'd0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:702:        cfg_we = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:739:        cfg_mode = 0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:756:        if ($value$plusargs("cfg=%d", cfg_mode)) begin end
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:778:        if ((cfg_mode != 0) && (cfg_mode != 1))
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:779:            $fatal(1, "cfg must be 0 (tree-only) or 1 (express)");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:782:            packet_seen[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:783:            packet_accepted[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:784:            packet_delivered[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:785:            packet_dropped[i] = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:786:            packet_accept_cycle[i] = -1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:787:            packet_delivery_cycle[i] = -1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:812:        file_path = $sformatf("%s/packet_events.csv", outdir);
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:813:        fd_packets = $fopen(file_path, "w");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:814:        if (fd_packets == 0) $fatal(1, "Cannot open packet output: %s", file_path);
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:825:        cfg_in = (cfg_mode == 0) ? 24'd0 : 24'h1f1f1f;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:826:        cfg_we = 1'b1;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:828:        cfg_we = 1'b0;
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:830:        while (cfg_pending && (i < 20)) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:834:        if (cfg_pending || cfg_reject || (cfg_active != cfg_in))
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:862:            if (packet_seen[i] &&
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:863:                !packet_delivered[i] &&
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:864:                !packet_dropped[i]) begin
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:866:                if (packet_phase[i])
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:891:            $display("OPENLOOP_ERROR: packet conservation failed");
+tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak:896:        $fclose(fd_packets);
+tb/tb_muqarnas_noc16.sv:4:// Latency definition: cycles from the TX handshake (network accepts the flit) to the RX handshake at the
+tb/tb_muqarnas_noc16.sv:7:    localparam integer W    = `MQ_W;
+tb/tb_muqarnas_noc16.sv:8:    localparam integer MAXP = 65536;
+tb/tb_muqarnas_noc16.sv:9:    localparam integer QD   = 512;
+tb/tb_muqarnas_noc16.sv:15:    reg  [16*W-1:0]   tx_flit_r;
+tb/tb_muqarnas_noc16.sv:18:    wire [16*W-1:0]   rx_flit;
+tb/tb_muqarnas_noc16.sv:20:    reg  [23:0]       cfg_in;
+tb/tb_muqarnas_noc16.sv:21:    reg               cfg_we;
+tb/tb_muqarnas_noc16.sv:22:    wire              cfg_reject, cfg_pending;
+tb/tb_muqarnas_noc16.sv:23:    wire [23:0]       cfg_active;
+tb/tb_muqarnas_noc16.sv:31:        .tx_valid(tx_valid), .tx_flit(tx_flit_r), .tx_ready(tx_ready),
+tb/tb_muqarnas_noc16.sv:32:        .rx_valid(rx_valid), .rx_flit(rx_flit), .rx_ready(rx_ready_r),
+tb/tb_muqarnas_noc16.sv:33:        .cfg_in(cfg_in), .cfg_we(cfg_we), .cfg_reject(cfg_reject), .cfg_pending(cfg_pending),
+tb/tb_muqarnas_noc16.sv:34:        .cfg_active(cfg_active), .err_cnt(err_cnt), .ovf_any(ovf_any), .unf_any(unf_any),
+tb/tb_muqarnas_noc16.sv:38:    mq_hs_checker #(.N(16)) c_up   (.clk(clk), .rst_n(rst_n), .valid(dut.t_up_out_v),  .flit(dut.t_up_out_f),  .ready(dut.t_up_out_r),  .violations(viol_up));
+tb/tb_muqarnas_noc16.sv:39:    mq_hs_checker #(.N(48)) c_lat  (.clk(clk), .rst_n(rst_n), .valid(dut.t_lat_out_v), .flit(dut.t_lat_out_f), .ready(dut.t_lat_out_r), .violations(viol_lat));
+tb/tb_muqarnas_noc16.sv:40:    mq_hs_checker #(.N(20)) c_sw   (.clk(clk), .rst_n(rst_n), .valid(dut.sw_out_v),    .flit(dut.sw_out_f),    .ready(dut.sw_out_r),    .violations(viol_sw));
+tb/tb_muqarnas_noc16.sv:41:    mq_hs_checker #(.N(4))  c_root (.clk(clk), .rst_n(rst_n), .valid(dut.root_out_v),  .flit(dut.root_out_f),  .ready(dut.root_out_r),  .violations(viol_root));
+tb/tb_muqarnas_noc16.sv:42:    mq_hs_checker #(.N(16)) c_rx   (.clk(clk), .rst_n(rst_n), .valid(rx_valid),        .flit(rx_flit),         .ready(rx_ready_r),      .violations(viol_rx));
+tb/tb_muqarnas_noc16.sv:107:            // Packet scoreboard entries are initialized individually before use.
+tb/tb_muqarnas_noc16.sv:120:    // ------------------------------------------------------------ packet creation / checking
+tb/tb_muqarnas_noc16.sv:121:    reg [W-1:0] new_flit;
+tb/tb_muqarnas_noc16.sv:122:    task build_flit(input integer src, input integer dst, input integer sf);
+tb/tb_muqarnas_noc16.sv:135:                new_flit = {dst[3:0], src[3:0], pid, pay};
+tb/tb_muqarnas_noc16.sv:138:                new_flit = {dst[3:0], sf[3:0], 16'h0000, 16'hBAD0};
+tb/tb_muqarnas_noc16.sv:146:            pid = tx_flit_r[i*W + 16 +: 16];
+tb/tb_muqarnas_noc16.sv:160:                n_unknown = n_unknown + 1; tb_error("rx of unknown/unsent packet");
+tb/tb_muqarnas_noc16.sv:162:                n_dup = n_dup + 1; tb_error("duplicate packet delivery");
+tb/tb_muqarnas_noc16.sv:165:                    n_misdel = n_misdel + 1; tb_error("packet delivered to wrong PE");
+tb/tb_muqarnas_noc16.sv:208:                    3: begin                                         // nearest neighbour (mesh adjacency)
+tb/tb_muqarnas_noc16.sv:243:                    rxf = rx_flit[i_pe*W +: W];
+tb/tb_muqarnas_noc16.sv:256:                        build_flit(i_pe, qd_i, qs_i);
+tb/tb_muqarnas_noc16.sv:257:                        tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv:262:                            build_flit(i_pe, g_dst, i_pe);
+tb/tb_muqarnas_noc16.sv:263:                            tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv:279:        if (ovf_any) tb_error("FIFO overflow attempt (push while full)");
+tb/tb_muqarnas_noc16.sv:280:        if (unf_any) tb_error("FIFO underflow attempt (pop while empty)");
+tb/tb_muqarnas_noc16.sv:288:            gen_on = 1'b0; meas_on = 1'b0; tx_valid = 16'd0; cfg_we = 1'b0; cfg_in = 24'd0;
+tb/tb_muqarnas_noc16.sv:298:    task cfg_write(input [23:0] v);
+tb/tb_muqarnas_noc16.sv:300:            @(negedge clk); cfg_in = v; cfg_we = 1'b1;
+tb/tb_muqarnas_noc16.sv:301:            @(negedge clk); cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv:304:    task cfg_wait;
+tb/tb_muqarnas_noc16.sv:308:            while (cfg_pending && t < 5000) begin @(negedge clk); t = t + 1; end
+tb/tb_muqarnas_noc16.sv:309:            if (cfg_pending) tb_error("config commit timeout");
+tb/tb_muqarnas_noc16.sv:341:                tb_error("drain timeout: packets stuck / lost (possible deadlock)");
+tb/tb_muqarnas_noc16.sv:358:            if (lost != 0) begin tb_errors = tb_errors + 1; $display("FAIL: test %0d: %0d packets LOST", test_id, lost); end
+tb/tb_muqarnas_noc16.sv:377:    function integer last_lat;     // latency of most recently created legal packet
+tb/tb_muqarnas_noc16.sv:406:            cfg_write(cv); cfg_wait;
+tb/tb_muqarnas_noc16.sv:435:    reg [23:0] cfg_before;
+tb/tb_muqarnas_noc16.sv:444:        rst_n = 1'b1; tx_valid = 16'd0; tx_flit_r = {(16*W){1'b0}}; rx_ready_r = {16{1'b1}}; cfg_in = 24'd0; cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv:450:        fd_pkt = $fopen("results/raw/packets_directed.csv", "w");
+tb/tb_muqarnas_noc16.sv:454:        $fdisplay(fd_met, "pattern,cfg_mode,rate_per_1000,seed,warmup_cycles,measure_cycles,created,accepted,delivered,dup,corrupt,misdelivered,pdr_lt_1_flag,pdr,mean_latency_cycles,median_latency,p95_latency,p99_latency,max_latency,accepted_flits_per_cycle_per_pe_measurement_window,delivered_flits_per_cycle_per_pe_measurement_window,injection_stall_PE_cycles,mean_buffered_flits,max_buffered_flits_all_run,arb_conflicts");
+tb/tb_muqarnas_noc16.sv:464:        if (cfg_active !== 24'd0) tb_error("cfg not zero after reset");
+tb/tb_muqarnas_noc16.sv:468:        // ---- T02 single packet, far destination (inter-domain: tile-switch-root-switch-tile)
+tb/tb_muqarnas_noc16.sv:469:        start_test(2, "single_packet_inter_domain");
+tb/tb_muqarnas_noc16.sv:475:        // ---- T03 adjacent PEs: tree-only vs express
+tb/tb_muqarnas_noc16.sv:476:        start_test(3, "adjacent_tree_vs_express");
+tb/tb_muqarnas_noc16.sv:478:        cfg_write(rep6(6'h0F)); cfg_wait; enqueue(0, 1, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv:479:        $display("  PE0->PE1 latency: tree-only=%0d express=%0d", lat_t, lat_x);
+tb/tb_muqarnas_noc16.sv:480:        if (!(lat_x < lat_t)) tb_error("express latency not lower than tree latency");
+tb/tb_muqarnas_noc16.sv:483:        // ---- T04 non-adjacent (diagonal) PEs inside a domain
+tb/tb_muqarnas_noc16.sv:484:        start_test(4, "diagonal_tree_vs_express");
+tb/tb_muqarnas_noc16.sv:486:        cfg_write(rep6(6'h10)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv:487:        cfg_write(rep6(6'h20)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_d = last_lat(1'b0);   // anti-diagonal enabled: 0->5 is MAIN -> tree
+tb/tb_muqarnas_noc16.sv:489:        if (!(lat_x < lat_dt)) tb_error("diagonal express not faster");
+tb/tb_muqarnas_noc16.sv:490:        if (lat_d != lat_dt) tb_error("wrong-orientation diagonal must fall back to tree latency");
+tb/tb_muqarnas_noc16.sv:498:            if (cm_i == 1) begin cfg_write(rep6(6'h1F)); cfg_wait; end
+tb/tb_muqarnas_noc16.sv:523:        if (conf_sum == 0) tb_error("no arbitration conflict observed under 15-to-1 contention");
+tb/tb_muqarnas_noc16.sv:524:        $display("  arbitration conflicts observed = %0d", conf_sum);
+tb/tb_muqarnas_noc16.sv:527:        // ---- T10 backpressure: destination PE9 stalls, FIFOs fill, then recovery
+tb/tb_muqarnas_noc16.sv:528:        start_test(10, "backpressure_fifo_full_recovery");
+tb/tb_muqarnas_noc16.sv:533:        if (n_rcv != 0) tb_error("packet delivered to a stalled PE");
+tb/tb_muqarnas_noc16.sv:536:        $display("  during stall: max buffered flits=%0d, pending sources mask=%h", occ_max, tx_valid);
+tb/tb_muqarnas_noc16.sv:551:        cfg_write(rep6(6'h0F)); cfg_wait; cfg_before = cfg_active;
+tb/tb_muqarnas_noc16.sv:552:        @(negedge clk); cfg_in = {6'h00, 6'h30, 6'h00, 6'h00}; cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv:553:        if (cfg_reject !== 1'b1) tb_error("config with both diagonals of a domain was NOT rejected");
+tb/tb_muqarnas_noc16.sv:554:        @(negedge clk); cfg_we = 1'b0; repeat (5) @(negedge clk);
+tb/tb_muqarnas_noc16.sv:555:        if (cfg_active !== cfg_before) tb_error("rejected config altered the active configuration");
+tb/tb_muqarnas_noc16.sv:556:        if (cfg_pending) tb_error("rejected config left pending");
+tb/tb_muqarnas_noc16.sv:557:        @(negedge clk); cfg_in = rep6(6'h1F); cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv:558:        if (cfg_reject !== 1'b0) tb_error("legal config rejected");
+tb/tb_muqarnas_noc16.sv:559:        @(negedge clk); cfg_we = 1'b0; cfg_wait;
+tb/tb_muqarnas_noc16.sv:560:        if (cfg_active !== rep6(6'h1F)) tb_error("legal config not applied");
+tb/tb_muqarnas_noc16.sv:568:            rnd(rr1); s = rr1 % 7; cfg_write(rep6(vlist[s]));
+tb/tb_muqarnas_noc16.sv:572:        // ---- T14 illegal injected packets: self-send and wrong source field are dropped + counted
+tb/tb_muqarnas_noc16.sv:573:        start_test(14, "illegal_packets_dropped_and_counted");
+tb/tb_muqarnas_noc16.sv:577:        enqueue(2, 11, 2);     // one legal packet in between
+tb/tb_muqarnas_noc16.sv:579:        if (n_bad_sent != 2) tb_error("expected exactly 2 illegal packets consumed");
+tb/tb_muqarnas_noc16.sv:594:        enqueue(1, 14, 1); drain(300);                    // one legal delivered packet (pid 1)
+tb/tb_muqarnas_noc16.sv:604:        rxf = {4'd14, 4'd1, 16'd999, 16'h1234}; check_rx(14, rxf);   if (st_errs != 1) begin selftest_mode = 1'b0; tb_error("checker missed UNKNOWN packet"); selftest_mode = 1'b1; end
+tb/tb_muqarnas_noc16.sv:608:        // lost-packet detector: pretend a sent packet never arrived
+tb/tb_muqarnas_noc16.sv:615:        if (lat_x < 1) tb_error("lost-packet scan failed to detect missing packet");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:4:// Latency definition: cycles from the TX handshake (network accepts the flit) to the RX handshake at the
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:7:    localparam integer W    = `MQ_W;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:8:    localparam integer MAXP = 65536;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:9:    localparam integer QD   = 512;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:15:    reg  [16*W-1:0]   tx_flit_r;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:18:    wire [16*W-1:0]   rx_flit;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:20:    reg  [23:0]       cfg_in;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:21:    reg               cfg_we;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:22:    wire              cfg_reject, cfg_pending;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:23:    wire [23:0]       cfg_active;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:31:        .tx_valid(tx_valid), .tx_flit(tx_flit_r), .tx_ready(tx_ready),
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:32:        .rx_valid(rx_valid), .rx_flit(rx_flit), .rx_ready(rx_ready_r),
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:33:        .cfg_in(cfg_in), .cfg_we(cfg_we), .cfg_reject(cfg_reject), .cfg_pending(cfg_pending),
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:34:        .cfg_active(cfg_active), .err_cnt(err_cnt), .ovf_any(ovf_any), .unf_any(unf_any),
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:38:    mq_hs_checker #(.N(16)) c_up   (.clk(clk), .rst_n(rst_n), .valid(dut.t_up_out_v),  .flit(dut.t_up_out_f),  .ready(dut.t_up_out_r),  .violations(viol_up));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:39:    mq_hs_checker #(.N(48)) c_lat  (.clk(clk), .rst_n(rst_n), .valid(dut.t_lat_out_v), .flit(dut.t_lat_out_f), .ready(dut.t_lat_out_r), .violations(viol_lat));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:40:    mq_hs_checker #(.N(20)) c_sw   (.clk(clk), .rst_n(rst_n), .valid(dut.sw_out_v),    .flit(dut.sw_out_f),    .ready(dut.sw_out_r),    .violations(viol_sw));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:41:    mq_hs_checker #(.N(4))  c_root (.clk(clk), .rst_n(rst_n), .valid(dut.root_out_v),  .flit(dut.root_out_f),  .ready(dut.root_out_r),  .violations(viol_root));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:42:    mq_hs_checker #(.N(16)) c_rx   (.clk(clk), .rst_n(rst_n), .valid(rx_valid),        .flit(rx_flit),         .ready(rx_ready_r),      .violations(viol_rx));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:106:            // Packet scoreboard entries are initialized individually before use.
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:119:    // ------------------------------------------------------------ packet creation / checking
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:120:    reg [W-1:0] new_flit;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:121:    task build_flit(input integer src, input integer dst, input integer sf);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:134:                new_flit = {dst[3:0], src[3:0], pid, pay};
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:137:                new_flit = {dst[3:0], sf[3:0], 16'h0000, 16'hBAD0};
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:145:            pid = tx_flit_r[i*W + 16 +: 16];
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:159:                n_unknown = n_unknown + 1; tb_error("rx of unknown/unsent packet");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:161:                n_dup = n_dup + 1; tb_error("duplicate packet delivery");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:164:                    n_misdel = n_misdel + 1; tb_error("packet delivered to wrong PE");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:207:                    3: begin                                         // nearest neighbour (mesh adjacency)
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:241:                    rxf = rx_flit[i_pe*W +: W];
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:254:                        build_flit(i_pe, qd_i, qs_i);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:255:                        tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:260:                            build_flit(i_pe, g_dst, i_pe);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:261:                            tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:277:        if (ovf_any) tb_error("FIFO overflow attempt (push while full)");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:278:        if (unf_any) tb_error("FIFO underflow attempt (pop while empty)");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:286:            gen_on = 1'b0; meas_on = 1'b0; tx_valid = 16'd0; cfg_we = 1'b0; cfg_in = 24'd0;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:296:    task cfg_write(input [23:0] v);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:298:            @(negedge clk); cfg_in = v; cfg_we = 1'b1;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:299:            @(negedge clk); cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:302:    task cfg_wait;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:306:            while (cfg_pending && t < 5000) begin @(negedge clk); t = t + 1; end
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:307:            if (cfg_pending) tb_error("config commit timeout");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:339:                tb_error("drain timeout: packets stuck / lost (possible deadlock)");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:356:            if (lost != 0) begin tb_errors = tb_errors + 1; $display("FAIL: test %0d: %0d packets LOST", test_id, lost); end
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:375:    function integer last_lat;     // latency of most recently created legal packet
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:404:            cfg_write(cv); cfg_wait;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:432:    reg [23:0] cfg_before;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:441:        rst_n = 1'b1; tx_valid = 16'd0; tx_flit_r = {(16*W){1'b0}}; rx_ready_r = {16{1'b1}}; cfg_in = 24'd0; cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:447:        fd_pkt = $fopen("results/raw/packets_directed.csv", "w");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:451:        $fdisplay(fd_met, "pattern,cfg_mode,rate_per_1000,seed,warmup_cycles,measure_cycles,created,accepted,delivered,dup,corrupt,misdelivered,pdr_lt_1,mean_latency_cycles,median_latency,p95_latency,p99_latency,max_latency,accepted_flits_per_cycle_per_pe,delivered_flits_per_cycle_per_pe,injection_stall_cycles,mean_buffered_flits,max_buffered_flits,arb_conflicts");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:461:        if (cfg_active !== 24'd0) tb_error("cfg not zero after reset");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:465:        // ---- T02 single packet, far destination (inter-domain: tile-switch-root-switch-tile)
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:466:        start_test(2, "single_packet_inter_domain");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:472:        // ---- T03 adjacent PEs: tree-only vs express
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:473:        start_test(3, "adjacent_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:475:        cfg_write(rep6(6'h0F)); cfg_wait; enqueue(0, 1, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:476:        $display("  PE0->PE1 latency: tree-only=%0d express=%0d", lat_t, lat_x);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:477:        if (!(lat_x < lat_t)) tb_error("express latency not lower than tree latency");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:480:        // ---- T04 non-adjacent (diagonal) PEs inside a domain
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:481:        start_test(4, "diagonal_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:483:        cfg_write(rep6(6'h10)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:484:        cfg_write(rep6(6'h20)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_d = last_lat(1'b0);   // anti-diagonal enabled: 0->5 is MAIN -> tree
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:486:        if (!(lat_x < lat_dt)) tb_error("diagonal express not faster");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:487:        if (lat_d != lat_dt) tb_error("wrong-orientation diagonal must fall back to tree latency");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:495:            if (cm_i == 1) begin cfg_write(rep6(6'h1F)); cfg_wait; end
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:520:        if (conf_sum == 0) tb_error("no arbitration conflict observed under 15-to-1 contention");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:521:        $display("  arbitration conflicts observed = %0d", conf_sum);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:524:        // ---- T10 backpressure: destination PE9 stalls, FIFOs fill, then recovery
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:525:        start_test(10, "backpressure_fifo_full_recovery");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:530:        if (n_rcv != 0) tb_error("packet delivered to a stalled PE");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:533:        $display("  during stall: max buffered flits=%0d, pending sources mask=%h", occ_max, tx_valid);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:548:        cfg_write(rep6(6'h0F)); cfg_wait; cfg_before = cfg_active;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:549:        @(negedge clk); cfg_in = {6'h00, 6'h30, 6'h00, 6'h00}; cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:550:        if (cfg_reject !== 1'b1) tb_error("config with both diagonals of a domain was NOT rejected");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:551:        @(negedge clk); cfg_we = 1'b0; repeat (5) @(negedge clk);
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:552:        if (cfg_active !== cfg_before) tb_error("rejected config altered the active configuration");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:553:        if (cfg_pending) tb_error("rejected config left pending");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:554:        @(negedge clk); cfg_in = rep6(6'h1F); cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:555:        if (cfg_reject !== 1'b0) tb_error("legal config rejected");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:556:        @(negedge clk); cfg_we = 1'b0; cfg_wait;
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:557:        if (cfg_active !== rep6(6'h1F)) tb_error("legal config not applied");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:565:            rnd(rr1); s = rr1 % 7; cfg_write(rep6(vlist[s]));
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:569:        // ---- T14 illegal injected packets: self-send and wrong source field are dropped + counted
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:570:        start_test(14, "illegal_packets_dropped_and_counted");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:574:        enqueue(2, 11, 2);     // one legal packet in between
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:576:        if (n_bad_sent != 2) tb_error("expected exactly 2 illegal packets consumed");
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:591:        enqueue(1, 14, 1); drain(300);                    // one legal delivered packet (pid 1)
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:601:        rxf = {4'd14, 4'd1, 16'd999, 16'h1234}; check_rx(14, rxf);   if (st_errs != 1) begin selftest_mode = 1'b0; tb_error("checker missed UNKNOWN packet"); selftest_mode = 1'b1; end
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:605:        // lost-packet detector: pretend a sent packet never arrived
+tb/tb_muqarnas_noc16.sv.backup_20261031_172859:612:        if (lat_x < 1) tb_error("lost-packet scan failed to detect missing packet");
+tb/tb_unit_fifo.sv:2:module tb_unit_fifo;
+tb/tb_unit_fifo.sv:5:    mq_fifo #(.W(8), .DEPTH(4)) dut (.clk(clk), .rst_n(rst_n), .push(push), .din(din), .full(full),
+tb/tb_unit_fifo.sv:20:        for (i = 0; i < 4; i = i + 1) begin chk(dout == 8'hA0 + i, "FIFO order"); pop = 1; @(negedge clk); end
+tb/tb_unit_fifo.sv:25:        if (errors == 0) $display("UNIT_FIFO: PASS"); else $display("UNIT_FIFO: FAIL");
+tb/tb_muqarnas_noc16.sv.bak:4:// Latency definition: cycles from the TX handshake (network accepts the flit) to the RX handshake at the
+tb/tb_muqarnas_noc16.sv.bak:7:    localparam integer W    = `MQ_W;
+tb/tb_muqarnas_noc16.sv.bak:8:    localparam integer MAXP = 65536;
+tb/tb_muqarnas_noc16.sv.bak:9:    localparam integer QD   = 512;
+tb/tb_muqarnas_noc16.sv.bak:15:    reg  [16*W-1:0]   tx_flit_r;
+tb/tb_muqarnas_noc16.sv.bak:18:    wire [16*W-1:0]   rx_flit;
+tb/tb_muqarnas_noc16.sv.bak:20:    reg  [23:0]       cfg_in;
+tb/tb_muqarnas_noc16.sv.bak:21:    reg               cfg_we;
+tb/tb_muqarnas_noc16.sv.bak:22:    wire              cfg_reject, cfg_pending;
+tb/tb_muqarnas_noc16.sv.bak:23:    wire [23:0]       cfg_active;
+tb/tb_muqarnas_noc16.sv.bak:31:        .tx_valid(tx_valid), .tx_flit(tx_flit_r), .tx_ready(tx_ready),
+tb/tb_muqarnas_noc16.sv.bak:32:        .rx_valid(rx_valid), .rx_flit(rx_flit), .rx_ready(rx_ready_r),
+tb/tb_muqarnas_noc16.sv.bak:33:        .cfg_in(cfg_in), .cfg_we(cfg_we), .cfg_reject(cfg_reject), .cfg_pending(cfg_pending),
+tb/tb_muqarnas_noc16.sv.bak:34:        .cfg_active(cfg_active), .err_cnt(err_cnt), .ovf_any(ovf_any), .unf_any(unf_any),
+tb/tb_muqarnas_noc16.sv.bak:38:    mq_hs_checker #(.N(16)) c_up   (.clk(clk), .rst_n(rst_n), .valid(dut.t_up_out_v),  .flit(dut.t_up_out_f),  .ready(dut.t_up_out_r),  .violations(viol_up));
+tb/tb_muqarnas_noc16.sv.bak:39:    mq_hs_checker #(.N(48)) c_lat  (.clk(clk), .rst_n(rst_n), .valid(dut.t_lat_out_v), .flit(dut.t_lat_out_f), .ready(dut.t_lat_out_r), .violations(viol_lat));
+tb/tb_muqarnas_noc16.sv.bak:40:    mq_hs_checker #(.N(20)) c_sw   (.clk(clk), .rst_n(rst_n), .valid(dut.sw_out_v),    .flit(dut.sw_out_f),    .ready(dut.sw_out_r),    .violations(viol_sw));
+tb/tb_muqarnas_noc16.sv.bak:41:    mq_hs_checker #(.N(4))  c_root (.clk(clk), .rst_n(rst_n), .valid(dut.root_out_v),  .flit(dut.root_out_f),  .ready(dut.root_out_r),  .violations(viol_root));
+tb/tb_muqarnas_noc16.sv.bak:42:    mq_hs_checker #(.N(16)) c_rx   (.clk(clk), .rst_n(rst_n), .valid(rx_valid),        .flit(rx_flit),         .ready(rx_ready_r),      .violations(viol_rx));
+tb/tb_muqarnas_noc16.sv.bak:118:    // ------------------------------------------------------------ packet creation / checking
+tb/tb_muqarnas_noc16.sv.bak:119:    reg [W-1:0] new_flit;
+tb/tb_muqarnas_noc16.sv.bak:120:    task build_flit(input integer src, input integer dst, input integer sf);
+tb/tb_muqarnas_noc16.sv.bak:133:                new_flit = {dst[3:0], src[3:0], pid, pay};
+tb/tb_muqarnas_noc16.sv.bak:136:                new_flit = {dst[3:0], sf[3:0], 16'h0000, 16'hBAD0};
+tb/tb_muqarnas_noc16.sv.bak:144:            pid = tx_flit_r[i*W + 16 +: 16];
+tb/tb_muqarnas_noc16.sv.bak:158:                n_unknown = n_unknown + 1; tb_error("rx of unknown/unsent packet");
+tb/tb_muqarnas_noc16.sv.bak:160:                n_dup = n_dup + 1; tb_error("duplicate packet delivery");
+tb/tb_muqarnas_noc16.sv.bak:163:                    n_misdel = n_misdel + 1; tb_error("packet delivered to wrong PE");
+tb/tb_muqarnas_noc16.sv.bak:206:                    3: begin                                         // nearest neighbour (mesh adjacency)
+tb/tb_muqarnas_noc16.sv.bak:240:                    rxf = rx_flit[i_pe*W +: W];
+tb/tb_muqarnas_noc16.sv.bak:253:                        build_flit(i_pe, qd_i, qs_i);
+tb/tb_muqarnas_noc16.sv.bak:254:                        tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.bak:259:                            build_flit(i_pe, g_dst, i_pe);
+tb/tb_muqarnas_noc16.sv.bak:260:                            tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.bak:276:        if (ovf_any) tb_error("FIFO overflow attempt (push while full)");
+tb/tb_muqarnas_noc16.sv.bak:277:        if (unf_any) tb_error("FIFO underflow attempt (pop while empty)");
+tb/tb_muqarnas_noc16.sv.bak:285:            gen_on = 1'b0; meas_on = 1'b0; tx_valid = 16'd0; cfg_we = 1'b0; cfg_in = 24'd0;
+tb/tb_muqarnas_noc16.sv.bak:295:    task cfg_write(input [23:0] v);
+tb/tb_muqarnas_noc16.sv.bak:297:            @(negedge clk); cfg_in = v; cfg_we = 1'b1;
+tb/tb_muqarnas_noc16.sv.bak:298:            @(negedge clk); cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.bak:301:    task cfg_wait;
+tb/tb_muqarnas_noc16.sv.bak:305:            while (cfg_pending && t < 5000) begin @(negedge clk); t = t + 1; end
+tb/tb_muqarnas_noc16.sv.bak:306:            if (cfg_pending) tb_error("config commit timeout");
+tb/tb_muqarnas_noc16.sv.bak:338:                tb_error("drain timeout: packets stuck / lost (possible deadlock)");
+tb/tb_muqarnas_noc16.sv.bak:355:            if (lost != 0) begin tb_errors = tb_errors + 1; $display("FAIL: test %0d: %0d packets LOST", test_id, lost); end
+tb/tb_muqarnas_noc16.sv.bak:374:    function integer last_lat;     // latency of most recently created legal packet
+tb/tb_muqarnas_noc16.sv.bak:401:            cfg_write(cv); cfg_wait;
+tb/tb_muqarnas_noc16.sv.bak:427:    reg [23:0] cfg_before;
+tb/tb_muqarnas_noc16.sv.bak:436:        rst_n = 1'b1; tx_valid = 16'd0; tx_flit_r = {(16*W){1'b0}}; rx_ready_r = {16{1'b1}}; cfg_in = 24'd0; cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.bak:442:        fd_pkt = $fopen("results/raw/packets_directed.csv", "w");
+tb/tb_muqarnas_noc16.sv.bak:446:        $fdisplay(fd_met, "pattern,cfg_mode,rate_per_1000,seed,warmup_cycles,measure_cycles,created,accepted,delivered,dup,corrupt,misdelivered,pdr_lt_1,mean_latency_cycles,median_latency,p95_latency,p99_latency,max_latency,accepted_flits_per_cycle_per_pe,delivered_flits_per_cycle_per_pe,injection_stall_cycles,mean_buffered_flits,max_buffered_flits,arb_conflicts");
+tb/tb_muqarnas_noc16.sv.bak:456:        if (cfg_active !== 24'd0) tb_error("cfg not zero after reset");
+tb/tb_muqarnas_noc16.sv.bak:460:        // ---- T02 single packet, far destination (inter-domain: tile-switch-root-switch-tile)
+tb/tb_muqarnas_noc16.sv.bak:461:        start_test(2, "single_packet_inter_domain");
+tb/tb_muqarnas_noc16.sv.bak:467:        // ---- T03 adjacent PEs: tree-only vs express
+tb/tb_muqarnas_noc16.sv.bak:468:        start_test(3, "adjacent_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.bak:470:        cfg_write(rep6(6'h0F)); cfg_wait; enqueue(0, 1, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.bak:471:        $display("  PE0->PE1 latency: tree-only=%0d express=%0d", lat_t, lat_x);
+tb/tb_muqarnas_noc16.sv.bak:472:        if (!(lat_x < lat_t)) tb_error("express latency not lower than tree latency");
+tb/tb_muqarnas_noc16.sv.bak:475:        // ---- T04 non-adjacent (diagonal) PEs inside a domain
+tb/tb_muqarnas_noc16.sv.bak:476:        start_test(4, "diagonal_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.bak:478:        cfg_write(rep6(6'h10)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.bak:479:        cfg_write(rep6(6'h20)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_d = last_lat(1'b0);   // anti-diagonal enabled: 0->5 is MAIN -> tree
+tb/tb_muqarnas_noc16.sv.bak:481:        if (!(lat_x < lat_dt)) tb_error("diagonal express not faster");
+tb/tb_muqarnas_noc16.sv.bak:482:        if (lat_d != lat_dt) tb_error("wrong-orientation diagonal must fall back to tree latency");
+tb/tb_muqarnas_noc16.sv.bak:490:            if (cm_i == 1) begin cfg_write(rep6(6'h1F)); cfg_wait; end
+tb/tb_muqarnas_noc16.sv.bak:515:        if (conf_sum == 0) tb_error("no arbitration conflict observed under 15-to-1 contention");
+tb/tb_muqarnas_noc16.sv.bak:516:        $display("  arbitration conflicts observed = %0d", conf_sum);
+tb/tb_muqarnas_noc16.sv.bak:519:        // ---- T10 backpressure: destination PE9 stalls, FIFOs fill, then recovery
+tb/tb_muqarnas_noc16.sv.bak:520:        start_test(10, "backpressure_fifo_full_recovery");
+tb/tb_muqarnas_noc16.sv.bak:525:        if (n_rcv != 0) tb_error("packet delivered to a stalled PE");
+tb/tb_muqarnas_noc16.sv.bak:528:        $display("  during stall: max buffered flits=%0d, pending sources mask=%h", occ_max, tx_valid);
+tb/tb_muqarnas_noc16.sv.bak:543:        cfg_write(rep6(6'h0F)); cfg_wait; cfg_before = cfg_active;
+tb/tb_muqarnas_noc16.sv.bak:544:        @(negedge clk); cfg_in = {6'h00, 6'h30, 6'h00, 6'h00}; cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.bak:545:        if (cfg_reject !== 1'b1) tb_error("config with both diagonals of a domain was NOT rejected");
+tb/tb_muqarnas_noc16.sv.bak:546:        @(negedge clk); cfg_we = 1'b0; repeat (5) @(negedge clk);
+tb/tb_muqarnas_noc16.sv.bak:547:        if (cfg_active !== cfg_before) tb_error("rejected config altered the active configuration");
+tb/tb_muqarnas_noc16.sv.bak:548:        if (cfg_pending) tb_error("rejected config left pending");
+tb/tb_muqarnas_noc16.sv.bak:549:        @(negedge clk); cfg_in = rep6(6'h1F); cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.bak:550:        if (cfg_reject !== 1'b0) tb_error("legal config rejected");
+tb/tb_muqarnas_noc16.sv.bak:551:        @(negedge clk); cfg_we = 1'b0; cfg_wait;
+tb/tb_muqarnas_noc16.sv.bak:552:        if (cfg_active !== rep6(6'h1F)) tb_error("legal config not applied");
+tb/tb_muqarnas_noc16.sv.bak:560:            rnd(rr1); s = rr1 % 7; cfg_write(rep6(vlist[s]));
+tb/tb_muqarnas_noc16.sv.bak:564:        // ---- T14 illegal injected packets: self-send and wrong source field are dropped + counted
+tb/tb_muqarnas_noc16.sv.bak:565:        start_test(14, "illegal_packets_dropped_and_counted");
+tb/tb_muqarnas_noc16.sv.bak:569:        enqueue(2, 11, 2);     // one legal packet in between
+tb/tb_muqarnas_noc16.sv.bak:571:        if (n_bad_sent != 2) tb_error("expected exactly 2 illegal packets consumed");
+tb/tb_muqarnas_noc16.sv.bak:586:        enqueue(1, 14, 1); drain(300);                    // one legal delivered packet (pid 1)
+tb/tb_muqarnas_noc16.sv.bak:596:        rxf = {4'd14, 4'd1, 16'd999, 16'h1234}; check_rx(14, rxf);   if (st_errs != 1) begin selftest_mode = 1'b0; tb_error("checker missed UNKNOWN packet"); selftest_mode = 1'b1; end
+tb/tb_muqarnas_noc16.sv.bak:600:        // lost-packet detector: pretend a sent packet never arrived
+tb/tb_muqarnas_noc16.sv.bak:607:        if (lat_x < 1) tb_error("lost-packet scan failed to detect missing packet");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:4:// Latency definition: cycles from the TX handshake (network accepts the flit) to the RX handshake at the
+tb/tb_muqarnas_noc16.sv.before_burst_fix:7:    localparam integer W    = `MQ_W;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:8:    localparam integer MAXP = 65536;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:9:    localparam integer QD   = 512;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:15:    reg  [16*W-1:0]   tx_flit_r;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:18:    wire [16*W-1:0]   rx_flit;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:20:    reg  [23:0]       cfg_in;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:21:    reg               cfg_we;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:22:    wire              cfg_reject, cfg_pending;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:23:    wire [23:0]       cfg_active;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:31:        .tx_valid(tx_valid), .tx_flit(tx_flit_r), .tx_ready(tx_ready),
+tb/tb_muqarnas_noc16.sv.before_burst_fix:32:        .rx_valid(rx_valid), .rx_flit(rx_flit), .rx_ready(rx_ready_r),
+tb/tb_muqarnas_noc16.sv.before_burst_fix:33:        .cfg_in(cfg_in), .cfg_we(cfg_we), .cfg_reject(cfg_reject), .cfg_pending(cfg_pending),
+tb/tb_muqarnas_noc16.sv.before_burst_fix:34:        .cfg_active(cfg_active), .err_cnt(err_cnt), .ovf_any(ovf_any), .unf_any(unf_any),
+tb/tb_muqarnas_noc16.sv.before_burst_fix:38:    mq_hs_checker #(.N(16)) c_up   (.clk(clk), .rst_n(rst_n), .valid(dut.t_up_out_v),  .flit(dut.t_up_out_f),  .ready(dut.t_up_out_r),  .violations(viol_up));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:39:    mq_hs_checker #(.N(48)) c_lat  (.clk(clk), .rst_n(rst_n), .valid(dut.t_lat_out_v), .flit(dut.t_lat_out_f), .ready(dut.t_lat_out_r), .violations(viol_lat));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:40:    mq_hs_checker #(.N(20)) c_sw   (.clk(clk), .rst_n(rst_n), .valid(dut.sw_out_v),    .flit(dut.sw_out_f),    .ready(dut.sw_out_r),    .violations(viol_sw));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:41:    mq_hs_checker #(.N(4))  c_root (.clk(clk), .rst_n(rst_n), .valid(dut.root_out_v),  .flit(dut.root_out_f),  .ready(dut.root_out_r),  .violations(viol_root));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:42:    mq_hs_checker #(.N(16)) c_rx   (.clk(clk), .rst_n(rst_n), .valid(rx_valid),        .flit(rx_flit),         .ready(rx_ready_r),      .violations(viol_rx));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:106:            // Packet scoreboard entries are initialized individually before use.
+tb/tb_muqarnas_noc16.sv.before_burst_fix:119:    // ------------------------------------------------------------ packet creation / checking
+tb/tb_muqarnas_noc16.sv.before_burst_fix:120:    reg [W-1:0] new_flit;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:121:    task build_flit(input integer src, input integer dst, input integer sf);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:134:                new_flit = {dst[3:0], src[3:0], pid, pay};
+tb/tb_muqarnas_noc16.sv.before_burst_fix:137:                new_flit = {dst[3:0], sf[3:0], 16'h0000, 16'hBAD0};
+tb/tb_muqarnas_noc16.sv.before_burst_fix:145:            pid = tx_flit_r[i*W + 16 +: 16];
+tb/tb_muqarnas_noc16.sv.before_burst_fix:159:                n_unknown = n_unknown + 1; tb_error("rx of unknown/unsent packet");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:161:                n_dup = n_dup + 1; tb_error("duplicate packet delivery");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:164:                    n_misdel = n_misdel + 1; tb_error("packet delivered to wrong PE");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:207:                    3: begin                                         // nearest neighbour (mesh adjacency)
+tb/tb_muqarnas_noc16.sv.before_burst_fix:241:                    rxf = rx_flit[i_pe*W +: W];
+tb/tb_muqarnas_noc16.sv.before_burst_fix:254:                        build_flit(i_pe, qd_i, qs_i);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:255:                        tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:260:                            build_flit(i_pe, g_dst, i_pe);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:261:                            tx_flit_r[i_pe*W +: W] <= new_flit;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:277:        if (ovf_any) tb_error("FIFO overflow attempt (push while full)");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:278:        if (unf_any) tb_error("FIFO underflow attempt (pop while empty)");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:286:            gen_on = 1'b0; meas_on = 1'b0; tx_valid = 16'd0; cfg_we = 1'b0; cfg_in = 24'd0;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:296:    task cfg_write(input [23:0] v);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:298:            @(negedge clk); cfg_in = v; cfg_we = 1'b1;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:299:            @(negedge clk); cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:302:    task cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:306:            while (cfg_pending && t < 5000) begin @(negedge clk); t = t + 1; end
+tb/tb_muqarnas_noc16.sv.before_burst_fix:307:            if (cfg_pending) tb_error("config commit timeout");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:339:                tb_error("drain timeout: packets stuck / lost (possible deadlock)");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:356:            if (lost != 0) begin tb_errors = tb_errors + 1; $display("FAIL: test %0d: %0d packets LOST", test_id, lost); end
+tb/tb_muqarnas_noc16.sv.before_burst_fix:375:    function integer last_lat;     // latency of most recently created legal packet
+tb/tb_muqarnas_noc16.sv.before_burst_fix:404:            cfg_write(cv); cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:432:    reg [23:0] cfg_before;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:441:        rst_n = 1'b1; tx_valid = 16'd0; tx_flit_r = {(16*W){1'b0}}; rx_ready_r = {16{1'b1}}; cfg_in = 24'd0; cfg_we = 1'b0;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:447:        fd_pkt = $fopen("results/raw/packets_directed.csv", "w");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:451:        $fdisplay(fd_met, "pattern,cfg_mode,rate_per_1000,seed,warmup_cycles,measure_cycles,created,accepted,delivered,dup,corrupt,misdelivered,pdr_lt_1,mean_latency_cycles,median_latency,p95_latency,p99_latency,max_latency,accepted_flits_per_cycle_per_pe,delivered_flits_per_cycle_per_pe,injection_stall_cycles,mean_buffered_flits,max_buffered_flits,arb_conflicts");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:461:        if (cfg_active !== 24'd0) tb_error("cfg not zero after reset");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:465:        // ---- T02 single packet, far destination (inter-domain: tile-switch-root-switch-tile)
+tb/tb_muqarnas_noc16.sv.before_burst_fix:466:        start_test(2, "single_packet_inter_domain");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:472:        // ---- T03 adjacent PEs: tree-only vs express
+tb/tb_muqarnas_noc16.sv.before_burst_fix:473:        start_test(3, "adjacent_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:475:        cfg_write(rep6(6'h0F)); cfg_wait; enqueue(0, 1, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:476:        $display("  PE0->PE1 latency: tree-only=%0d express=%0d", lat_t, lat_x);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:477:        if (!(lat_x < lat_t)) tb_error("express latency not lower than tree latency");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:480:        // ---- T04 non-adjacent (diagonal) PEs inside a domain
+tb/tb_muqarnas_noc16.sv.before_burst_fix:481:        start_test(4, "diagonal_tree_vs_express");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:483:        cfg_write(rep6(6'h10)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_x = last_lat(1'b0);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:484:        cfg_write(rep6(6'h20)); cfg_wait; enqueue(0, 5, 0); drain(200); lat_d = last_lat(1'b0);   // anti-diagonal enabled: 0->5 is MAIN -> tree
+tb/tb_muqarnas_noc16.sv.before_burst_fix:486:        if (!(lat_x < lat_dt)) tb_error("diagonal express not faster");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:487:        if (lat_d != lat_dt) tb_error("wrong-orientation diagonal must fall back to tree latency");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:495:            if (cm_i == 1) begin cfg_write(rep6(6'h1F)); cfg_wait; end
+tb/tb_muqarnas_noc16.sv.before_burst_fix:520:        if (conf_sum == 0) tb_error("no arbitration conflict observed under 15-to-1 contention");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:521:        $display("  arbitration conflicts observed = %0d", conf_sum);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:524:        // ---- T10 backpressure: destination PE9 stalls, FIFOs fill, then recovery
+tb/tb_muqarnas_noc16.sv.before_burst_fix:525:        start_test(10, "backpressure_fifo_full_recovery");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:530:        if (n_rcv != 0) tb_error("packet delivered to a stalled PE");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:533:        $display("  during stall: max buffered flits=%0d, pending sources mask=%h", occ_max, tx_valid);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:548:        cfg_write(rep6(6'h0F)); cfg_wait; cfg_before = cfg_active;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:549:        @(negedge clk); cfg_in = {6'h00, 6'h30, 6'h00, 6'h00}; cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:550:        if (cfg_reject !== 1'b1) tb_error("config with both diagonals of a domain was NOT rejected");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:551:        @(negedge clk); cfg_we = 1'b0; repeat (5) @(negedge clk);
+tb/tb_muqarnas_noc16.sv.before_burst_fix:552:        if (cfg_active !== cfg_before) tb_error("rejected config altered the active configuration");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:553:        if (cfg_pending) tb_error("rejected config left pending");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:554:        @(negedge clk); cfg_in = rep6(6'h1F); cfg_we = 1'b1; #1;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:555:        if (cfg_reject !== 1'b0) tb_error("legal config rejected");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:556:        @(negedge clk); cfg_we = 1'b0; cfg_wait;
+tb/tb_muqarnas_noc16.sv.before_burst_fix:557:        if (cfg_active !== rep6(6'h1F)) tb_error("legal config not applied");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:565:            rnd(rr1); s = rr1 % 7; cfg_write(rep6(vlist[s]));
+tb/tb_muqarnas_noc16.sv.before_burst_fix:569:        // ---- T14 illegal injected packets: self-send and wrong source field are dropped + counted
+tb/tb_muqarnas_noc16.sv.before_burst_fix:570:        start_test(14, "illegal_packets_dropped_and_counted");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:574:        enqueue(2, 11, 2);     // one legal packet in between
+tb/tb_muqarnas_noc16.sv.before_burst_fix:576:        if (n_bad_sent != 2) tb_error("expected exactly 2 illegal packets consumed");
+tb/tb_muqarnas_noc16.sv.before_burst_fix:591:        enqueue(1, 14, 1); drain(300);                    // one legal delivered packet (pid 1)
+tb/tb_muqarnas_noc16.sv.before_burst_fix:601:        rxf = {4'd14, 4'd1, 16'd999, 16'h1234}; check_rx(14, rxf);   if (st_errs != 1) begin selftest_mode = 1'b0; tb_error("checker missed UNKNOWN packet"); selftest_mode = 1'b1; end
+tb/tb_muqarnas_noc16.sv.before_burst_fix:605:        // lost-packet detector: pretend a sent packet never arrived
+tb/tb_muqarnas_noc16.sv.before_burst_fix:612:        if (lat_x < 1) tb_error("lost-packet scan failed to detect missing packet");
+scripts/run_all.sh:12:RTL_COMMON="rtl/common/mq_fifo.sv rtl/common/mq_rr_arb.sv"
+scripts/run_all.sh:13:RTL_NOC="$RTL_COMMON rtl/router/mq_switch.sv rtl/router/mq_tile.sv rtl/endpoint/mq_pe_endpoint.sv rtl/top/muqarnas_noc16.sv"
+scripts/run_all.sh:42:stage original_route_tb tb_muqarnas_route_unit "rtl/original/muqarnas_route_unit.sv rtl/original/tb_muqarnas_route_unit.sv" "PASS: route-unit"
+scripts/run_all.sh:44:stage route_exh_fixed tb_route_exhaustive "rtl/routing/muqarnas_route_unit.sv tb/tb_route_exhaustive.sv" "ROUTE_EXH: PASS"
+scripts/run_all.sh:45:stage route_exh_original tb_route_exhaustive "rtl/original/muqarnas_route_unit.sv tb/tb_route_exhaustive.sv" "ROUTE_EXH: PASS"
+scripts/run_all.sh:47:if grep -q "^route_exh_original,FAIL" "$STATUS"; then
+scripts/run_all.sh:48:  sed -i 's/^route_exh_original,FAIL/route_exh_original,EXPECTED_FAIL(bug FIX-1)/' "$STATUS"; overall=$(( $(grep -c ',FAIL\|COMPILE_FAIL' "$STATUS") > 0 ))
+scripts/run_all.sh:51:stage unit_fifo tb_unit_fifo "$RTL_COMMON tb/tb_unit_fifo.sv" "UNIT_FIFO: PASS"
+scripts/run_all.sh:52:stage unit_arb  tb_unit_arb  "$RTL_COMMON tb/tb_unit_arb.sv"  "UNIT_ARB: PASS"
+scripts/model_route_audit.py:3:MODEL-ONLY audit of rtl/original/muqarnas_route_unit.sv.
+scripts/model_route_audit.py:25:def route(P, mesh, axial, diag, choice, cur, dst):
+scripts/model_route_audit.py:32:    if mesh:
+scripts/model_route_audit.py:47:            if axial and rd+cdl == 1: direct = 1
+scripts/model_route_audit.py:77:def legal_pe_edge(P, a, b, axial, diag, choice):
+scripts/model_route_audit.py:79:       axial = Manhattan-1 inside a domain; diagonal = pair inside ONE aligned 2x2 motif."""
+scripts/model_route_audit.py:84:    if rd+cd == 1: return bool(axial)
+scripts/model_route_audit.py:91:def walk(P, axial, diag, choice, src, dst, maxhop=12):
+scripts/model_route_audit.py:94:        v,dl,e,n = route(P,0,axial,diag,choice,cur,dst)
+scripts/model_route_audit.py:105:        stats = dict(walks=0, ok=0, bad=[], illegal_direct=[], max_hops=0, route_err_expected=0)
+scripts/model_route_audit.py:108:        for axial, diag in itertools.product((0,1),(0,1)):
+scripts/model_route_audit.py:110:                if N == 256 and (axial,diag) == (0,0) and choice != 0: continue
+scripts/model_route_audit.py:115:                        st, path = walk(P, axial, diag, choice, s, d)
+scripts/model_route_audit.py:121:                                if a < N and b < N and not legal_pe_edge(P,a,b,axial,diag,choice):
+scripts/model_route_audit.py:123:                                        stats['illegal_direct'].append(dict(N=N,src_node=a,next=b,axial=axial,diag=diag))
+scripts/model_route_audit.py:134:     'dst=16 (non-PE) -> err': route(P16,0,1,1,0,3,16)[2] == 1,
+scripts/model_route_audit.py:135:     'cur=21 (>ROOT) -> err': route(P16,0,1,1,0,21,3)[2] == 1,
+scripts/model_route_audit.py:136:     'mesh_mode with cur>=N -> err': route(P16,1,0,0,0,16,3)[2] == 1,
+scripts/plot_results.py:12:    for cfg in ("tree_only", "axial+main_diag"):
+scripts/plot_results.py:16:        ax[1].plot(x, [float(r["mean_delivered_flits_per_cycle_per_pe"]) for r in d], "o-", label=cfg)
+scripts/plot_results.py:17:    ax[0].set(xlabel="offered packets/cycle/PE", ylabel="mean latency (RTL cycles)", title=pat)
+scripts/plot_results.py:18:    ax[1].set(xlabel="offered packets/cycle/PE", ylabel="delivered flits/cycle/PE")
+scripts/run_openloop_v2.py:17:    "rtl/common/mq_fifo.sv",
+scripts/run_openloop_v2.py:18:    "rtl/common/mq_rr_arb.sv",
+scripts/run_openloop_v2.py:19:    "rtl/router/mq_switch.sv",
+scripts/run_openloop_v2.py:20:    "rtl/router/mq_tile.sv",
+scripts/run_openloop_v2.py:63:        fail("configuration values must be 0 (tree-only) or 1 (express)")
+scripts/run_openloop_v2.py:139:        f"+cfg={int(parameters['cfg_mode'])}",
+scripts/run_openloop_v2.py:162:def case_parameters(config, mode, pattern, seed, cfg_mode, smoke=False):
+scripts/run_openloop_v2.py:172:        "cfg_mode": cfg_mode,
+scripts/run_openloop_v2.py:216:            smoke["cfg_mode"], smoke=True
+scripts/run_openloop_v2.py:225:            cfg_items = list(config["configurations"].items())
+scripts/run_openloop_v2.py:226:            if not cfg_items:
+scripts/run_openloop_v2.py:228:            first_name, first_cfg = cfg_items[0]
+scripts/run_openloop_v2.py:237:            for cfg_name, cfg_value in cfg_items[1:]:
+scripts/run_openloop_v2.py:239:                    config, "trace", pattern, seed, cfg_value
+scripts/run_openloop_v2.py:243:                    f"{case_index + 1:02d}-{pattern}-s{seed}-{cfg_name}",
+scripts/run_openloop_v2.py:250:            case_index += len(cfg_items)
+scripts/model_noc_cycle.py:8:Semantics mirrored: input FIFO per port (depth 4), per-output round-robin arbiter with grant lock,
+scripts/model_noc_cycle.py:9:valid/ready (push only if FIFO not full in the PRE-edge state), terminal-only tiles, single-hop express.
+scripts/model_noc_cycle.py:32:        # fifos: tile (pe,port 0=up,1=H,2=V,3=D); dsw (d,port 0..4); root (port d)
+scripts/model_noc_cycle.py:36:        s.t_arb={p:RR(4) for p in range(16)}
+scripts/model_noc_cycle.py:37:        s.s_arb={(d,o):RR(5) for d in range(4) for o in range(5)}
+scripts/model_noc_cycle.py:38:        s.r_arb={o:RR(4) for o in range(4)}
+scripts/model_noc_cycle.py:48:        """tx[pe]=flit or None (offered). flit=(src,dst,pid). returns (accepted list, delivered list)."""
+scripts/model_noc_cycle.py:70:                g=s.s_arb[(d,o)].grant(req)
+scripts/model_noc_cycle.py:75:                s.s_arb[(d,o)].update(g,adv)
+scripts/model_noc_cycle.py:80:            g=s.r_arb[o].grant(req); q=s.sf[(o,4)]
+scripts/model_noc_cycle.py:83:            s.r_arb[o].update(g,adv)
+scripts/model_noc_cycle.py:87:            g=s.t_arb[p].grant(req); adv = g is not None and rx_ready[p]
+scripts/model_noc_cycle.py:89:            s.t_arb[p].update(g,adv)
+scripts/model_noc_cycle.py:99:def one_packet(src,dst,cfg):
+scripts/model_noc_cycle.py:151:    out.append('--- single-packet latency in cycles (TX accept -> RX handshake) ---')
+scripts/model_noc_cycle.py:153:                         ('adjacent PE0->PE1 express',0,1,[0x0F]*4),('diagonal PE0->PE5 tree',0,5,[0]*4),
+scripts/model_noc_cycle.py:154:                         ('diagonal PE0->PE5 main-diag on',0,5,[0x10]*4),('diagonal PE0->PE5 anti-diag on (tree fallback)',0,5,[0x20]*4)]:
+scripts/model_noc_cycle.py:155:        out.append(f'  {name}: {one_packet(s,d,cfg)}')
+scripts/model_noc_cycle.py:156:    out.append('--- random traffic: lossless? (open loop, 1 pending flit per PE, drained at end) ---')
+scripts/model_noc_cycle.py:160:            for cm,cfg in (('tree_only',[0]*4),('axial+main_diag',CF_ALL)):
+scripts/model_noc_cycle.py:166:        for cm in ('tree_only','axial+main_diag'):
+scripts/model_noc_cycle.py:168:            out.append(f'  {pat:9s} {cm:16s} rate0.4: delivered thr={sum(r["thr_del"] for r in sel)/len(sel):.3f} flits/cyc/PE, mean lat={sum(r["mean_lat"] for r in sel)/len(sel):.2f}')
+scripts/summarize_metrics.py:11:cfgs  = {"0":"tree_only","1":"axial+main_diag"}
+scripts/summarize_metrics.py:13:for r in rows: grp[(r["pattern"], r["cfg_mode"], r["rate_per_1000"])].append(r)
+scripts/summarize_metrics.py:14:f = ["mean_latency_cycles","p95_latency","p99_latency","accepted_flits_per_cycle_per_pe","delivered_flits_per_cycle_per_pe","mean_buffered_flits","arb_conflicts"]
+config/openloop_v2.json:12:    "express": 1
+config/openloop_v2.json:23:    "cfg_mode": 0,
+config/experiment.yaml:6:packet_format: "single flit 40b: dst4 src4 pid16 payload16"

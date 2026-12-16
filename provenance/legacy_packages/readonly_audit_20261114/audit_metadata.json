@@ -1,0 +1,343 @@
+{
+  "audit_generated_utc": "2026-11-14T16:01:34.261321+00:00",
+  "project_root": "/home/user/Downloads/Muqarnas-NoC-RTL-Final",
+  "rows_parsed": 50,
+  "metrics_csv_count": 51,
+  "source_files_hashed": 12,
+  "potential_mode_metadata_mismatches": [
+    {
+      "pair_key": [
+        "uniform",
+        "1",
+        "1870",
+        "1557"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T191317Z-0eb2759a/00-uniform-s1-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/00-uniform-s1-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/01-uniform-s1-express",
+        "results/v2/20261109T175210Z-117220fa/00-uniform-s1-tree_only",
+        "results/v2/20261109T175210Z-117220fa/01-uniform-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "uniform",
+        "2",
+        "1987",
+        "1669"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T192622Z-e6f0f112/02-uniform-s2-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/03-uniform-s2-express",
+        "results/v2/20261109T175210Z-117220fa/02-uniform-s2-tree_only",
+        "results/v2/20261109T175210Z-117220fa/03-uniform-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "1",
+        "1870",
+        "1557"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T192622Z-e6f0f112/04-transpose-s1-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/05-transpose-s1-express",
+        "results/v2/20261109T175210Z-117220fa/04-transpose-s1-tree_only",
+        "results/v2/20261109T175210Z-117220fa/05-transpose-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "2",
+        "1987",
+        "1669"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T192622Z-e6f0f112/06-transpose-s2-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/07-transpose-s2-express",
+        "results/v2/20261109T175210Z-117220fa/06-transpose-s2-tree_only",
+        "results/v2/20261109T175210Z-117220fa/07-transpose-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "hotspot",
+        "1",
+        "1870",
+        "1557"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T192622Z-e6f0f112/08-hotspot-s1-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/09-hotspot-s1-express",
+        "results/v2/20261109T175210Z-117220fa/08-hotspot-s1-tree_only",
+        "results/v2/20261109T175210Z-117220fa/09-hotspot-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "hotspot",
+        "2",
+        "1987",
+        "1669"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261108T192622Z-e6f0f112/10-hotspot-s2-tree_only",
+        "results/v2/20261108T192622Z-e6f0f112/11-hotspot-s2-express",
+        "results/v2/20261109T175210Z-117220fa/10-hotspot-s2-tree_only",
+        "results/v2/20261109T175210Z-117220fa/11-hotspot-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "uniform",
+        "1",
+        "900",
+        "731"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/00-uniform-s1-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/01-uniform-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "uniform",
+        "2",
+        "986",
+        "829"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/02-uniform-s2-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/03-uniform-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "1",
+        "900",
+        "731"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/04-transpose-s1-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/05-transpose-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "2",
+        "986",
+        "829"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/06-transpose-s2-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/07-transpose-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "hotspot",
+        "1",
+        "900",
+        "731"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/08-hotspot-s1-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/09-hotspot-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "hotspot",
+        "2",
+        "986",
+        "829"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175102Z-3b02d3c8/10-hotspot-s2-tree_only",
+        "results/v2/20261109T175102Z-3b02d3c8/11-hotspot-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "uniform",
+        "1",
+        "2825",
+        "2346"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175404Z-b6564366/00-uniform-s1-tree_only",
+        "results/v2/20261109T175404Z-b6564366/01-uniform-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "uniform",
+        "2",
+        "2908",
+        "2430"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175404Z-b6564366/02-uniform-s2-tree_only",
+        "results/v2/20261109T175404Z-b6564366/03-uniform-s2-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "1",
+        "2825",
+        "2346"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175404Z-b6564366/04-transpose-s1-tree_only",
+        "results/v2/20261109T175404Z-b6564366/05-transpose-s1-express"
+      ]
+    },
+    {
+      "pair_key": [
+        "transpose",
+        "2",
+        "2908",
+        "2430"
+      ],
+      "modes": [
+        "stochastic",
+        "trace"
+      ],
+      "cfg_modes": [
+        "0",
+        "1"
+      ],
+      "run_dirs": [
+        "results/v2/20261109T175404Z-b6564366/06-transpose-s2-tree_only",
+        "results/v2/20261109T175404Z-b6564366/07-transpose-s2-express"
+      ]
+    }
+  ],
+  "collector_scope": "read-only; no compile, simulation, lint, patch, or project-file write"
+}

@@ -1,0 +1,29 @@
+===== iverilog =====
+Icarus Verilog version 12.0 (stable) ()
+
+Copyright (c) 2000-2021 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+===== vvp =====
+Icarus Verilog runtime version 12.0 (stable) ()
+
+Copyright (c) 2001-2021 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+===== verilator =====
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+===== yosys =====
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+===== openroad =====
+MISSING
+===== python3 =====
+Python 3.14.4
+===== gcc =====
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+===== g++ =====
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+===== make =====
+GNU Make 4.4.1
+Built for x86_64-pc-linux-gnu

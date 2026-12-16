@@ -1,0 +1,62 @@
+[
+  {
+    "path": "rtl/common/mq_fifo.sv",
+    "sha256": "7fa84ea64fd506d2f82fe84652e293f6281c63e28dd41c34b5e3c11eb8edd7e7",
+    "bytes": 1497
+  },
+  {
+    "path": "rtl/common/mq_rr_arb.sv",
+    "sha256": "ef6581136c1c5b226e6ea620a4dcaf040f81db65b6366d9b12e44541e6d3089e",
+    "bytes": 1858
+  },
+  {
+    "path": "rtl/router/mq_switch.sv",
+    "sha256": "fa06419d0c4b957440554fe68a4204095de7a97c1da97d37710360831f4224af",
+    "bytes": 3831
+  },
+  {
+    "path": "rtl/router/mq_tile.sv",
+    "sha256": "08d48e9af896ec845afe5bb230e0e32a771c257363e9d1b7328e9cb087c24ad7",
+    "bytes": 5076
+  },
+  {
+    "path": "rtl/endpoint/mq_pe_endpoint.sv",
+    "sha256": "daa1a3e531b1222fecd512202cdc72a69045baf33f9fae96108cad3d76cc66a1",
+    "bytes": 1505
+  },
+  {
+    "path": "rtl/top/muqarnas_noc16.sv",
+    "sha256": "3d11bd8b724acc2b3c5d005b3d6c4b42eab271c1ef17dc48ce8b18350991c8ea",
+    "bytes": 8230
+  },
+  {
+    "path": "rtl/routing/muqarnas_route_unit.sv",
+    "sha256": "678e3be7231329c4a50ad6eb7c750d50b62cd2158a2a04bccc865f1581c7e688",
+    "bytes": 8379
+  },
+  {
+    "path": "tb/mq_hs_checker.sv",
+    "sha256": "750f7bb9d82334b8f152ea037122dc9011e838beefc171a81af4abd3176d8275",
+    "bytes": 1059
+  },
+  {
+    "path": "tb/tb_openloop_muqarnas_noc16.sv",
+    "sha256": "458c70c5beaaeb765d435e0c38833bf29e13bab36dea8f80d4053b682b355da0",
+    "bytes": 36654
+  },
+  {
+    "path": "tb/tb_muqarnas_noc16.sv",
+    "sha256": "58a22ac4ec909a664c5c311a62bd2dd5cf242c7422602aead9fe10a57f2aacdc",
+    "bytes": 32717
+  },
+  {
+    "path": "scripts/run_openloop_v2.py",
+    "sha256": "94e36048c45d3e450d98f3fdbcf27b6ac781ac4d9eab597fac752154314d713d",
+    "bytes": 9370
+  },
+  {
+    "path": "config/openloop_v2.json",
+    "sha256": "61c221f72bfde34e284d07b89755814931259f0521b2c2bc6d0b7475f4239d1c",
+    "bytes": 584
+  }
+]

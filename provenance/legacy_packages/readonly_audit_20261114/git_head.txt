@@ -1,0 +1,4 @@
+# command: git rev-parse HEAD
+# utc: 2026-11-14T16:01:31Z
+fatal: not a git repository (or any of the parent directories): .git
+[command_exit=128]
