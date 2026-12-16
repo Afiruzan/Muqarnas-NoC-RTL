@@ -1,0 +1,2 @@
+UNIT_FIFO: PASS
+tb/tb_unit_fifo.sv:26: $finish called at 160000 (1ps)

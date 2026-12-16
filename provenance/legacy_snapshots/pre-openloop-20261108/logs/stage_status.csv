@@ -1,0 +1,8 @@
+stage,status,exit_code,log
+original_route_tb,PASS,0,logs/original_route_tb_sim.log
+route_exh_fixed,PASS,0,logs/route_exh_fixed_sim.log
+route_exh_original,EXPECTED_FAIL(bug FIX-1),0,logs/route_exh_original_sim.log
+unit_fifo,PASS,0,logs/unit_fifo_sim.log
+unit_arb,PASS,0,logs/unit_arb_sim.log
+noc16,PASS,0,logs/noc16_sim.log
+verilator_lint,WARN_OR_FAIL,1,logs/verilator_lint.log

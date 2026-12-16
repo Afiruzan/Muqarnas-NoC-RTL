@@ -1,0 +1,128 @@
+=== timestamp ===
+2026-10-24T18:27:20+03:30
+=== uname ===
+Linux user-VMware-Virtual-Platform 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+=== os-release ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== architecture ===
+amd64
+=== iverilog ===
+/usr/bin/iverilog
+iverilog: invalid option -- '-'
+=== vvp ===
+/usr/bin/vvp
+vvp: invalid option -- '-'
+vvp: invalid option -- 'e'
+vvp: invalid option -- 'r'
+vvp: invalid option -- 'o'
+=== verilator ===
+/usr/bin/verilator
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+=== gtkwave ===
+/usr/bin/gtkwave
+GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+=== yosys ===
+/usr/bin/yosys
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+=== make ===
+/usr/bin/make
+GNU Make 4.4.1
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+=== python3 ===
+/usr/bin/python3
+Python 3.14.4
+=== git ===
+/usr/bin/git
+git version 2.53.0
+=== project files ===
+./CHANGELOG.md
+./config/experiment.yaml
+./logs/BLOCKED.txt
+./logs/environment.txt
+./logs/model_noc_cycle.log
+./logs/model_route_audit.log
+./logs/noc16_compile_exit_code.txt
+./logs/noc16_compile.log
+./logs/noc16_sim_exit_code.txt
+./logs/noc16_sim.log
+./logs/original_route_tb_compile_exit_code.txt
+./logs/original_route_tb_compile.log
+./logs/original_route_tb_sim_exit_code.txt
+./logs/original_route_tb_sim.log
+./logs/original_run_attempt.log
+./logs/route_exh_fixed_compile_exit_code.txt
+./logs/route_exh_fixed_compile.log
+./logs/route_exh_fixed_sim_exit_code.txt
+./logs/route_exh_fixed_sim.log
+./logs/route_exh_original_compile_exit_code.txt
+./logs/route_exh_original_compile.log
+./logs/route_exh_original_sim_exit_code.txt
+./logs/route_exh_original_sim.log
+./logs/stage_status.csv
+./logs/summarize.log
+./logs/tool_versions.txt
+./logs/unit_arb_compile_exit_code.txt
+./logs/unit_arb_compile.log
+./logs/unit_arb_sim_exit_code.txt
+./logs/unit_arb_sim.log
+./logs/unit_fifo_compile_exit_code.txt
+./logs/unit_fifo_compile.log
+./logs/unit_fifo_sim_exit_code.txt
+./logs/unit_fifo_sim.log
+./Makefile
+./MANIFEST.sha256
+./README_FA.md
+./reports/ARCHITECTURE_FA.md
+./reports/FINAL_STATUS.md
+./results/csv/metrics_sweep_raw_copy.csv
+./results/csv/summary.csv
+./results/model/MODEL_ONLY_cycle_model_runs.csv
+./results/raw/metrics_sweep.csv
+./results/raw/packets_directed.csv
+./results/raw/test_summary.csv
+./rtl/common/mq_defs.svh
+./rtl/common/mq_fifo.sv
+./rtl/common/mq_funcs.svh
+./rtl/common/mq_rr_arb.sv
+./rtl/endpoint/mq_pe_endpoint.sv
+./rtl/original/MANIFEST.original.sha256
+./rtl/original/muqarnas_route_unit.sv
+./rtl/original/run_rtl_tests.sh
+./rtl/original/tb_muqarnas_route_unit.sv
+./rtl/router/mq_switch.sv
+./rtl/router/mq_tile.sv
+./rtl/routing/muqarnas_route_unit.sv
+./rtl/top/muqarnas_noc16.sv
+./scripts/inspect_environment.sh
+./scripts/model_noc_cycle.py
+./scripts/model_route_audit.py
+./scripts/plot_results.py
+./scripts/run_all.sh
+./scripts/summarize_metrics.py
+./synthesis/synth_generic.ys
+./tb/mq_hs_checker.sv
+./tb/tb_muqarnas_noc16.sv
+./tb/tb_route_exhaustive.sv
+./tb/tb_unit_arb.sv
+./tb/tb_unit_fifo.sv
+./tests/RTL_VERIFICATION_CHECKLIST.md
+./waveforms/noc16.vcd
