@@ -2,6 +2,9 @@
 
 Research RTL, verification, simulation, and provenance repository for the Muqarnas Network-on-Chip project.
 
+**Project license:** Apache-2.0 for original project-authored source code and documentation, subject to the scope described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).  
+**Academic citation:** see [CITATION.cff](CITATION.cff).
+
 ## Start here
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — architecture, RTL modules, packet format, hierarchy, and configurable links.
@@ -58,8 +61,8 @@ For the open-loop flow, see [Reproducibility](docs/REPRODUCIBILITY.md).
 
 Historical snapshots are retained separately and are not automatically the active source of truth.
 
-## Research and redistribution notes
+## Research, citation, and redistribution
 
-Before citing results, identify the exact commit, simulator, configuration, seed, traffic, and measurement window. Do not infer physical area, timing, power, or energy from generic Yosys synthesis alone.
+When using this project in research, cite it using [CITATION.cff](CITATION.cff) and identify the exact Git commit or release, simulator, configuration, seed, traffic, and measurement window used. Do not infer physical area, timing, power, or energy from generic Yosys synthesis alone.
 
-Third-party dependencies and archived materials may have separate licenses and redistribution terms. No project-wide reuse license is asserted by this README; review third-party notices and choose an explicit project license before inviting reuse or making the repository public.
+The root [LICENSE](LICENSE) applies to original Muqarnas-NoC source code and documentation authored by the project copyright holder. Third-party dependencies, bundled source snapshots, historical archives, and generated materials may have separate rights and redistribution conditions. They are **not** relicensed by the root Apache-2.0 license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and verify each upstream component's license before redistributing its copy.
