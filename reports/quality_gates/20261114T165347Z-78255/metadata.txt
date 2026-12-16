@@ -1,0 +1,21 @@
+utc_started=20261114T165347Z
+root=/home/user/Downloads/Muqarnas-NoC-RTL-Final
+mode=synth
+kernel=Linux 7.0.0-38-generic x86_64 GNU/Linux
+
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.7Gi       261Mi        70Mi       1.6Gi       1.5Gi
+Swap:          3.8Gi       1.4Gi       2.4Gi
+
+7fa84ea64fd506d2f82fe84652e293f6281c63e28dd41c34b5e3c11eb8edd7e7  rtl/common/mq_fifo.sv
+2f9ba8eb75b13e50b89ae470f554d3a842f55506b08289059f36bae5152e5639  rtl/common/mq_rr_arb.sv
+236da88b60b80991922e61e3117914d8c61cb9a97310fb5aefa9ae6c3ce86ac8  rtl/router/mq_switch.sv
+f8cfb46bb46cf0ebc36fe677bed7998a473552df719adfff337db798b2696773  rtl/router/mq_tile.sv
+daa1a3e531b1222fecd512202cdc72a69045baf33f9fae96108cad3d76cc66a1  rtl/endpoint/mq_pe_endpoint.sv
+3d11bd8b724acc2b3c5d005b3d6c4b42eab271c1ef17dc48ce8b18350991c8ea  rtl/top/muqarnas_noc16.sv
+25224d42441b5fe599b36484bf00140ea8901b48f635e5f3dbdfac1f8622f5f6  rtl/common/mq_defs.svh
+fbc7b9b4e219f189185b4f8332452aba608541d4abeee1c8290efd923fd2b77b  rtl/common/mq_funcs.svh
+git_commit=UNAVAILABLE

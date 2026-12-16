@@ -1,0 +1,10 @@
+wrote results/csv/summary.csv from 10 real RTL runs
+wrote results/csv/summary.csv from 10 real RTL runs
+Traceback (most recent call last):
+  File "/home/user/Downloads/Muqarnas-NoC-RTL-Final/scripts/summarize_metrics.py", line 19, in <module>
+    m = [sum(float(r[x]) for r in v)/len(v) for x in f]
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Downloads/Muqarnas-NoC-RTL-Final/scripts/summarize_metrics.py", line 19, in <genexpr>
+    m = [sum(float(r[x]) for r in v)/len(v) for x in f]
+                   ~^^^
+KeyError: 'accepted_flits_per_cycle_per_pe'

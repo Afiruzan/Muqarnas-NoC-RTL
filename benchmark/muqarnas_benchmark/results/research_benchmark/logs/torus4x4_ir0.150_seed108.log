@@ -1,0 +1,62 @@
+BEGIN Configuration File: /home/user/Downloads/muqarnas_benchmark/results/research_benchmark/configs/torus4x4_ir0.150.cfg
+topology = torus;
+k = 4;
+n = 2;
+
+routing_function = dim_order;
+
+router = iq;
+num_vcs = 4;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_rate = 0.15;
+packet_size = 5;
+
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 10000;
+sim_count = 1;
+
+END Configuration File: /home/user/Downloads/muqarnas_benchmark/results/research_benchmark/configs/torus4x4_ir0.150.cfg
+OVERRIDE Parameter: seed=108
+Class 0:
+Packet latency average = 748.502
+	minimum = 12
+	maximum = 1927
+Network latency average = 34.1955
+	minimum = 12
+	maximum = 166
+Slowest packet = 12
+Flit latency average = 26.0756
+	minimum = 6
+	maximum = 161
+Slowest flit = 43988
+Fragmentation average = 6.76051
+	minimum = 1
+	maximum = 43
+Injected packet rate average = 0.128006
+	minimum = 0.1263 (at node 10)
+	maximum = 0.1303 (at node 12)
+Accepted packet rate average = 0.127612
+	minimum = 0.1203 (at node 8)
+	maximum = 0.1351 (at node 2)
+Injected flit rate average = 0.639919
+	minimum = 0.6314 (at node 10)
+	maximum = 0.6514 (at node 12)
+Accepted flit rate average= 0.638281
+	minimum = 0.6015 (at node 8)
+	maximum = 0.6758 (at node 2)
+Injected packet length average = 4.99912
+Accepted packet length average = 5.00171
+Total in-flight flits = 280 (0 measured)
+latency change    = 1
+throughput change = 1
+Average latency for class 0 exceeded 500 cycles. Aborting simulation.
+Too many sample periods needed to converge
+Simulation unstable, ending ...
+Total run time 0.690104

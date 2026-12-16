@@ -1,0 +1,7 @@
+read_liberty -lib -ignore_miss_func pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog synthesis/muqarnas_noc16_sky130_outvalid_raw.v
+hierarchy -check -top muqarnas_noc16
+splitnets
+clean
+write_verilog -noattr -noexpr -nohex \
+  synthesis/muqarnas_noc16_sky130_outvalid_sta.v

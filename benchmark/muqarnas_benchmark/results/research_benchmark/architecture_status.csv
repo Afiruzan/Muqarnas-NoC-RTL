@@ -1,0 +1,5 @@
+architecture,status,reason
+Muqarnas,NOT_IN_BOOKSIM_YET,Needs validated BookSim topology and routing implementation
+SMART,REQUIRES_BST_OR_OPENSMART,Ordinary BookSim IQ router is not SMART
+EVC,NOT_IMPLEMENTED,Requires EVC flow-control and express channel implementation
+IEEE_2026_3D_DRL,REQUIRES_3D_MODEL,Different 3D topology and physical-cost model

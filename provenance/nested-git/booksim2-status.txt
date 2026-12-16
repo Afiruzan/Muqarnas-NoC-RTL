@@ -1,0 +1,11 @@
+## master...origin/master
+ M src/main.cpp
+ M src/networks/anynet.cpp
+ M src/networks/anynet.hpp
+?? src/booksim.bak_before_trace_20261128T173327
+?? src/main.cpp.bak_muqarnas_20261115T213822
+?? src/networks/anynet.cpp.bak_before_trace_20261127T084009
+?? src/networks/anynet.cpp.bak_muqarnas_20261115T213822
+?? src/networks/anynet.cpp.bak_trace_dst15
+?? src/networks/anynet.cpp.trace_pe0_pe1
+?? src/networks/anynet.hpp.bak_muqarnas_20261115T213822

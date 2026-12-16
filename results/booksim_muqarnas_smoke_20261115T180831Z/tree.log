@@ -1,0 +1,151 @@
+BEGIN Configuration File: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261115T180831Z/tree.cfg
+topology = anynet;
+routing_function = muqarnas;
+network_file = /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261115T180831Z/muqarnas_tree.anynet;
+traffic = uniform;
+use_read_write = 0;
+num_vcs = 1;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+packet_size = 1;
+injection_rate = 0.01;
+sim_type = latency;
+seed = 1;
+sample_period = 5000;
+max_samples = 10;
+warmup_periods = 1;
+routing_delay = 1;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_prepare_delay = 0;
+st_final_delay = 1;
+credit_delay = 0;
+output_delay = 0;
+vc_allocator = separable_input_first;
+sw_allocator = separable_input_first;
+alloc_iters = 1;
+
+END Configuration File: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261115T180831Z/tree.cfg
+========================Network File Parsed=================
+******************node listing**********************
+Node 0	Router 0
+Node 1	Router 1
+Node 2	Router 2
+Node 3	Router 3
+Node 4	Router 4
+Node 5	Router 5
+Node 6	Router 6
+Node 7	Router 7
+Node 8	Router 8
+Node 9	Router 9
+Node 10	Router 10
+Node 11	Router 11
+Node 12	Router 12
+Node 13	Router 13
+Node 14	Router 14
+Node 15	Router 15
+
+****************router to node listing*************
+Router 0
+	 Node 0 lat 1
+Router 1
+	 Node 1 lat 1
+Router 2
+	 Node 2 lat 1
+Router 3
+	 Node 3 lat 1
+Router 4
+	 Node 4 lat 1
+Router 5
+	 Node 5 lat 1
+Router 6
+	 Node 6 lat 1
+Router 7
+	 Node 7 lat 1
+Router 8
+	 Node 8 lat 1
+Router 9
+	 Node 9 lat 1
+Router 10
+	 Node 10 lat 1
+Router 11
+	 Node 11 lat 1
+Router 12
+	 Node 12 lat 1
+Router 13
+	 Node 13 lat 1
+Router 14
+	 Node 14 lat 1
+Router 15
+	 Node 15 lat 1
+Router 16
+Router 17
+Router 18
+Router 19
+Router 20
+
+*****************router to router listing************
+Router 0
+	 Router 16 lat 1
+Router 1
+	 Router 16 lat 1
+Router 2
+	 Router 17 lat 1
+Router 3
+	 Router 17 lat 1
+Router 4
+	 Router 16 lat 1
+Router 5
+	 Router 16 lat 1
+Router 6
+	 Router 17 lat 1
+Router 7
+	 Router 17 lat 1
+Router 8
+	 Router 18 lat 1
+Router 9
+	 Router 18 lat 1
+Router 10
+	 Router 19 lat 1
+Router 11
+	 Router 19 lat 1
+Router 12
+	 Router 18 lat 1
+Router 13
+	 Router 18 lat 1
+Router 14
+	 Router 19 lat 1
+Router 15
+	 Router 19 lat 1
+Router 16
+	 Router 0 lat 1
+	 Router 1 lat 1
+	 Router 4 lat 1
+	 Router 5 lat 1
+	 Router 20 lat 1
+Router 17
+	 Router 2 lat 1
+	 Router 3 lat 1
+	 Router 6 lat 1
+	 Router 7 lat 1
+	 Router 20 lat 1
+Router 18
+	 Router 8 lat 1
+	 Router 9 lat 1
+	 Router 12 lat 1
+	 Router 13 lat 1
+	 Router 20 lat 1
+Router 19
+	 Router 10 lat 1
+	 Router 11 lat 1
+	 Router 14 lat 1
+	 Router 15 lat 1
+	 Router 20 lat 1
+Router 20
+	 Router 16 lat 1
+	 Router 17 lat 1
+	 Router 18 lat 1
+	 Router 19 lat 1
+==========================Node to Router =====================
+router 0 radix 2
+Error in network_0/router_0 : Invalid routing function: muqarnas_anynet

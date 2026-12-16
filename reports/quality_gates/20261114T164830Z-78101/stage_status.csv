@@ -1,0 +1,2 @@
+stage,status,exit_code,details
+verilator_lint,PASS,0,warnings=0

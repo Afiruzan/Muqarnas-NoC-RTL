@@ -1,0 +1,63 @@
+---- TEST 1: reset_and_startup
+TEST 1 reset_and_startup: PASS
+---- TEST 2: single_packet_inter_domain
+  inter-domain PE0->PE15 latency = 4 cycles (tree, 4 links)
+TEST 2 single_packet_inter_domain: PASS
+---- TEST 3: adjacent_tree_vs_express
+  PE0->PE1 latency: tree-only=2 express=1
+TEST 3 adjacent_tree_vs_express: PASS
+---- TEST 4: diagonal_tree_vs_express
+  PE0->PE5 latency: tree=2 main-diag=1 anti-diag-cfg(tree path)=2
+TEST 4 diagonal_tree_vs_express: PASS
+---- TEST 5: all_pairs_tree_only
+TEST 5 all_pairs_tree_only: PASS
+---- TEST 6: all_pairs_all_links
+TEST 6 all_pairs_all_links: PASS
+---- TEST 7: stream_200_in_order
+TEST 7 stream_200_in_order: PASS
+---- TEST 8: simultaneous_transpose
+TEST 8 simultaneous_transpose: PASS
+---- TEST 9: hotspot_contention_15_to_1
+  arbitration conflicts observed = 2500
+TEST 9 hotspot_contention_15_to_1: PASS
+---- TEST 10: backpressure_fifo_full_recovery
+  during stall: max buffered flits=76, pending sources mask=f9ff
+TEST 10 backpressure_fifo_full_recovery: PASS
+---- TEST 11: random_rx_stall_resume
+TEST 11 random_rx_stall_resume: PASS
+---- TEST 12: invalid_config_rejected
+TEST 12 invalid_config_rejected: PASS
+---- TEST 13: reconfig_under_traffic
+TEST 13 reconfig_under_traffic: PASS
+---- TEST 14: illegal_packets_dropped_and_counted
+TEST 14 illegal_packets_dropped_and_counted: PASS
+---- TEST 15: reset_during_traffic
+TEST 15 reset_during_traffic: PASS
+---- TEST 16: checker_self_test_negative
+TEST 16 checker_self_test_negative: PASS
+---- TEST 17: pattern_sweep
+TRAFFIC_BEGIN pat=0 rate=50 cfg=0 seed=1
+TRAFFIC_DRAINED pat=0 cfg=0 rate=50 created=560 sent=560 received=560 cyc=6387
+TRAFFIC_BEGIN pat=0 rate=50 cfg=1 seed=1
+TRAFFIC_DRAINED pat=0 cfg=1 rate=50 created=560 sent=560 received=560 cyc=7102
+TRAFFIC_BEGIN pat=1 rate=50 cfg=0 seed=1
+TRAFFIC_DRAINED pat=1 cfg=0 rate=50 created=557 sent=557 received=557 cyc=7818
+TRAFFIC_BEGIN pat=1 rate=50 cfg=1 seed=1
+TRAFFIC_DRAINED pat=1 cfg=1 rate=50 created=557 sent=557 received=557 cyc=8534
+TRAFFIC_BEGIN pat=2 rate=50 cfg=0 seed=1
+TRAFFIC_DRAINED pat=2 cfg=0 rate=50 created=560 sent=560 received=560 cyc=9249
+TRAFFIC_BEGIN pat=2 rate=50 cfg=1 seed=1
+TRAFFIC_DRAINED pat=2 cfg=1 rate=50 created=560 sent=560 received=560 cyc=9964
+TRAFFIC_BEGIN pat=3 rate=50 cfg=0 seed=1
+TRAFFIC_DRAINED pat=3 cfg=0 rate=50 created=557 sent=557 received=557 cyc=10680
+TRAFFIC_BEGIN pat=3 rate=50 cfg=1 seed=1
+TRAFFIC_DRAINED pat=3 cfg=1 rate=50 created=557 sent=557 received=557 cyc=11396
+TRAFFIC_BEGIN pat=4 rate=0 cfg=0 seed=1
+TRAFFIC_DRAINED pat=4 cfg=0 rate=0 created=1957 sent=1957 received=1957 cyc=12128
+TRAFFIC_BEGIN pat=4 rate=0 cfg=1 seed=1
+TRAFFIC_DRAINED pat=4 cfg=1 rate=0 created=2077 sent=2077 received=2077 cyc=12863
+TEST 17 pattern_sweep: PASS
+=====================================================
+TB_SUMMARY tests_passed=17 tests_failed=0 total_errors=0 cycles=12863
+TB_RESULT: PASS
+tb/tb_muqarnas_noc16.sv:634: $finish called at 128630000 (1ps)

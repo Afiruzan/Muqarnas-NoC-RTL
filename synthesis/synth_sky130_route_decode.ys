@@ -1,0 +1,23 @@
+read_verilog -sv -I rtl/common \
+  rtl/common/mq_fifo.sv \
+  rtl/common/mq_rr_arb.sv \
+  rtl/router/mq_switch.sv \
+  rtl/router/mq_tile.sv \
+  rtl/endpoint/mq_pe_endpoint.sv \
+  rtl/top/muqarnas_noc16.sv
+
+hierarchy -check -top muqarnas_noc16
+synth -top muqarnas_noc16 -flatten -noabc
+
+dfflibmap -liberty pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+clean
+read_liberty -lib -ignore_miss_func pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+check -assert
+
+tee -o synthesis/sky130_route_decode_stat.txt stat \
+  -liberty pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+write_verilog -noattr -noexpr -nohex \
+  synthesis/muqarnas_noc16_sky130_route_decode_raw.v

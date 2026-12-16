@@ -1,0 +1,29 @@
+%Warning-WIDTHTRUNC: rtl/common/mq_rr_arb.sv:11:23: Operator VAR 'N_EXT' expects 3 bits on the Initial value, but Initial value's VARREF 'N' generates 32 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.u_root.g_out[3].u_arb'
+   11 |     localparam [PW:0] N_EXT = N;
+      |                       ^~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.032
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: rtl/common/mq_rr_arb.sv:12:25: Operator VAR 'LAST_IDX' expects 2 bits on the Initial value, but Initial value's SUB generates 32 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.u_root.g_out[3].u_arb'
+   12 |     localparam [PW-1:0] LAST_IDX = N - 1;
+      |                         ^~~~~~~~
+%Warning-WIDTHTRUNC: rtl/common/mq_rr_arb.sv:11:23: Operator VAR 'N_EXT' expects 4 bits on the Initial value, but Initial value's VARREF 'N' generates 32 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].u_sw.g_out[4].u_arb'
+   11 |     localparam [PW:0] N_EXT = N;
+      |                       ^~~~~
+%Warning-WIDTHTRUNC: rtl/common/mq_rr_arb.sv:12:25: Operator VAR 'LAST_IDX' expects 3 bits on the Initial value, but Initial value's SUB generates 32 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].u_sw.g_out[4].u_arb'
+   12 |     localparam [PW-1:0] LAST_IDX = N - 1;
+      |                         ^~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/router/mq_switch.sv:39:25: Bits of signal are not used: 'dst_loc'[31:4]
+                                                    : ... note: In instance 'muqarnas_noc16.u_root'
+   39 |             wire [31:0] dst_loc = mq_loc(int'(dst_pe));
+      |                         ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/router/mq_tile.sv:52:17: Bits of signal are not used: 't_loc'[31:2]
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[0].g_loc[0].u_tile'
+   52 |     wire [31:0] t_loc = mq_loc(int'(t_dst));
+      |                 ^~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.126 MB sources in 7 modules, into 3.117 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 0.671 s (elab=0.073, cvt=0.517, bld=0.000); cpu 0.659 s on 1 threads; alloced 25.996 MB

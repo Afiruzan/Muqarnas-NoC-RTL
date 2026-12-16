@@ -1,0 +1,13 @@
+# Technology-independent synthesis only. Not physical PPA.
+read_verilog -sv -Irtl/common \
+  rtl/common/mq_fifo.sv \
+  rtl/common/mq_rr_arb.sv \
+  rtl/router/mq_switch.sv \
+  rtl/router/mq_tile.sv \
+  rtl/endpoint/mq_pe_endpoint.sv \
+  rtl/top/muqarnas_noc16.sv
+hierarchy -check -top muqarnas_noc16
+synth -top muqarnas_noc16 -flatten
+check -assert
+tee -o /home/user/Downloads/Muqarnas-NoC-RTL-Final/reports/quality_gates/20261114T171111Z-78630/yosys_stat.txt stat
+write_verilog -noattr -noexpr -nohex /home/user/Downloads/Muqarnas-NoC-RTL-Final/reports/quality_gates/20261114T171111Z-78630/muqarnas_noc16_generic.v

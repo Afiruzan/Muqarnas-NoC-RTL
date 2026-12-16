@@ -1,0 +1,6 @@
+rtl/common/mq_fifo.sv:4: warning: timescale for mq_fifo inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/common/mq_rr_arb.sv:3: warning: timescale for mq_rr_arb inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+tb/tb_unit_arb.sv:2: warning: timescale for tb_unit_arb inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.

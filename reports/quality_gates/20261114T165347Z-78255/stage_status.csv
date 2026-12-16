@@ -1,0 +1,2 @@
+stage,status,exit_code,details
+yosys_generic_synth,PASS,0,technology_independent_only

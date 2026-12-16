@@ -1,0 +1,91 @@
+{
+  "run_id": "20261108T190449Z-4d332663",
+  "mode": "smoke",
+  "config": {
+    "source_queue_depth": 128,
+    "overflow_policy": "fail",
+    "drain_limit_cycles": 5000,
+    "warmup_cycles": 100,
+    "measurement_cycles": 500,
+    "rate_per_1000": 200,
+    "seeds": [
+      1,
+      2
+    ],
+    "patterns": [
+      "uniform",
+      "transpose",
+      "hotspot"
+    ],
+    "configurations": {
+      "tree_only": 0,
+      "express": 1
+    },
+    "smoke": {
+      "source_queue_depth": 8,
+      "overflow_policy": "drop_newest",
+      "pattern": "uniform",
+      "seed": 1,
+      "rate_per_1000": 400,
+      "warmup_cycles": 5,
+      "measurement_cycles": 40,
+      "drain_limit_cycles": 2000,
+      "cfg_mode": 0,
+      "rx_stall_cycles": 8
+    }
+  },
+  "cases": [
+    {
+      "name": "smoke",
+      "parameters": {
+        "mode": "stochastic",
+        "pattern": "uniform",
+        "seed": 1,
+        "rate_per_1000": 400,
+        "warmup_cycles": 5,
+        "measurement_cycles": 40,
+        "drain_limit_cycles": 2000,
+        "cfg_mode": 0,
+        "overflow_policy": "drop_newest",
+        "rx_stall_cycles": 8
+      },
+      "trace_in": null,
+      "command": [
+        "/usr/bin/vvp",
+        "/home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261108T190449Z-4d332663/build/tb_openloop_muqarnas_noc16.vvp",
+        "+outdir=/home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261108T190449Z-4d332663/smoke",
+        "+mode=stochastic",
+        "+pattern=uniform",
+        "+seed=1",
+        "+rate_per_1000=400",
+        "+warmup=5",
+        "+measurement=40",
+        "+drain_limit=2000",
+        "+cfg=0",
+        "+overflow=drop_newest",
+        "+rx_stall_cycles=8"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "compile_command": [
+    "/usr/bin/iverilog",
+    "-g2012",
+    "-Wall",
+    "-I",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/common",
+    "-s",
+    "tb_openloop_muqarnas_noc16",
+    "-Ptb_openloop_muqarnas_noc16.SRC_Q_DEPTH=8",
+    "-o",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261108T190449Z-4d332663/build/tb_openloop_muqarnas_noc16.vvp",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/common/mq_fifo.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/common/mq_rr_arb.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/router/mq_switch.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/router/mq_tile.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/endpoint/mq_pe_endpoint.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/rtl/top/muqarnas_noc16.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/tb/mq_hs_checker.sv",
+    "/home/user/Downloads/Muqarnas-NoC-RTL-Final/tb/tb_openloop_muqarnas_noc16.sv"
+  ]
+}

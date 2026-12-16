@@ -1,0 +1,3 @@
+ERROR: neither iverilog/vvp nor verilator is installed.
+Install Icarus Verilog or Verilator, then rerun this script.
+exit_code=127

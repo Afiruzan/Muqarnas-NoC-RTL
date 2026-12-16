@@ -1,0 +1,64 @@
+BEGIN Configuration File: /home/user/Downloads/muqarnas_benchmark/results/saturation_diagnostic/configs/mesh4x4_ir0.200.cfg
+topology = mesh;
+k = 4;
+n = 2;
+
+routing_function = dim_order;
+
+router = iq;
+num_vcs = 4;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_rate = 0.2;
+packet_size = 5;
+
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 10000;
+sim_count = 1;
+
+max_samples = 30;
+
+END Configuration File: /home/user/Downloads/muqarnas_benchmark/results/saturation_diagnostic/configs/mesh4x4_ir0.200.cfg
+OVERRIDE Parameter: seed=101
+Class 0:
+Packet latency average = 1803.63
+	minimum = 12
+	maximum = 4170
+Network latency average = 39.5583
+	minimum = 12
+	maximum = 185
+Slowest packet = 25
+Flit latency average = 30.7493
+	minimum = 6
+	maximum = 180
+Slowest flit = 64478
+Fragmentation average = 8.22689
+	minimum = 1
+	maximum = 59
+Injected packet rate average = 0.129062
+	minimum = 0.1202 (at node 6)
+	maximum = 0.1369 (at node 12)
+Accepted packet rate average = 0.128506
+	minimum = 0.1222 (at node 10)
+	maximum = 0.1369 (at node 1)
+Injected flit rate average = 0.645119
+	minimum = 0.6006 (at node 6)
+	maximum = 0.6844 (at node 12)
+Accepted flit rate average= 0.642981
+	minimum = 0.6112 (at node 10)
+	maximum = 0.6845 (at node 1)
+Injected packet length average = 4.9985
+Accepted packet length average = 5.0035
+Total in-flight flits = 373 (0 measured)
+latency change    = 1
+throughput change = 1
+Average latency for class 0 exceeded 500 cycles. Aborting simulation.
+Too many sample periods needed to converge
+Simulation unstable, ending ...
+Total run time 0.924281

@@ -1,0 +1,16 @@
+rtl/common/mq_fifo.sv:4: warning: timescale for mq_fifo inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/common/mq_rr_arb.sv:3: warning: timescale for mq_rr_arb inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/router/mq_switch.sv:5: warning: timescale for mq_switch inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/router/mq_tile.sv:6: warning: timescale for mq_tile inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/endpoint/mq_pe_endpoint.sv:4: warning: timescale for mq_pe_endpoint inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+rtl/top/muqarnas_noc16.sv:8: warning: timescale for muqarnas_noc16 inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+tb/mq_hs_checker.sv:4: warning: timescale for mq_hs_checker inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.
+tb/tb_muqarnas_noc16.sv:6: warning: timescale for tb_muqarnas_noc16 inherited from another file.
+rtl/common/mq_defs.svh:6: ...: The inherited timescale is here.

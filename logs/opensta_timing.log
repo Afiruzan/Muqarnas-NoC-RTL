@@ -1,0 +1,30 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 255885 syntax error.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 255924 syntax error.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 255994 syntax error.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 256040 syntax error.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 256121 syntax error.
+Error: synthesis/muqarnas_noc16_sky130_mapped.v, line 256518 syntax error.
+
+========== TIMING UNITS ==========
+Error: analyze_timing.tcl, 7 invalid command name "report_units"
+
+========== WORST SETUP PATHS ==========
+Warning: analyze_timing.tcl, 10 report_checks -group_path_count is not a known keyword or flag.
+Error: analyze_timing.tcl, 10 positional arguments not supported.
+
+========== WORST HOLD PATHS ==========
+Warning: analyze_timing.tcl, 13 report_checks -group_path_count is not a known keyword or flag.
+Error: analyze_timing.tcl, 13 positional arguments not supported.
+
+========== UNCONSTRAINED PATHS ==========
+Warning: analyze_timing.tcl, 16 report_checks -group_path_count is not a known keyword or flag.
+Error: analyze_timing.tcl, 16 positional arguments not supported.
+
+========== DESIGN CHECKS ==========
+Error: analyze_timing.tcl, 19 report_check_types -violators is not a known keyword or flag.

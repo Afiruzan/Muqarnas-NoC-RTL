@@ -1,0 +1,13 @@
+# Technology-independent synthesis. Does NOT produce physical area/timing/power.
+read_verilog -sv -I rtl/common \
+  rtl/common/mq_fifo.sv \
+  rtl/common/mq_rr_arb.sv \
+  rtl/router/mq_switch.sv \
+  rtl/router/mq_tile.sv \
+  rtl/endpoint/mq_pe_endpoint.sv \
+  rtl/top/muqarnas_noc16.sv
+hierarchy -check -top muqarnas_noc16
+synth -top muqarnas_noc16 -flatten
+check -assert
+tee -o synthesis/yosys_stat.txt stat
+write_verilog -noattr -noexpr -nohex synthesis/muqarnas_noc16_generic.v

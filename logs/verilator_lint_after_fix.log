@@ -1,0 +1,29 @@
+%Warning-WIDTHTRUNC: rtl/router/mq_tile.sv:45:22: Operator VAR 'PE_ID' expects 4 bits on the Initial value, but Initial value's VARREF 'PE' generates 32 bits.
+                                                : ... note: In instance 'muqarnas_noc16.g_dom[0].g_loc[0].u_tile'
+   45 |     localparam [3:0] PE_ID = PE;
+      |                      ^~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.032
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:86:21: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   86 |             cnt_ext = f_cnt[ck*CW +: CW];
+      |                     ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:107:23: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  107 |     wire [7:0] e_occ0 = e_cnt[0*CW +: CW];
+      |                       ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:108:23: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  108 |     wire [7:0] e_occ1 = e_cnt[1*CW +: CW];
+      |                       ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:109:23: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  109 |     wire [7:0] e_occ2 = e_cnt[2*CW +: CW];
+      |                       ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:110:23: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  110 |     wire [7:0] e_occ3 = e_cnt[3*CW +: CW];
+      |                       ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.162 MB sources in 9 modules, into 2.915 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 0.665 s (elab=0.076, cvt=0.506, bld=0.000); cpu 0.661 s on 1 threads; alloced 25.758 MB

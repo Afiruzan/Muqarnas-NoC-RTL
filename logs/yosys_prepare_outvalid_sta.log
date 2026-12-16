@@ -1,0 +1,29 @@
+
+-- Executing script file `synthesis/prepare_outvalid_sta.ys' --
+
+1. Executing Liberty frontend: pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: synthesis/muqarnas_noc16_sky130_outvalid_raw.v
+Parsing Verilog input from `synthesis/muqarnas_noc16_sky130_outvalid_raw.v' to AST representation.
+Generating RTLIL representation for module `\muqarnas_noc16'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \muqarnas_noc16
+
+3.2. Analyzing design hierarchy..
+Top module:  \muqarnas_noc16
+Removed 0 unused modules.
+
+4. Executing SPLITNETS pass (splitting up multi-bit signals).
+Removed 0 unused cells and 398 unused wires.
+
+5. Executing Verilog backend.
+Dumping module `\muqarnas_noc16'.
+
+End of script. Logfile hash: 3e0a588c45, CPU: user 5.87s system 1.10s, MEM: 490.38 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 68% 2x read_verilog (4 sec), 20% 1x clean (1 sec), ...

@@ -1,0 +1,310 @@
+=== timestamp ===
+2026-11-14T20:47:19+03:30
+=== uname ===
+Linux user-VMware-Virtual-Platform 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+=== os-release ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== architecture ===
+amd64
+=== iverilog ===
+/usr/bin/iverilog
+iverilog: invalid option -- '-'
+=== vvp ===
+/usr/bin/vvp
+vvp: invalid option -- '-'
+vvp: invalid option -- 'e'
+vvp: invalid option -- 'r'
+vvp: invalid option -- 'o'
+=== verilator ===
+/usr/bin/verilator
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+=== gtkwave ===
+/usr/bin/gtkwave
+GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+=== yosys ===
+/usr/bin/yosys
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+=== make ===
+/usr/bin/make
+GNU Make 4.4.1
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+=== python3 ===
+/usr/bin/python3
+Python 3.14.4
+=== git ===
+/usr/bin/git
+git version 2.53.0
+=== project files ===
+./backups/mq_switch.sv.20261024_213321
+./backups/mq_tile.sv.20261024_213321
+./backups/mq_tile.sv.before_PE_ID_cast_20261025_233948
+./backups/muqarnas_noc16.sv.20261024_213321
+./backups/width_fix_20261025_233850/mq_switch.sv
+./backups/width_fix_20261025_233850/mq_tile.sv
+./CHANGELOG.md
+./config/experiment.yaml
+./config/openloop_v2.json
+./logs/BLOCKED.txt
+./logs/environment.txt
+./logs/fairness_fix_20261031_173024.log
+./logs/model_cycle_run.log
+./logs/model_noc_cycle.log
+./logs/model_route_audit.log
+./logs/noc16_compile_exit_code.txt
+./logs/noc16_compile.log
+./logs/noc16_progress_after_patch.log
+./logs/noc16_progress_compile.log
+./logs/noc16_progress_sim.log
+./logs/noc16_sim_exit_code.txt
+./logs/noc16_sim.log
+./logs/noc16_updated_compile.log
+./logs/noc16_updated_sim.log
+./logs/opensta_constraint_audit.log
+./logs/opensta_critical_path.log
+./logs/opensta_no_lpflow_detail.log
+./logs/opensta_no_lpflow.log
+./logs/opensta_outvalid_detail.log
+./logs/opensta_outvalid.log
+./logs/opensta_parse.log
+./logs/opensta_route_decode.log
+./logs/opensta_signoff_audit.log
+./logs/opensta_timing_legacy.log
+./logs/opensta_timing.log
+./logs/opensta_timing_violations.log
+./logs/original_route_tb_compile_exit_code.txt
+./logs/original_route_tb_compile.log
+./logs/original_route_tb_sim_exit_code.txt
+./logs/original_route_tb_sim.log
+./logs/original_run_attempt.log
+./logs/route_exh_fixed_compile_exit_code.txt
+./logs/route_exh_fixed_compile.log
+./logs/route_exh_fixed_sim_exit_code.txt
+./logs/route_exh_fixed_sim.log
+./logs/route_exh_original_compile_exit_code.txt
+./logs/route_exh_original_compile.log
+./logs/route_exh_original_sim_exit_code.txt
+./logs/route_exh_original_sim.log
+./logs/stage_status.csv
+./logs/summarize.log
+./logs/sweep_10.0ns.log
+./logs/sweep_8.0ns.log
+./logs/sweep_8.25ns.log
+./logs/sweep_8.5ns.log
+./logs/sweep_8.75ns.log
+./logs/sweep_9.0ns.log
+./logs/tool_versions.txt
+./logs/unit_arb_compile_exit_code.txt
+./logs/unit_arb_compile.log
+./logs/unit_arb_sim_exit_code.txt
+./logs/unit_arb_sim.log
+./logs/unit_fifo_compile_exit_code.txt
+./logs/unit_fifo_compile.log
+./logs/unit_fifo_sim_exit_code.txt
+./logs/unit_fifo_sim.log
+./logs/verification_report.txt
+./logs/verilator_lint_after_fix.log
+./logs/verilator_lint_after_width_fix.log
+./logs/verilator_lint_detailed.log
+./logs/verilator_lint.log
+./logs/verilator_lint_relaxed.log
+./logs/width_warning_context.log
+./logs/yosys_coarse_after_arb_opt.log
+./logs/yosys_coarse_check.log
+./logs/yosys_coarse_outvalid.log
+./logs/yosys_coarse_route_decode.log
+./logs/yosys_generic_synth.log
+./logs/yosys_prepare_outvalid_sta.log
+./logs/yosys_prepare_route_decode_sta.log
+./logs/yosys_prepare_sta.log
+./logs/yosys_prepare_sta_no_lpflow.log
+./logs/yosys_prep_check.log
+./logs/yosys_sky130_map.log
+./logs/yosys_sky130_no_lpflow.log
+./logs/yosys_sky130_outvalid.log
+./logs/yosys_sky130_route_decode.log
+./Makefile
+./MANIFEST.sha256
+./Muqarnas-NoC-RTL-Evidence.tar.gz
+./Muqarnas-NoC-RTL-Final-Evidence.tar.gz
+./pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+./README_FA.md
+./README_SYNTH_PPA_FA.md
+./reports/ARCHITECTURE_FA.md
+./reports/FINAL_STATUS_FA.txt
+./reports/FINAL_STATUS.md
+./reports/generic_synthesis_summary.txt
+./reports/quality_gates/20261114T164002Z-77869/metadata.txt
+./reports/quality_gates/20261114T164002Z-77869/stage_status.csv
+./reports/quality_gates/20261114T164002Z-77869/stage_status.final.csv
+./reports/quality_gates/20261114T164002Z-77869/verilator_lint.log
+./reports/quality_gates/20261114T164238Z-77942/metadata.txt
+./reports/quality_gates/20261114T164238Z-77942/stage_status.csv
+./reports/quality_gates/20261114T164238Z-77942/stage_status.final.csv
+./reports/quality_gates/20261114T164238Z-77942/verilator_lint.log
+./reports/quality_gates/20261114T164830Z-78101/metadata.txt
+./reports/quality_gates/20261114T164830Z-78101/stage_status.csv
+./reports/quality_gates/20261114T164830Z-78101/stage_status.final.csv
+./reports/quality_gates/20261114T164830Z-78101/verilator_lint.log
+./reports/quality_gates/20261114T165347Z-78255/metadata.txt
+./reports/quality_gates/20261114T165347Z-78255/muqarnas_noc16_generic.v
+./reports/quality_gates/20261114T165347Z-78255/stage_status.csv
+./reports/quality_gates/20261114T165347Z-78255/stage_status.final.csv
+./reports/quality_gates/20261114T165347Z-78255/synth_generic.ys
+./reports/quality_gates/20261114T165347Z-78255/yosys_console.log
+./reports/quality_gates/20261114T165347Z-78255/yosys.log
+./reports/quality_gates/20261114T165347Z-78255/yosys_stat.txt
+./reports/quality_gates/20261114T171057Z-78595/metadata.txt
+./reports/quality_gates/20261114T171057Z-78595/stage_status.csv
+./reports/quality_gates/20261114T171057Z-78595/stage_status.final.csv
+./reports/quality_gates/20261114T171057Z-78595/verilator_lint.log
+./reports/quality_gates/20261114T171111Z-78630/metadata.txt
+./reports/quality_gates/20261114T171111Z-78630/muqarnas_noc16_generic.v
+./reports/quality_gates/20261114T171111Z-78630/stage_status.csv
+./reports/quality_gates/20261114T171111Z-78630/stage_status.final.csv
+./reports/quality_gates/20261114T171111Z-78630/synth_generic.ys
+./reports/quality_gates/20261114T171111Z-78630/yosys_console.log
+./reports/quality_gates/20261114T171111Z-78630/yosys.log
+./reports/quality_gates/20261114T171111Z-78630/yosys_stat.txt
+./reports/quality_patch_install_20261114T163918Z.txt
+./reports/regression/quick_20261114T171719Z.log
+./results/csv/metrics_sweep_raw_copy.csv
+./results/csv/summary.csv
+./results/model/MODEL_ONLY_cycle_model_runs.csv
+./results/raw/metrics_sweep.csv
+./results/raw/packets_directed.csv
+./results/raw/test_summary.csv
+./results/v2/20261108T190129Z-70ce5f44/manifest.json
+./results/v2/20261108T190156Z-76d729f7/manifest.json
+./results/v2/20261108T190253Z-480b241c/manifest.json
+./results/v2/20261108T190449Z-4d332663/manifest.json
+./results/v2/20261108T191055Z-dd168835/manifest.json
+./results/v2/20261108T191059Z-f0f5215f/manifest.json
+./results/v2/20261108T191154Z-e4311179/manifest.json
+./results/v2/20261108T191156Z-5d6d5d0b/manifest.json
+./results/v2/20261108T191317Z-0eb2759a/manifest.json
+./results/v2/20261108T191806Z-8e8f48de/manifest.json
+./results/v2/20261108T191815Z-8b8b8234/manifest.json
+./results/v2/20261108T192622Z-e6f0f112/manifest.json
+./results/v2/20261109T175102Z-3b02d3c8/manifest.json
+./results/v2/20261109T175210Z-117220fa/manifest.json
+./results/v2/20261109T175404Z-b6564366/manifest.json
+./results/v2/rtl_rate_sweep_20261109.log
+./rtl/common/mq_defs.svh
+./rtl/common/mq_fifo.sv
+./rtl/common/mq_fifo.sv.width.bak
+./rtl/common/mq_funcs.svh
+./rtl/common/mq_rr_arb.sv
+./rtl/common/mq_rr_arb.sv.bak
+./rtl/common/mq_rr_arb.sv.bak.20261026_203342
+./rtl/common/mq_rr_arb.sv.broken
+./rtl/common/mq_rr_arb.sv.pre_latch_fix_20261114_204033.bak
+./rtl/common/mq_rr_arb.sv.pre_warning_cleanup.20261114T164821Z.bak
+./rtl/common/mq_rr_arb.sv.width.bak
+./rtl/endpoint/mq_pe_endpoint.sv
+./rtl/original/MANIFEST.original.sha256
+./rtl/original/muqarnas_route_unit.sv
+./rtl/original/run_rtl_tests.sh
+./rtl/original/tb_muqarnas_route_unit.sv
+./rtl/router/mq_switch.sv
+./rtl/router/mq_switch.sv.bak_outvalid_20261027_070707
+./rtl/router/mq_switch.sv.bak_route_decode_20261027_065421
+./rtl/router/mq_switch.sv.pre_warning_cleanup.20261114T164821Z.bak
+./rtl/router/mq_tile.sv
+./rtl/router/mq_tile.sv.pre_warning_cleanup.20261114T164821Z.bak
+./rtl/routing/muqarnas_route_unit.sv
+./rtl/top/muqarnas_noc16.sv
+./run_progress.sh
+./run_yosys_synth.sh
+./scripts/inspect_environment.sh
+./scripts/model_noc_cycle.py
+./scripts/model_route_audit.py
+./scripts/plot_results.py
+./scripts/quality_gates_v2.sh
+./scripts/run_all.sh
+./scripts/run_openloop_v2.py
+./scripts/run_openloop_v2.py.pre_failure_logging.20261114T163918Z.bak
+./scripts/summarize_metrics.py
+./synthesis/analyze_critical_path.tcl
+./synthesis/analyze_no_lpflow_detail.tcl
+./synthesis/analyze_no_lpflow.tcl
+./synthesis/analyze_outvalid_detail.tcl
+./synthesis/analyze_outvalid.tcl
+./synthesis/analyze_route_decode.tcl
+./synthesis/analyze_timing_legacy.tcl
+./synthesis/analyze_timing.tcl
+./synthesis/audit_signoff.tcl
+./synthesis/audit_timing_constraints.tcl
+./synthesis/check_timing_violations.tcl
+./synthesis/coarse_check.ys
+./synthesis/coarse_stat.txt
+./synthesis/muqarnas_baseline_10ns.sdc
+./synthesis/muqarnas_baseline_10ns.sdc.template
+./synthesis/muqarnas_noc16_generic.v
+./synthesis/muqarnas_noc16_sky130_mapped.v
+./synthesis/muqarnas_noc16_sky130_no_lpflow_raw.v
+./synthesis/muqarnas_noc16_sky130_no_lpflow_sta.v
+./synthesis/muqarnas_noc16_sky130_outvalid_raw.v
+./synthesis/muqarnas_noc16_sky130_outvalid_sta.v
+./synthesis/muqarnas_noc16_sky130_route_decode_raw.v
+./synthesis/muqarnas_noc16_sky130_route_decode_sta.v
+./synthesis/muqarnas_noc16_sky130_sta.v
+./synthesis/muqarnas_signoff_10ns.sdc
+./synthesis/muqarnas_signoff_10ns.sdc.failed_backup
+./synthesis/prepare_outvalid_sta.ys
+./synthesis/prepare_route_decode_sta.ys
+./synthesis/prepare_sta_netlist.ys
+./synthesis/prepare_sta_no_lpflow.ys
+./synthesis/prep_check.ys
+./synthesis/prep_stat.txt
+./synthesis/sky130_no_lpflow_stat.txt
+./synthesis/sky130_outvalid_stat.txt
+./synthesis/sky130_route_decode_stat.txt
+./synthesis/sky130_stat.txt
+./synthesis/sweep_10.0ns.sdc
+./synthesis/sweep_8.0ns.sdc
+./synthesis/sweep_8.25ns.sdc
+./synthesis/sweep_8.5ns.sdc
+./synthesis/sweep_8.75ns.sdc
+./synthesis/sweep_9.0ns.sdc
+./synthesis/sweep_one.tcl
+./synthesis/synth_generic.ys
+./synthesis/synth_sky130_no_lpflow.ys
+./synthesis/synth_sky130_outvalid.ys
+./synthesis/synth_sky130_route_decode.ys
+./synthesis/synth_sky130.ys
+./synthesis/test_sta_parse.tcl
+./synthesis/yosys.log
+./synthesis/yosys_stat.txt
+./synthesis/yosys_version.txt
+./tb/mq_hs_checker.sv
+./tb/tb_muqarnas_noc16.sv
+./tb/tb_muqarnas_noc16.sv.backup_20261031_172859
+./tb/tb_muqarnas_noc16.sv.bak
+./tb/tb_muqarnas_noc16.sv.before_burst_fix
+./tb/tb_muqarnas_noc16.sv.before_fairness_fix_20261031_173024
+./tb/tb_openloop_muqarnas_noc16.sv
+./tb/tb_openloop_muqarnas_noc16.sv.pre-express-mask-20261108-224712.bak
+./tb/tb_route_exhaustive.sv
+./tb/tb_unit_arb.sv
+./tb/tb_unit_fifo.sv
+./tests/RTL_VERIFICATION_CHECKLIST.md
+./waveforms/noc16.vcd

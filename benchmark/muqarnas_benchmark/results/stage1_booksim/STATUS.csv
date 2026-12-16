@@ -1,0 +1,4 @@
+topology,exit_code,simulation_status,packet_latency,network_latency,flit_latency,hops
+mesh4x4,255,COMPLETED_BOOKSIM_RETURNS_255,25.736,25.2238,19.8034,3.52385
+torus4x4,255,COMPLETED_BOOKSIM_RETURNS_255,26.4984,25.98,19.3331,2.98148
+flattened_bfly4,255,COMPLETED_BOOKSIM_RETURNS_255,26.1668,25.6527,17.6067,2.51029

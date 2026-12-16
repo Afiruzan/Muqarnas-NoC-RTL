@@ -1,0 +1,12 @@
+read_verilog -sv -I rtl/common \
+  rtl/common/mq_fifo.sv \
+  rtl/common/mq_rr_arb.sv \
+  rtl/router/mq_switch.sv \
+  rtl/router/mq_tile.sv \
+  rtl/endpoint/mq_pe_endpoint.sv \
+  rtl/top/muqarnas_noc16.sv
+
+hierarchy -check -top muqarnas_noc16
+prep -top muqarnas_noc16
+check -assert
+tee -o synthesis/prep_stat.txt stat

@@ -1,0 +1,27 @@
+
+=================================================================
+STARTING RTL RATE SWEEP: 100/1000 (10%)
+=================================================================
+Benchmark completed; results: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261109T175102Z-3b02d3c8
+RATE 100/1000 FINISHED; runner_exit_code=0
+
+=================================================================
+STARTING RTL RATE SWEEP: 200/1000 (20%)
+=================================================================
+Benchmark completed; results: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261109T175210Z-117220fa
+RATE 200/1000 FINISHED; runner_exit_code=0
+
+=================================================================
+STARTING RTL RATE SWEEP: 300/1000 (30%)
+=================================================================
+openloop runner: Command failed (1); see /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/v2/20261109T175404Z-b6564366/08-hotspot-s1-tree_only/simulator.log
+RATE 300/1000 FINISHED; runner_exit_code=1
+
+Original configuration restored.
+
+========== RATE SWEEP EXECUTION SUMMARY ==========
+rate=100/1000  RUNNER_OK  exit_code=0
+rate=200/1000  RUNNER_OK  exit_code=0
+rate=300/1000  RUNNER_REPORTED_FAILURE  exit_code=1
+
+Execution log: results/v2/rtl_rate_sweep_20261109.log

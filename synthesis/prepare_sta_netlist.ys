@@ -1,0 +1,9 @@
+read_liberty -lib -ignore_miss_func pdk/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog synthesis/muqarnas_noc16_sky130_mapped.v
+hierarchy -check -top muqarnas_noc16
+
+# Split internal multi-bit nets into individual bits.
+splitnets
+clean
+
+write_verilog -noattr -noexpr -nohex synthesis/muqarnas_noc16_sky130_sta.v

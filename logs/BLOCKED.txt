@@ -1,0 +1,1 @@
+BLOCKED: iverilog/vvp not installed (see logs/environment.txt)

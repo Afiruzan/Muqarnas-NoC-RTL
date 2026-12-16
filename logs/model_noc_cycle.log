@@ -1,0 +1,16 @@
+MODEL-ONLY RESULTS (python cycle model of the RTL micro-architecture; NOT RTL measurements)
+--- single-packet latency in cycles (TX accept -> RX handshake) ---
+  inter-domain PE0->PE15 (tree): 4
+  adjacent PE0->PE1 tree-only: 2
+  adjacent PE0->PE1 express: 1
+  diagonal PE0->PE5 tree: 2
+  diagonal PE0->PE5 main-diag on: 1
+  diagonal PE0->PE5 anti-diag on (tree fallback): 2
+--- random traffic: lossless? (open loop, 1 pending flit per PE, drained at end) ---
+  48 model runs, all lossless, no deadlock within drain bound
+  uniform   tree_only        rate0.4: delivered thr=0.215 flits/cyc/PE, mean lat=22.43
+  uniform   axial+main_diag  rate0.4: delivered thr=0.219 flits/cyc/PE, mean lat=22.44
+  transpose tree_only        rate0.4: delivered thr=0.326 flits/cyc/PE, mean lat=8.77
+  transpose axial+main_diag  rate0.4: delivered thr=0.326 flits/cyc/PE, mean lat=8.77
+  nearest   tree_only        rate0.4: delivered thr=0.398 flits/cyc/PE, mean lat=3.27
+  nearest   axial+main_diag  rate0.4: delivered thr=0.398 flits/cyc/PE, mean lat=2.32

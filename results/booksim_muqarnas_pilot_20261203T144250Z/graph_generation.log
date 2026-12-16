@@ -1,0 +1,4 @@
+Generated Tree-only and Express graphs in: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_pilot_20261203T144250Z/graphs
+Mapping: {0: [0, 1, 4, 5], 1: [2, 3, 6, 7], 2: [8, 9, 12, 13], 3: [10, 11, 14, 15]}
+Tree: 21 routers, 16 terminals, 20 backbone links, 0 lateral links
+Express: 21 routers, 16 terminals, 20 backbone links, 20 lateral links

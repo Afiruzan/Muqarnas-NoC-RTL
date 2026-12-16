@@ -1,0 +1,8 @@
+ILLEGAL256 edge 1->18 ax=0 dg=1
+ILLEGAL256 edge 13->30 ax=0 dg=1
+ILLEGAL256 edge 16->33 ax=0 dg=1
+ILLEGAL256 edge 22->39 ax=0 dg=1
+ROUTE_EXH: walks=368896 undelivered=0 illegal_direct_edges=424 errors=424
+ROUTE_EXH: FAIL
+tb/tb_route_exhaustive.sv:131: $finish called at 2311363000 (1ps)
+wall_seconds=35

@@ -1,0 +1,4 @@
+ROUTE_EXH: walks=368896 undelivered=0 illegal_direct_edges=0 errors=0
+ROUTE_EXH: PASS
+tb/tb_route_exhaustive.sv:131: $finish called at 2311787000 (1ps)
+wall_seconds=34

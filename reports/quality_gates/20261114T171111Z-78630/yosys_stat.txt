@@ -1,0 +1,30 @@
+
+10. Printing statistics.
+
+=== muqarnas_noc16 ===
+
+   Number of wires:              49542
+   Number of wire bits:          94594
+   Number of public wires:        1746
+   Number of public wire bits:   46079
+   Number of ports:                 19
+   Number of port bits:           1440
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              64804
+     $_ANDNOT_                   19067
+     $_AND_                       3821
+     $_DFFE_PN0P_                  777
+     $_DFFE_PP_                  14080
+     $_DFF_PN0_                     56
+     $_MUX_                       5731
+     $_NAND_                      3707
+     $_NOR_                       1065
+     $_NOT_                       1886
+     $_ORNOT_                     4312
+     $_OR_                        8033
+     $_XNOR_                       660
+     $_XOR_                       1460
+     $scopeinfo                    149
+

@@ -1,0 +1,794 @@
+
+9. Printing statistics.
+
+=== $paramod$06f809a7d321c1c0fc545421094153b6c18a60d1\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1280
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$137e2f7b4718539a1a7d5fc3012e3b87316930a3\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1280
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             7
+     $logic_and                      3
+     $logic_not                      2
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$1eb08567b9f9ac0387bf3411799defcda38e128c\mq_switch ===
+
+   Number of wires:                258
+   Number of wire bits:           4515
+   Number of public wires:          73
+   Number of public wire bits:    1819
+   Number of ports:                 12
+   Number of port bits:            436
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                247
+     $alu                           19
+     $and                           80
+     $eq                            25
+     $logic_not                      5
+     $macc_v2                        6
+     $mux                           35
+     $not                           20
+     $or                            25
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $reduce_and                     5
+     $reduce_or                     17
+
+=== $paramod$250a2623a0ebb019a7d7b8339572680388036067\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1221
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$32ef5e87fa7b0184551c5cde6526c0c5aa4098ba\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1221
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             7
+     $logic_and                      3
+     $logic_not                      2
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$3b5e5da6d7257be9a639b35888843f9826b34219\mq_switch ===
+
+   Number of wires:                258
+   Number of wire bits:           4515
+   Number of public wires:          73
+   Number of public wire bits:    1819
+   Number of ports:                 12
+   Number of port bits:            436
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                247
+     $alu                           19
+     $and                           80
+     $eq                            25
+     $logic_not                      5
+     $macc_v2                        6
+     $mux                           35
+     $not                           20
+     $or                            25
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $reduce_and                     5
+     $reduce_or                     17
+
+=== $paramod$3caf9429f6693bc69cfbdc765c5442a2dc2ed98a\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1280
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$480996cff6b9e9425a1aacea62e9fa1cfd9401c9\mq_tile ===
+
+   Number of wires:                 95
+   Number of wire bits:           1249
+   Number of public wires:          52
+   Number of public wire bits:     927
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 67
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           12
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$6c39cebb3cbf69f6a9ba50a26635de51e5092e4c\mq_switch ===
+
+   Number of wires:                179
+   Number of wire bits:           2959
+   Number of public wires:          60
+   Number of public wire bits:    1380
+   Number of ports:                 12
+   Number of port bits:            352
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                162
+     $alu                           11
+     $and                           52
+     $eq                            12
+     $logic_not                      4
+     $macc_v2                        5
+     $mux                           20
+     $not                           16
+     $or                            16
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      4
+     $reduce_and                     4
+     $reduce_or                     14
+
+=== $paramod$7586c1c95134c3e941157b911e1c8f1467b74ca2\mq_tile ===
+
+   Number of wires:                 95
+   Number of wire bits:           1283
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$777b5967a66f74298302bca42b0f72e0ebe5a96c\mq_tile ===
+
+   Number of wires:                 95
+   Number of wire bits:           1249
+   Number of public wires:          52
+   Number of public wire bits:     927
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 67
+     $alu                            3
+     $and                           16
+     $eq                             6
+     $logic_and                      3
+     $logic_not                      3
+     $macc_v2                        2
+     $mux                            4
+     $not                           12
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_bool                    1
+     $reduce_or                      4
+
+=== $paramod$7beb6d9ba6ef623c68cf72ba7ae3f3a09031af21\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1280
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$87606cf63185c20dc8a8f7e4499d6ed93e157b4a\mq_switch ===
+
+   Number of wires:                258
+   Number of wire bits:           4515
+   Number of public wires:          73
+   Number of public wire bits:    1819
+   Number of ports:                 12
+   Number of port bits:            436
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                247
+     $alu                           19
+     $and                           80
+     $eq                            20
+     $logic_not                     10
+     $macc_v2                        6
+     $mux                           35
+     $not                           20
+     $or                            25
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $reduce_and                     5
+     $reduce_or                     17
+
+=== $paramod$96f6b659604f52efcdd2a4109cc6fbd370ed98a8\mq_tile ===
+
+   Number of wires:                 94
+   Number of wire bits:           1252
+   Number of public wires:          52
+   Number of public wire bits:     927
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 67
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           12
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo ===
+
+   Number of wires:                 41
+   Number of wire bits:            297
+   Number of public wires:          17
+   Number of public wire bits:     257
+   Number of ports:                 11
+   Number of port bits:             91
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     $adffe                          2
+     $alu                            3
+     $and                            2
+     $dffe                           4
+     $eq                             7
+     $logic_and                      2
+     $logic_not                      5
+     $pmux                           1
+     $reduce_and                     4
+
+=== $paramod$b7fca7187378e4c45d32431cb8f24f5edfb50669\mq_tile ===
+
+   Number of wires:                 95
+   Number of wire bits:           1224
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$c50fb70e7be3aaf73f4297d5b89c0d3dfc5af048\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1221
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$e2076bb6f9f024c1f18fee8734560d29831864f7\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1280
+   Number of public wires:          53
+   Number of public wire bits:     958
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             7
+     $logic_and                      3
+     $logic_not                      2
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$f32ca1b23df1ce4cf1ccf7bd3bcd6588a17431ec\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1221
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$f6b042c4c097375934c1b3f6ab425cf05180fb9e\mq_tile ===
+
+   Number of wires:                 94
+   Number of wire bits:           1252
+   Number of public wires:          52
+   Number of public wire bits:     927
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 67
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           12
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod$f94d331b9010edc12c9d02a441f31e332ada3e76\mq_switch ===
+
+   Number of wires:                259
+   Number of wire bits:           4486
+   Number of public wires:          73
+   Number of public wire bits:    1818
+   Number of ports:                 12
+   Number of port bits:            436
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                247
+     $alu                           19
+     $and                           80
+     $eq                            25
+     $logic_not                      5
+     $macc_v2                        6
+     $mux                           35
+     $not                           20
+     $or                            25
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $reduce_and                     5
+     $reduce_or                     17
+
+=== $paramod$fb8e6533961d60270b26744f6defd465bfcd5a14\mq_tile ===
+
+   Number of wires:                 96
+   Number of wire bits:           1221
+   Number of public wires:          53
+   Number of public wire bits:     899
+   Number of ports:                 26
+   Number of port bits:            437
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $alu                            3
+     $and                           16
+     $eq                             8
+     $logic_and                      3
+     $logic_not                      1
+     $macc_v2                        2
+     $mux                            4
+     $ne                             1
+     $not                           13
+     $or                             6
+     $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+     $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $pmux                           1
+     $reduce_and                     1
+     $reduce_or                      4
+
+=== $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100 ===
+
+   Number of wires:                 94
+   Number of wire bits:            226
+   Number of public wires:          10
+   Number of public wire bits:      19
+   Number of ports:                  5
+   Number of port bits:             11
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 72
+     $adff                           1
+     $adffe                          2
+     $alu                            9
+     $and                            3
+     $eq                             1
+     $logic_and                      6
+     $logic_not                      4
+     $mux                           28
+     $not                            4
+     $or                             3
+     $reduce_and                     1
+     $shift                          5
+     $shiftx                         5
+
+=== $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101 ===
+
+   Number of wires:                170
+   Number of wire bits:            496
+   Number of public wires:          10
+   Number of public wire bits:      24
+   Number of ports:                  5
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                126
+     $adff                           1
+     $adffe                          2
+     $alu                           20
+     $and                            4
+     $eq                             1
+     $logic_and                      7
+     $logic_not                      5
+     $mux                           39
+     $not                           15
+     $or                             9
+     $reduce_and                     6
+     $reduce_or                      5
+     $shift                          6
+     $shiftx                         6
+
+=== muqarnas_noc16 ===
+
+   Number of wires:                124
+   Number of wire bits:           9749
+   Number of public wires:          66
+   Number of public wire bits:    9281
+   Number of ports:                 19
+   Number of port bits:           1440
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 90
+     $adff                           1
+     $adffe                          3
+     $and                            2
+     $logic_and                      6
+     $logic_not                      2
+     $macc_v2                        3
+     $mux                           38
+     $not                            3
+     $or                             4
+     $paramod$06f809a7d321c1c0fc545421094153b6c18a60d1\mq_tile      1
+     $paramod$137e2f7b4718539a1a7d5fc3012e3b87316930a3\mq_tile      1
+     $paramod$1eb08567b9f9ac0387bf3411799defcda38e128c\mq_switch      1
+     $paramod$250a2623a0ebb019a7d7b8339572680388036067\mq_tile      1
+     $paramod$32ef5e87fa7b0184551c5cde6526c0c5aa4098ba\mq_tile      1
+     $paramod$3b5e5da6d7257be9a639b35888843f9826b34219\mq_switch      1
+     $paramod$3caf9429f6693bc69cfbdc765c5442a2dc2ed98a\mq_tile      1
+     $paramod$480996cff6b9e9425a1aacea62e9fa1cfd9401c9\mq_tile      1
+     $paramod$6c39cebb3cbf69f6a9ba50a26635de51e5092e4c\mq_switch      1
+     $paramod$7586c1c95134c3e941157b911e1c8f1467b74ca2\mq_tile      1
+     $paramod$777b5967a66f74298302bca42b0f72e0ebe5a96c\mq_tile      1
+     $paramod$7beb6d9ba6ef623c68cf72ba7ae3f3a09031af21\mq_tile      1
+     $paramod$87606cf63185c20dc8a8f7e4499d6ed93e157b4a\mq_switch      1
+     $paramod$96f6b659604f52efcdd2a4109cc6fbd370ed98a8\mq_tile      1
+     $paramod$b7fca7187378e4c45d32431cb8f24f5edfb50669\mq_tile      1
+     $paramod$c50fb70e7be3aaf73f4297d5b89c0d3dfc5af048\mq_tile      1
+     $paramod$e2076bb6f9f024c1f18fee8734560d29831864f7\mq_tile      1
+     $paramod$f32ca1b23df1ce4cf1ccf7bd3bcd6588a17431ec\mq_tile      1
+     $paramod$f6b042c4c097375934c1b3f6ab425cf05180fb9e\mq_tile      1
+     $paramod$f94d331b9010edc12c9d02a441f31e332ada3e76\mq_switch      1
+     $paramod$fb8e6533961d60270b26744f6defd465bfcd5a14\mq_tile      1
+     $reduce_and                     1
+     $reduce_bool                    1
+     $reduce_or                      5
+
+=== design hierarchy ===
+
+   muqarnas_noc16                    1
+     $paramod$06f809a7d321c1c0fc545421094153b6c18a60d1\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$137e2f7b4718539a1a7d5fc3012e3b87316930a3\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$1eb08567b9f9ac0387bf3411799defcda38e128c\mq_switch      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $paramod$250a2623a0ebb019a7d7b8339572680388036067\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$32ef5e87fa7b0184551c5cde6526c0c5aa4098ba\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$3b5e5da6d7257be9a639b35888843f9826b34219\mq_switch      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $paramod$3caf9429f6693bc69cfbdc765c5442a2dc2ed98a\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$480996cff6b9e9425a1aacea62e9fa1cfd9401c9\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$6c39cebb3cbf69f6a9ba50a26635de51e5092e4c\mq_switch      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      4
+     $paramod$7586c1c95134c3e941157b911e1c8f1467b74ca2\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$777b5967a66f74298302bca42b0f72e0ebe5a96c\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$7beb6d9ba6ef623c68cf72ba7ae3f3a09031af21\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$87606cf63185c20dc8a8f7e4499d6ed93e157b4a\mq_switch      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $paramod$96f6b659604f52efcdd2a4109cc6fbd370ed98a8\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$b7fca7187378e4c45d32431cb8f24f5edfb50669\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$c50fb70e7be3aaf73f4297d5b89c0d3dfc5af048\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$e2076bb6f9f024c1f18fee8734560d29831864f7\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$f32ca1b23df1ce4cf1ccf7bd3bcd6588a17431ec\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$f6b042c4c097375934c1b3f6ab425cf05180fb9e\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+     $paramod$f94d331b9010edc12c9d02a441f31e332ada3e76\mq_switch      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      5
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000101      5
+     $paramod$fb8e6533961d60270b26744f6defd465bfcd5a14\mq_tile      1
+       $paramod$ad5088e6d6d0fdbb1b155bbf11216c3c1dbc4f2d\mq_fifo      4
+       $paramod\mq_rr_arb\N=s32'00000000000000000000000000000100      1
+
+   Number of wires:              11752
+   Number of wire bits:          91329
+   Number of public wires:        3158
+   Number of public wire bits:   56262
+   Number of ports:               1663
+   Number of port bits:          19016
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8775
+     $adff                          41
+     $adffe                        259
+     $alu                          979
+     $and                          946
+     $dffe                         352
+     $eq                           886
+     $logic_and                    490
+     $logic_not                    672
+     $macc_v2                       64
+     $mux                         1602
+     $ne                            15
+     $not                          683
+     $or                           456
+     $pmux                         104
+     $reduce_and                   533
+     $reduce_bool                    2
+     $reduce_or                    251
+     $shift                        220
+     $shiftx                       220
+

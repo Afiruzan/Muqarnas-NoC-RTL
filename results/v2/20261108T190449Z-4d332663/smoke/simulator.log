@@ -1,0 +1,3 @@
+OPENLOOP_SUMMARY offered=271 queued=269 accepted=269 delivered=269 dropped=2 undelivered=0 protocol_errors=0 policy_errors=0
+OPENLOOP_RESULT: PASS
+/home/user/Downloads/Muqarnas-NoC-RTL-Final/tb/tb_openloop_muqarnas_noc16.sv:895: $finish called at 950000 (1ps)

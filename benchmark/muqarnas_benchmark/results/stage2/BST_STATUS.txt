@@ -1,0 +1,1 @@
+BST executable ran; inspect log and verify SMART-specific configuration/metrics.

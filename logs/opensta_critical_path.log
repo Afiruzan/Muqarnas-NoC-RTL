@@ -1,0 +1,85 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+
+========== DETAILED WORST SETUP PATH ==========
+Startpoint: _58961_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _57689_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _58961_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.55    0.55 ^ _58961_/Q (sky130_fd_sc_hd__dfrtp_1)
+   1.33    1.88 ^ _22728_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.16    2.05 v _27578_/Y (sky130_fd_sc_hd__nand2_1)
+   0.33    2.37 v _27579_/X (sky130_fd_sc_hd__and4_1)
+   0.51    2.89 ^ _28112_/Y (sky130_fd_sc_hd__nor3_1)
+   0.15    3.04 v _28115_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.14    3.18 ^ _28116_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.05    3.24 v _28123_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.15    3.38 ^ _28124_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.05    3.44 v _28125_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.39    3.82 ^ _28126_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.12    3.94 v _28194_/Y (sky130_fd_sc_hd__nand2_1)
+   2.32    6.27 ^ _28195_/Y (sky130_fd_sc_hd__o32ai_1)
+   0.30    6.57 v _28200_/Y (sky130_fd_sc_hd__nor2_1)
+   0.29    6.86 ^ _28219_/Y (sky130_fd_sc_hd__nand2_1)
+   0.18    7.05 v _28221_/Y (sky130_fd_sc_hd__nand2_1)
+   4.03   11.08 ^ _28784_/Y (sky130_fd_sc_hd__nor4_1)
+   0.00   11.08 ^ _57689_/DE (sky130_fd_sc_hd__edfxtp_1)
+          11.08   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.20    9.80   clock uncertainty
+   0.00    9.80   clock reconvergence pessimism
+           9.80 ^ _57689_/CLK (sky130_fd_sc_hd__edfxtp_1)
+  -0.54    9.26   library setup time
+           9.26   data required time
+---------------------------------------------------------
+           9.26   data required time
+         -11.08   data arrival time
+---------------------------------------------------------
+          -1.82   slack (VIOLATED)
+
+
+
+========== DETAILED WORST HOLD PATH ==========
+Startpoint: _44488_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _44488_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _44488_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.31    0.31 ^ _44488_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.07    0.38 v _30548_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.00    0.39 v _44488_/D (sky130_fd_sc_hd__dfrtp_1)
+           0.39   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+           0.20 ^ _44488_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.05    0.15   library hold time
+           0.15   data required time
+---------------------------------------------------------
+           0.15   data required time
+          -0.39   data arrival time
+---------------------------------------------------------
+           0.24   slack (MET)
+
+
+
+========== END OF REPORT ==========

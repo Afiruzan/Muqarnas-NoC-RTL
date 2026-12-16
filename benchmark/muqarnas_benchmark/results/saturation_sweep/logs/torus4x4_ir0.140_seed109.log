@@ -1,0 +1,96 @@
+BEGIN Configuration File: /home/user/Downloads/muqarnas_benchmark/results/saturation_sweep/configs/torus4x4_ir0.140.cfg
+topology = torus;
+k = 4;
+n = 2;
+
+routing_function = dim_order;
+
+router = iq;
+num_vcs = 4;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_rate = 0.140;
+packet_size = 5;
+
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 10000;
+sim_count = 1;
+
+max_samples = 30;
+
+END Configuration File: /home/user/Downloads/muqarnas_benchmark/results/saturation_sweep/configs/torus4x4_ir0.140.cfg
+OVERRIDE Parameter: seed=109
+Class 0:
+Packet latency average = 396.437
+	minimum = 12
+	maximum = 1273
+Network latency average = 34.1819
+	minimum = 12
+	maximum = 132
+Slowest packet = 54
+Flit latency average = 26.0439
+	minimum = 6
+	maximum = 126
+Slowest flit = 84599
+Fragmentation average = 6.82077
+	minimum = 1
+	maximum = 44
+Injected packet rate average = 0.12805
+	minimum = 0.1251 (at node 14)
+	maximum = 0.1304 (at node 2)
+Accepted packet rate average = 0.127594
+	minimum = 0.1221 (at node 9)
+	maximum = 0.132 (at node 10)
+Injected flit rate average = 0.640044
+	minimum = 0.6252 (at node 14)
+	maximum = 0.6516 (at node 2)
+Accepted flit rate average= 0.638375
+	minimum = 0.6105 (at node 9)
+	maximum = 0.6607 (at node 10)
+Injected packet length average = 4.99839
+Accepted packet length average = 5.00318
+Total in-flight flits = 300 (0 measured)
+latency change    = 1
+throughput change = 1
+Class 0:
+Packet latency average = 759.72
+	minimum = 12
+	maximum = 2084
+Network latency average = 34.1
+	minimum = 12
+	maximum = 141
+Slowest packet = 54
+Flit latency average = 25.9695
+	minimum = 6
+	maximum = 133
+Slowest flit = 200723
+Fragmentation average = 6.81684
+	minimum = 1
+	maximum = 44
+Injected packet rate average = 0.128703
+	minimum = 0.1261 (at node 14)
+	maximum = 0.1311 (at node 6)
+Accepted packet rate average = 0.128488
+	minimum = 0.12565 (at node 5)
+	maximum = 0.13235 (at node 12)
+Injected flit rate average = 0.643437
+	minimum = 0.63035 (at node 14)
+	maximum = 0.65545 (at node 6)
+Accepted flit rate average= 0.642594
+	minimum = 0.6285 (at node 5)
+	maximum = 0.66205 (at node 12)
+Injected packet length average = 4.99939
+Accepted packet length average = 5.00122
+Total in-flight flits = 295 (0 measured)
+latency change    = 0.47818
+throughput change = 0.00656519
+Average latency for class 0 exceeded 500 cycles. Aborting simulation.
+Too many sample periods needed to converge
+Simulation unstable, ending ...
+Total run time 1.36746

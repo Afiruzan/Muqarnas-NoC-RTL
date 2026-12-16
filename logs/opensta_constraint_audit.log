@@ -1,0 +1,228 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+
+===== CONSTRAINT AUDIT =====
+Warning: There is 1 input port missing set_input_delay.
+  rst_n
+Warning: There are 155 unconstrained endpoints.
+  conflict_cycle[5]
+  conflict_cycle[6]
+  conflict_cycle[7]
+  occ_total[10]
+  occ_total[11]
+  occ_total[12]
+  occ_total[13]
+  occ_total[14]
+  occ_total[15]
+  ovf_any
+  unf_any
+  _46202_/D
+  _46203_/D
+  _46204_/D
+  _46205_/D
+  _46374_/D
+  _46375_/D
+  _46376_/D
+  _46377_/D
+  _46414_/D
+  _46415_/D
+  _46416_/D
+  _46417_/D
+  _46454_/D
+  _46455_/D
+  _46456_/D
+  _46457_/D
+  _46870_/D
+  _46871_/D
+  _46872_/D
+  _47044_/D
+  _47045_/D
+  _47046_/D
+  _47084_/D
+  _47085_/D
+  _47086_/D
+  _47124_/D
+  _47125_/D
+  _47126_/D
+  _47538_/D
+  _47539_/D
+  _47541_/D
+  _47712_/D
+  _47713_/D
+  _47715_/D
+  _47752_/D
+  _47753_/D
+  _47755_/D
+  _47792_/D
+  _47793_/D
+  _47795_/D
+  _48208_/D
+  _48210_/D
+  _48382_/D
+  _48384_/D
+  _48422_/D
+  _48424_/D
+  _48462_/D
+  _48464_/D
+  _48552_/D
+  _48554_/D
+  _48642_/D
+  _48644_/D
+  _48682_/D
+  _48684_/D
+  _48722_/D
+  _48724_/D
+  _49740_/D
+  _49742_/D
+  _49743_/D
+  _49915_/D
+  _49917_/D
+  _49918_/D
+  _49955_/D
+  _49957_/D
+  _49958_/D
+  _49995_/D
+  _49997_/D
+  _49998_/D
+  _50412_/D
+  _50413_/D
+  _50586_/D
+  _50587_/D
+  _50626_/D
+  _50627_/D
+  _50666_/D
+  _50667_/D
+  _51079_/D
+  _51082_/D
+  _51253_/D
+  _51256_/D
+  _51293_/D
+  _51296_/D
+  _51333_/D
+  _51336_/D
+  _51751_/D
+  _51925_/D
+  _51965_/D
+  _52005_/D
+  _52095_/D
+  _52185_/D
+  _52225_/D
+  _52265_/D
+  _53281_/D
+  _53282_/D
+  _53283_/D
+  _53456_/D
+  _53457_/D
+  _53458_/D
+  _53496_/D
+  _53497_/D
+  _53498_/D
+  _53536_/D
+  _53537_/D
+  _53538_/D
+  _53952_/D
+  _53953_/D
+  _54126_/D
+  _54127_/D
+  _54166_/D
+  _54167_/D
+  _54206_/D
+  _54207_/D
+  _54620_/D
+  _54621_/D
+  _54794_/D
+  _54795_/D
+  _54834_/D
+  _54835_/D
+  _54874_/D
+  _54875_/D
+  _55290_/D
+  _55464_/D
+  _55504_/D
+  _55544_/D
+  _55634_/D
+  _55724_/D
+  _55764_/D
+  _55804_/D
+  _56822_/D
+  _56824_/D
+  _56997_/D
+  _56999_/D
+  _57037_/D
+  _57039_/D
+  _57077_/D
+  _57079_/D
+  _57494_/D
+  _57668_/D
+  _57708_/D
+  _57748_/D
+  _58161_/D
+  _58335_/D
+  _58375_/D
+  _58415_/D
+
+===== WORST SETUP PATH =====
+Startpoint: _49249_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: conflict_cycle[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _49249_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.54    0.54 ^ _49249_/Q (sky130_fd_sc_hd__dfrtp_1)
+   1.36    1.90 ^ _23591_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.35    2.25 v _23817_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.25    2.50 ^ _23818_/Y (sky130_fd_sc_hd__nand2_1)
+   0.15    2.65 v _24011_/Y (sky130_fd_sc_hd__nor4_1)
+   0.58    3.23 v _24017_/X (sky130_fd_sc_hd__or4_1)
+   0.33    3.56 v _30366_/X (sky130_fd_sc_hd__a211o_1)
+   0.17    3.72 v _30368_/X (sky130_fd_sc_hd__xor2_1)
+   0.21    3.93 ^ _30370_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.18    4.12 ^ _30371_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.12    4.24 v _30372_/X (sky130_fd_sc_hd__xor2_1)
+   0.33    4.57 ^ _30377_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.40    4.97 v _30383_/X (sky130_fd_sc_hd__xnor3_1)
+   0.40    5.37 ^ _30434_/X (sky130_fd_sc_hd__xnor3_1)
+   0.42    5.79 v _30473_/X (sky130_fd_sc_hd__xnor3_1)
+   0.22    6.01 ^ _30479_/X (sky130_fd_sc_hd__xor2_1)
+   0.23    6.23 ^ _30484_/X (sky130_fd_sc_hd__xor2_1)
+   0.18    6.41 ^ _30489_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.16    6.57 v _30495_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.21    6.78 v _30532_/X (sky130_fd_sc_hd__a21o_1)
+   0.38    7.16 v _30549_/X (sky130_fd_sc_hd__maj3_1)
+   0.16    7.31 ^ _30556_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.07    7.39 v _30557_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.00    7.39 v conflict_cycle[4] (out)
+           7.39   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.20    9.80   clock uncertainty
+   0.00    9.80   clock reconvergence pessimism
+  -1.00    8.80   output external delay
+           8.80   data required time
+---------------------------------------------------------
+           8.80   data required time
+          -7.39   data arrival time
+---------------------------------------------------------
+           1.41   slack (MET)
+
+
+
+===== UNCONSTRAINED PATH CHECK =====
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+conflict_cycle[4] (output)              8.80    7.39    1.41 (MET)
+
+
+===== AUDIT FINISHED =====

@@ -1,0 +1,21 @@
+router 0 node 0 router 16
+router 1 node 1 router 16
+router 2 node 2 router 17
+router 3 node 3 router 17
+router 4 node 4 router 16
+router 5 node 5 router 16
+router 6 node 6 router 17
+router 7 node 7 router 17
+router 8 node 8 router 18
+router 9 node 9 router 18
+router 10 node 10 router 19
+router 11 node 11 router 19
+router 12 node 12 router 18
+router 13 node 13 router 18
+router 14 node 14 router 19
+router 15 node 15 router 19
+router 16 router 20
+router 17 router 20
+router 18 router 20
+router 19 router 20
+router 20

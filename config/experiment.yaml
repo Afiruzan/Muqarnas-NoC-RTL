@@ -1,0 +1,10 @@
+project: Muqarnas-NoC
+status: NOT_EXECUTED
+simulator: iverilog (required, absent in authoring environment)
+top_module: tb_muqarnas_noc16
+network_size: 16 PE
+packet_format: "single flit 40b: dst4 src4 pid16 payload16"
+buffer_depth: 4
+seeds: [1, 2]
+warmup_cycles: 200
+measurement_cycles: 1000

@@ -1,0 +1,7 @@
+topology,injection_rate,seed,status,exit_code,packet_latency,network_latency,flit_latency,accepted_packet_rate,accepted_flit_rate,in_flight_flits,latency_abort,runtime_seconds,log_file
+mesh4x4,0.15,101,UNSTABLE,0,704.721,39.6599,30.878,0.128744,0.644112,352,True,1.12421,results/saturation_diagnostic/logs/mesh4x4_ir0.150_seed101.log
+mesh4x4,0.2,101,UNSTABLE,0,1803.63,39.5583,30.7493,0.128506,0.642981,373,True,0.924281,results/saturation_diagnostic/logs/mesh4x4_ir0.200_seed101.log
+torus4x4,0.15,101,UNSTABLE,0,724.638,34.1745,26.0327,0.128112,0.640888,293,True,0.928197,results/saturation_diagnostic/logs/torus4x4_ir0.150_seed101.log
+torus4x4,0.2,101,UNSTABLE,0,1810.75,34.156,26.0168,0.128275,0.641706,292,True,1.14491,results/saturation_diagnostic/logs/torus4x4_ir0.200_seed101.log
+flattened_bfly4,0.15,101,UNSTABLE,0,547.919,32.0898,22.9875,0.13355,0.66815,266,True,0.901097,results/saturation_diagnostic/logs/flattened_bfly4_ir0.150_seed101.log
+flattened_bfly4,0.2,101,UNSTABLE,0,1652.93,31.8647,22.758,0.134894,0.674944,269,True,0.763248,results/saturation_diagnostic/logs/flattened_bfly4_ir0.200_seed101.log

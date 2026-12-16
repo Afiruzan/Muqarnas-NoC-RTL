@@ -1,0 +1,1 @@
+EVC is deliberately NOT reported as simulated. The supplied source package contains no EVC implementation or validated simulator configuration. A faithful EVC model and its router/buffer/VC resource accounting must be added before publishing any EVC result.

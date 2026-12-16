@@ -1,0 +1,42 @@
+Muqarnas-NoC 16-PE Generic Synthesis Summary
+Timestamp: 2026-10-26T20:38:35+03:30
+Yosys: Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Elapsed_seconds: 48
+Top_module: muqarnas_noc16
+Depth_parameter_default: DEPTH=4 (unless changed in source/flow)
+
+IMPORTANT LIMITATION: Generic cell statistics are not physical area,
+not a maximum clock frequency, and not power in watts. No Liberty PDK,
+SDC timing model, extracted parasitics, or VCD/SAIF activity was used.
+
+===== Yosys stat =====
+
+10. Printing statistics.
+
+=== muqarnas_noc16 ===
+
+   Number of wires:              49486
+   Number of wire bits:          95578
+   Number of public wires:        1746
+   Number of public wire bits:   47119
+   Number of ports:                 19
+   Number of port bits:           1440
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              64748
+     $_ANDNOT_                   19041
+     $_AND_                       3807
+     $_DFFE_PN0P_                  777
+     $_DFFE_PP_                  14080
+     $_DFF_PN0_                     56
+     $_MUX_                       5728
+     $_NAND_                      3530
+     $_NOR_                        987
+     $_NOT_                       1802
+     $_ORNOT_                     4445
+     $_OR_                        8224
+     $_XNOR_                       648
+     $_XOR_                       1474
+     $scopeinfo                    149
+

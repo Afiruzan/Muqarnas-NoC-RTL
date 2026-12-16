@@ -1,0 +1,3 @@
+PASS: route-unit directed checks and diagonal configuration guard.
+rtl/original/tb_muqarnas_route_unit.sv:96: $finish called at 20000 (1ps)
+wall_seconds=0

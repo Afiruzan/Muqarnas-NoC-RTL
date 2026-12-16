@@ -1,0 +1,88 @@
+%Warning-DECLFILENAME: rtl/routing/muqarnas_route_unit.sv:170:8: Filename 'muqarnas_route_unit' does not match MODULE name: 'muqarnas_config_guard'
+  170 | module muqarnas_config_guard #(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.032
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:38:50: Operator FUNCREF 'mq_dom' expects 32 bits on the Function Argument, but Function Argument's VARREF 'dst_pe' generates 4 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   38 |             wire [3:0] want   = (IS_ROOT != 0) ? mq_dom(dst_pe)
+      |                                                  ^~~~~~
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:39:52: Operator FUNCREF 'mq_dom' expects 32 bits on the Function Argument, but Function Argument's VARREF 'dst_pe' generates 4 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   39 |                                                : ((mq_dom(dst_pe) == DOM) ? mq_loc(dst_pe) : 4);
+      |                                                    ^~~~~~
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:39:77: Operator FUNCREF 'mq_loc' expects 32 bits on the Function Argument, but Function Argument's VARREF 'dst_pe' generates 4 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   39 |                                                : ((mq_dom(dst_pe) == DOM) ? mq_loc(dst_pe) : 4);
+      |                                                                             ^~~~~~
+%Warning-WIDTHTRUNC: rtl/router/mq_switch.sv:38:31: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's COND generates 32 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.u_root'
+   38 |             wire [3:0] want   = (IS_ROOT != 0) ? mq_dom(dst_pe)
+      |                               ^
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:76:56: Operator ADD expects 32 bits on the RHS, but RHS's SEL generates 1 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   76 |             for (ci = 0; ci < NP; ci = ci + 1) rc = rc + req_m[co*NP + ci];
+      |                                                        ^
+%Warning-WIDTHEXPAND: rtl/router/mq_switch.sv:80:52: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 3 bits.
+                                                   : ... note: In instance 'muqarnas_noc16.u_root'
+   80 |         for (ck = 0; ck < NP; ck = ck + 1) os = os + f_cnt[ck*CW +: CW];
+      |                                                    ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:50:31: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 't_dst' generates 4 bits.
+                                                 : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+   50 |     wire       bad   = (t_dst == PE) | (t_src != PE);
+      |                               ^~
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:50:47: Operator NEQ expects 32 bits on the LHS, but LHS's VARREF 't_src' generates 4 bits.
+                                                 : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+   50 |     wire       bad   = (t_dst == PE) | (t_src != PE);
+      |                                               ^~
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:51:28: Operator FUNCREF 'mq_dom' expects 32 bits on the Function Argument, but Function Argument's VARREF 't_dst' generates 4 bits.
+                                                 : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+   51 |     wire       same_dom = (mq_dom(t_dst) == MY_DOM);
+      |                            ^~~~~~
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:52:24: Operator FUNCREF 'mq_loc' expects 32 bits on the Function Argument, but Function Argument's VARREF 't_dst' generates 4 bits.
+                                                 : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+   52 |     wire [1:0] diff  = mq_loc(t_dst) ^ MY_LOC;
+      |                        ^~~~~~
+%Warning-WIDTHTRUNC: rtl/router/mq_tile.sv:52:22: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's XOR generates 32 bits.
+                                                : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+   52 |     wire [1:0] diff  = mq_loc(t_dst) ^ MY_LOC;
+      |                      ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:104:36: Operator ADD expects 8 bits on the LHS, but LHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  104 |     assign occ = e_cnt[0*CW +: CW] + e_cnt[1*CW +: CW] + e_cnt[2*CW +: CW] + e_cnt[3*CW +: CW];
+      |                                    ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:104:36: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  104 |     assign occ = e_cnt[0*CW +: CW] + e_cnt[1*CW +: CW] + e_cnt[2*CW +: CW] + e_cnt[3*CW +: CW];
+      |                                    ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:104:56: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  104 |     assign occ = e_cnt[0*CW +: CW] + e_cnt[1*CW +: CW] + e_cnt[2*CW +: CW] + e_cnt[3*CW +: CW];
+      |                                                        ^
+%Warning-WIDTHEXPAND: rtl/router/mq_tile.sv:104:76: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 3 bits.
+                                                  : ... note: In instance 'muqarnas_noc16.g_dom[3].g_loc[3].u_tile'
+  104 |     assign occ = e_cnt[0*CW +: CW] + e_cnt[1*CW +: CW] + e_cnt[2*CW +: CW] + e_cnt[3*CW +: CW];
+      |                                                                            ^
+%Warning-WIDTHEXPAND: rtl/top/muqarnas_noc16.sv:140:29: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 1 bits.
+                                                      : ... note: In instance 'muqarnas_noc16'
+  140 |             conf_s = conf_s + t_conf[a];
+      |                             ^
+%Warning-WIDTHEXPAND: rtl/top/muqarnas_noc16.sv:141:28: Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                      : ... note: In instance 'muqarnas_noc16'
+  141 |             occ_s  = occ_s + t_occ[a*8 +: 8];
+      |                            ^
+%Warning-WIDTHEXPAND: rtl/top/muqarnas_noc16.sv:142:28: Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 1 bits.
+                                                      : ... note: In instance 'muqarnas_noc16'
+  142 |             err_n  = err_n + t_err[a];
+      |                            ^
+%Warning-WIDTHEXPAND: rtl/top/muqarnas_noc16.sv:145:29: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 4 bits.
+                                                      : ... note: In instance 'muqarnas_noc16'
+  145 |             conf_s = conf_s + sw_conf[a*4 +: 4];
+      |                             ^
+%Warning-WIDTHEXPAND: rtl/top/muqarnas_noc16.sv:146:28: Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 8 bits.
+                                                      : ... note: In instance 'muqarnas_noc16'
+  146 |             occ_s  = occ_s + sw_occ[a*8 +: 8];
+      |                            ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.160 MB sources in 9 modules, into 2.862 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 0.668 s (elab=0.071, cvt=0.511, bld=0.000); cpu 0.658 s on 1 threads; alloced 25.289 MB

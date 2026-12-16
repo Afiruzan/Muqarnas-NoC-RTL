@@ -1,0 +1,488 @@
+BEGIN Configuration File: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261128T140508Z/tree.cfg
+topology = anynet;
+routing_function = muqarnas;
+network_file = /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261128T140508Z/muqarnas_tree.anynet;
+traffic = uniform;
+use_read_write = 0;
+num_vcs = 1;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+packet_size = 1;
+injection_rate = 0.01;
+sim_type = latency;
+seed = 1;
+sample_period = 5000;
+max_samples = 10;
+warmup_periods = 1;
+routing_delay = 1;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_prepare_delay = 0;
+st_final_delay = 1;
+credit_delay = 0;
+output_delay = 0;
+vc_allocator = separable_input_first;
+sw_allocator = separable_input_first;
+alloc_iters = 1;
+
+END Configuration File: /home/user/Downloads/Muqarnas-NoC-RTL-Final/results/booksim_muqarnas_smoke_20261128T140508Z/tree.cfg
+========================Network File Parsed=================
+******************node listing**********************
+Node 0	Router 0
+Node 1	Router 1
+Node 2	Router 2
+Node 3	Router 3
+Node 4	Router 4
+Node 5	Router 5
+Node 6	Router 6
+Node 7	Router 7
+Node 8	Router 8
+Node 9	Router 9
+Node 10	Router 10
+Node 11	Router 11
+Node 12	Router 12
+Node 13	Router 13
+Node 14	Router 14
+Node 15	Router 15
+
+****************router to node listing*************
+Router 0
+	 Node 0 lat 1
+Router 1
+	 Node 1 lat 1
+Router 2
+	 Node 2 lat 1
+Router 3
+	 Node 3 lat 1
+Router 4
+	 Node 4 lat 1
+Router 5
+	 Node 5 lat 1
+Router 6
+	 Node 6 lat 1
+Router 7
+	 Node 7 lat 1
+Router 8
+	 Node 8 lat 1
+Router 9
+	 Node 9 lat 1
+Router 10
+	 Node 10 lat 1
+Router 11
+	 Node 11 lat 1
+Router 12
+	 Node 12 lat 1
+Router 13
+	 Node 13 lat 1
+Router 14
+	 Node 14 lat 1
+Router 15
+	 Node 15 lat 1
+Router 16
+Router 17
+Router 18
+Router 19
+Router 20
+
+*****************router to router listing************
+Router 0
+	 Router 16 lat 1
+Router 1
+	 Router 16 lat 1
+Router 2
+	 Router 17 lat 1
+Router 3
+	 Router 17 lat 1
+Router 4
+	 Router 16 lat 1
+Router 5
+	 Router 16 lat 1
+Router 6
+	 Router 17 lat 1
+Router 7
+	 Router 17 lat 1
+Router 8
+	 Router 18 lat 1
+Router 9
+	 Router 18 lat 1
+Router 10
+	 Router 19 lat 1
+Router 11
+	 Router 19 lat 1
+Router 12
+	 Router 18 lat 1
+Router 13
+	 Router 18 lat 1
+Router 14
+	 Router 19 lat 1
+Router 15
+	 Router 19 lat 1
+Router 16
+	 Router 0 lat 1
+	 Router 1 lat 1
+	 Router 4 lat 1
+	 Router 5 lat 1
+	 Router 20 lat 1
+Router 17
+	 Router 2 lat 1
+	 Router 3 lat 1
+	 Router 6 lat 1
+	 Router 7 lat 1
+	 Router 20 lat 1
+Router 18
+	 Router 8 lat 1
+	 Router 9 lat 1
+	 Router 12 lat 1
+	 Router 13 lat 1
+	 Router 20 lat 1
+Router 19
+	 Router 10 lat 1
+	 Router 11 lat 1
+	 Router 14 lat 1
+	 Router 15 lat 1
+	 Router 20 lat 1
+Router 20
+	 Router 16 lat 1
+	 Router 17 lat 1
+	 Router 18 lat 1
+	 Router 19 lat 1
+==========================Node to Router =====================
+router 0 radix 2
+	 connected to node 0 at outport 0 lat 1
+router 1 radix 2
+	 connected to node 1 at outport 0 lat 1
+router 2 radix 2
+	 connected to node 2 at outport 0 lat 1
+router 3 radix 2
+	 connected to node 3 at outport 0 lat 1
+router 4 radix 2
+	 connected to node 4 at outport 0 lat 1
+router 5 radix 2
+	 connected to node 5 at outport 0 lat 1
+router 6 radix 2
+	 connected to node 6 at outport 0 lat 1
+router 7 radix 2
+	 connected to node 7 at outport 0 lat 1
+router 8 radix 2
+	 connected to node 8 at outport 0 lat 1
+router 9 radix 2
+	 connected to node 9 at outport 0 lat 1
+router 10 radix 2
+	 connected to node 10 at outport 0 lat 1
+router 11 radix 2
+	 connected to node 11 at outport 0 lat 1
+router 12 radix 2
+	 connected to node 12 at outport 0 lat 1
+router 13 radix 2
+	 connected to node 13 at outport 0 lat 1
+router 14 radix 2
+	 connected to node 14 at outport 0 lat 1
+router 15 radix 2
+	 connected to node 15 at outport 0 lat 1
+router 16 radix 5
+router 17 radix 5
+router 18 radix 5
+router 19 radix 5
+router 20 radix 4
+==========================Router to Router =====================
+router 0
+	 connected to router 16 using link 0 at outport 1 lat 1
+router 1
+	 connected to router 16 using link 1 at outport 1 lat 1
+router 2
+	 connected to router 17 using link 2 at outport 1 lat 1
+router 3
+	 connected to router 17 using link 3 at outport 1 lat 1
+router 4
+	 connected to router 16 using link 4 at outport 1 lat 1
+router 5
+	 connected to router 16 using link 5 at outport 1 lat 1
+router 6
+	 connected to router 17 using link 6 at outport 1 lat 1
+router 7
+	 connected to router 17 using link 7 at outport 1 lat 1
+router 8
+	 connected to router 18 using link 8 at outport 1 lat 1
+router 9
+	 connected to router 18 using link 9 at outport 1 lat 1
+router 10
+	 connected to router 19 using link 10 at outport 1 lat 1
+router 11
+	 connected to router 19 using link 11 at outport 1 lat 1
+router 12
+	 connected to router 18 using link 12 at outport 1 lat 1
+router 13
+	 connected to router 18 using link 13 at outport 1 lat 1
+router 14
+	 connected to router 19 using link 14 at outport 1 lat 1
+router 15
+	 connected to router 19 using link 15 at outport 1 lat 1
+router 16
+	 connected to router 0 using link 16 at outport 0 lat 1
+	 connected to router 1 using link 17 at outport 1 lat 1
+	 connected to router 4 using link 18 at outport 2 lat 1
+	 connected to router 5 using link 19 at outport 3 lat 1
+	 connected to router 20 using link 20 at outport 4 lat 1
+router 17
+	 connected to router 2 using link 21 at outport 0 lat 1
+	 connected to router 3 using link 22 at outport 1 lat 1
+	 connected to router 6 using link 23 at outport 2 lat 1
+	 connected to router 7 using link 24 at outport 3 lat 1
+	 connected to router 20 using link 25 at outport 4 lat 1
+router 18
+	 connected to router 8 using link 26 at outport 0 lat 1
+	 connected to router 9 using link 27 at outport 1 lat 1
+	 connected to router 12 using link 28 at outport 2 lat 1
+	 connected to router 13 using link 29 at outport 3 lat 1
+	 connected to router 20 using link 30 at outport 4 lat 1
+router 19
+	 connected to router 10 using link 31 at outport 0 lat 1
+	 connected to router 11 using link 32 at outport 1 lat 1
+	 connected to router 14 using link 33 at outport 2 lat 1
+	 connected to router 15 using link 34 at outport 3 lat 1
+	 connected to router 20 using link 35 at outport 4 lat 1
+router 20
+	 connected to router 16 using link 36 at outport 0 lat 1
+	 connected to router 17 using link 37 at outport 1 lat 1
+	 connected to router 18 using link 38 at outport 2 lat 1
+	 connected to router 19 using link 39 at outport 3 lat 1
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+========================== Routing table  =====================
+Class 0:
+Packet latency average = 23.7271
+	minimum = 7
+	maximum = 31
+Network latency average = 23.7271
+	minimum = 7
+	maximum = 31
+Slowest packet = 21
+Flit latency average = 23.7271
+	minimum = 7
+	maximum = 31
+Slowest flit = 21
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0104125
+	minimum = 0.0074 (at node 10)
+	maximum = 0.0126 (at node 12)
+Accepted packet rate average = 0.01035
+	minimum = 0.0066 (at node 6)
+	maximum = 0.0122 (at node 9)
+Injected flit rate average = 0.0104125
+	minimum = 0.0074 (at node 10)
+	maximum = 0.0126 (at node 12)
+Accepted flit rate average= 0.01035
+	minimum = 0.0066 (at node 6)
+	maximum = 0.0122 (at node 9)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 5 (0 measured)
+latency change    = 1
+throughput change = 1
+Warmed up ...Time used is 5000 cycles
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+Class 0:
+Packet latency average = 24.1003
+	minimum = 7
+	maximum = 32
+Network latency average = 24.1003
+	minimum = 7
+	maximum = 32
+Slowest packet = 857
+Flit latency average = 24.0932
+	minimum = 7
+	maximum = 32
+Slowest flit = 857
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0098
+	minimum = 0.0074 (at node 1)
+	maximum = 0.0122 (at node 2)
+Accepted packet rate average = 0.0097875
+	minimum = 0.0058 (at node 7)
+	maximum = 0.012 (at node 2)
+Injected flit rate average = 0.0098
+	minimum = 0.0074 (at node 1)
+	maximum = 0.0122 (at node 2)
+Accepted flit rate average= 0.0097875
+	minimum = 0.0058 (at node 7)
+	maximum = 0.012 (at node 2)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 6 (6 measured)
+latency change    = 0.0154855
+throughput change = 0.0574713
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+Class 0:
+Packet latency average = 24.135
+	minimum = 7
+	maximum = 32
+Network latency average = 24.135
+	minimum = 7
+	maximum = 32
+Slowest packet = 857
+Flit latency average = 24.1313
+	minimum = 7
+	maximum = 32
+Slowest flit = 857
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.00949375
+	minimum = 0.0082 (at node 15)
+	maximum = 0.0111 (at node 9)
+Accepted packet rate average = 0.009475
+	minimum = 0.008 (at node 7)
+	maximum = 0.011 (at node 14)
+Injected flit rate average = 0.00949375
+	minimum = 0.0082 (at node 15)
+	maximum = 0.0111 (at node 9)
+Accepted flit rate average= 0.009475
+	minimum = 0.008 (at node 7)
+	maximum = 0.011 (at node 14)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 8 (8 measured)
+latency change    = 0.00143994
+throughput change = 0.0329815
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+Class 0:
+Packet latency average = 24.0172
+	minimum = 7
+	maximum = 32
+Network latency average = 24.0172
+	minimum = 7
+	maximum = 32
+Slowest packet = 857
+Flit latency average = 24.0151
+	minimum = 7
+	maximum = 32
+Slowest flit = 857
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.00969167
+	minimum = 0.0084 (at node 8)
+	maximum = 0.0112667 (at node 4)
+Accepted packet rate average = 0.0096875
+	minimum = 0.00833333 (at node 7)
+	maximum = 0.0112 (at node 13)
+Injected flit rate average = 0.00969167
+	minimum = 0.0084 (at node 8)
+	maximum = 0.0112667 (at node 4)
+Accepted flit rate average= 0.0096875
+	minimum = 0.00833333 (at node 7)
+	maximum = 0.0112 (at node 13)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 6 (6 measured)
+latency change    = 0.0049035
+throughput change = 0.0219355
+[MUQARNAS_TRACE] src=0 dst=15 router=0 outport=1 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=16 outport=4 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=20 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=19 outport=3 vc=0-0
+[MUQARNAS_TRACE] src=0 dst=15 router=15 outport=0 vc=0-0
+Class 0:
+Packet latency average = 23.9945
+	minimum = 7
+	maximum = 32
+Network latency average = 23.9945
+	minimum = 7
+	maximum = 32
+Slowest packet = 857
+Flit latency average = 23.9929
+	minimum = 7
+	maximum = 32
+Slowest flit = 857
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.00974688
+	minimum = 0.0083 (at node 0)
+	maximum = 0.01085 (at node 4)
+Accepted packet rate average = 0.00975
+	minimum = 0.0084 (at node 7)
+	maximum = 0.01055 (at node 13)
+Injected flit rate average = 0.00974688
+	minimum = 0.0083 (at node 0)
+	maximum = 0.01085 (at node 4)
+Accepted flit rate average= 0.00975
+	minimum = 0.0084 (at node 7)
+	maximum = 0.01055 (at node 13)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 4 (4 measured)
+latency change    = 0.000946
+throughput change = 0.00641026
+Draining all recorded packets ...
+Draining remaining packets ...
+Time taken is 25044 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 23.9984 (1 samples)
+	minimum = 7 (1 samples)
+	maximum = 32 (1 samples)
+Network latency average = 23.9984 (1 samples)
+	minimum = 7 (1 samples)
+	maximum = 32 (1 samples)
+Flit latency average = 23.9997 (1 samples)
+	minimum = 7 (1 samples)
+	maximum = 32 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = 0.00974688 (1 samples)
+	minimum = 0.0083 (1 samples)
+	maximum = 0.01085 (1 samples)
+Accepted packet rate average = 0.00975 (1 samples)
+	minimum = 0.0084 (1 samples)
+	maximum = 0.01055 (1 samples)
+Injected flit rate average = 0.00974688 (1 samples)
+	minimum = 0.0083 (1 samples)
+	maximum = 0.01085 (1 samples)
+Accepted flit rate average = 0.00975 (1 samples)
+	minimum = 0.0084 (1 samples)
+	maximum = 0.01055 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 4.35813 (1 samples)
+Total run time 0.149306

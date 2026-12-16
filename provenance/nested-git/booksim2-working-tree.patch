@@ -1,0 +1,132 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index ef16a94..e91c1c7 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -183,5 +183,5 @@ int main( int argc, char **argv )
+   /*configure and run the simulator
+    */
+   bool result = Simulate( config );
+-  return result ? -1 : 0;
++  return result ? 0 : 1;
+ }
+diff --git a/src/networks/anynet.cpp b/src/networks/anynet.cpp
+index 3c3925f..4ad69cc 100644
+--- a/src/networks/anynet.cpp
++++ b/src/networks/anynet.cpp
+@@ -57,6 +57,12 @@
+ #include <algorithm>
+ //this is a hack, I can't easily get the routing talbe out of the network
+ map<int, int>* global_routing_table;
++// Source-aware route map matching the Muqarnas terminal-only PE tiles.
++// [source PE][destination PE][current router] = output port.
++static vector<map<int, map<int, int> > > global_muqarnas_route_table;
++static int mq_dom_cpp(int pe) {
++  return (((pe >> 2) >> 1) << 1) + ((pe & 3) >> 1);
++}
+ 
+ AnyNet::AnyNet( const Configuration &config, const string & name )
+   :  Network( config, name ){
+@@ -209,6 +215,7 @@ void AnyNet::_BuildNet( const Configuration &config ){
+ 
+ void AnyNet::RegisterRoutingFunctions() {
+   gRoutingFunctionMap["min_anynet"] = &min_anynet;
++  gRoutingFunctionMap["muqarnas_anynet"] = &muqarnas_anynet;
+ }
+ 
+ void min_anynet( const Router *r, const Flit *f, int in_channel, 
+@@ -247,6 +254,54 @@ void AnyNet::buildRoutingTable(){
+     route(i);
+   }
+   global_routing_table = &routing_table[0];
++
++  // Match mq_tile.sv: PE tiles are terminal-only. A lateral connection is
++  // used only as a direct source-to-destination bypass, never as transit.
++  global_muqarnas_route_table.clear();
++  global_muqarnas_route_table.resize(16);
++  const int root_router = 20;
++  for (int src = 0; src < 16; ++src) {
++    const int src_dom_router = 16 + mq_dom_cpp(src);
++    for (int dst = 0; dst < 16; ++dst) {
++      map<int, int> per_router;
++      if (src == dst) {
++        map<int, pair<int,int> >::iterator self_eject = router_list[0][dst].find(dst);
++        assert(self_eject != router_list[0][dst].end());
++        per_router[dst] = self_eject->second.first;
++        global_muqarnas_route_table[src][dst] = per_router;
++        continue;
++      }
++      map<int, pair<int,int> >::iterator direct_it = router_list[1][src].find(dst);
++      if ((mq_dom_cpp(src) == mq_dom_cpp(dst)) && (direct_it != router_list[1][src].end())) {
++        per_router[src] = direct_it->second.first;
++      } else {
++        map<int, pair<int,int> >::iterator up_it = router_list[1][src].find(src_dom_router);
++        assert(up_it != router_list[1][src].end());
++        per_router[src] = up_it->second.first;
++      }
++      map<int, pair<int,int> >::iterator eject_it = router_list[0][dst].find(dst);
++      assert(eject_it != router_list[0][dst].end());
++      per_router[dst] = eject_it->second.first;
++      const int src_dom = mq_dom_cpp(src);
++      const int dst_dom_router = 16 + mq_dom_cpp(dst);
++      if (src_dom == mq_dom_cpp(dst)) {
++        map<int, pair<int,int> >::iterator local_it = router_list[1][src_dom_router].find(dst);
++        assert(local_it != router_list[1][src_dom_router].end());
++        per_router[src_dom_router] = local_it->second.first;
++      } else {
++        map<int, pair<int,int> >::iterator root_it = router_list[1][src_dom_router].find(root_router);
++        assert(root_it != router_list[1][src_dom_router].end());
++        per_router[src_dom_router] = root_it->second.first;
++        map<int, pair<int,int> >::iterator down_it = router_list[1][root_router].find(dst_dom_router);
++        assert(down_it != router_list[1][root_router].end());
++        per_router[root_router] = down_it->second.first;
++        map<int, pair<int,int> >::iterator dest_local_it = router_list[1][dst_dom_router].find(dst);
++        assert(dest_local_it != router_list[1][dst_dom_router].end());
++        per_router[dst_dom_router] = dest_local_it->second.first;
++      }
++      global_muqarnas_route_table[src][dst] = per_router;
++    }
++  }
+ }
+ 
+ 
+@@ -499,3 +554,30 @@ void AnyNet::readFile(){
+   
+ }
+ 
++
++
++// Muqarnas-specific routing for the current 4x4 / 16-PE terminal-only RTL topology.
++void muqarnas_anynet( const Router *r, const Flit *f, int in_channel,
++                      OutputSet *outputs, bool inject ) {
++  (void)in_channel;
++  int vcBegin = 0, vcEnd = gNumVCs - 1;
++  if (f->type == Flit::READ_REQUEST) { vcBegin = gReadReqBeginVC; vcEnd = gReadReqEndVC; }
++  else if (f->type == Flit::WRITE_REQUEST) { vcBegin = gWriteReqBeginVC; vcEnd = gWriteReqEndVC; }
++  else if (f->type == Flit::READ_REPLY) { vcBegin = gReadReplyBeginVC; vcEnd = gReadReplyEndVC; }
++  else if (f->type == Flit::WRITE_REPLY) { vcBegin = gWriteReplyBeginVC; vcEnd = gWriteReplyEndVC; }
++  outputs->Clear();
++  if (inject) {
++    // BookSim requests a VC range before a Router object exists.
++    outputs->AddRange(-1, vcBegin, vcEnd);
++    return;
++  }
++  assert(r != NULL);
++  assert(f->src >= 0 && f->src < 16);
++  assert(f->dest >= 0 && f->dest < 16);
++  const int rid = r->GetID();
++  map<int, map<int, int> >::iterator dst_it = global_muqarnas_route_table[f->src].find(f->dest);
++  assert(dst_it != global_muqarnas_route_table[f->src].end());
++  map<int, int>::iterator route_it = dst_it->second.find(rid);
++  assert(route_it != dst_it->second.end());
++  outputs->AddRange(route_it->second, vcBegin, vcEnd);
++}
+diff --git a/src/networks/anynet.hpp b/src/networks/anynet.hpp
+index c06a5af..4b5320e 100644
+--- a/src/networks/anynet.hpp
++++ b/src/networks/anynet.hpp
+@@ -66,4 +66,5 @@ public:
+ 
+ void min_anynet( const Router *r, const Flit *f, int in_channel, 
+ 		      OutputSet *outputs, bool inject );
++void muqarnas_anynet( const Router *r, const Flit *f, int in_channel, OutputSet *outputs, bool inject );
+ #endif

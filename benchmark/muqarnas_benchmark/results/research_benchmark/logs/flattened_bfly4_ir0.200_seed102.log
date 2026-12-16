@@ -1,0 +1,68 @@
+BEGIN Configuration File: /home/user/Downloads/muqarnas_benchmark/results/research_benchmark/configs/flattened_bfly4_ir0.200.cfg
+topology = flatfly;
+k = 4;
+n = 2;
+
+routing_function = xyyx;
+
+router = iq;
+num_vcs = 4;
+vc_buf_size = 4;
+wait_for_tail_credit = 0;
+
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_rate = 0.2;
+packet_size = 5;
+
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 10000;
+sim_count = 1;
+
+END Configuration File: /home/user/Downloads/muqarnas_benchmark/results/research_benchmark/configs/flattened_bfly4_ir0.200.cfg
+OVERRIDE Parameter: seed=102
+ Flat Bufferfly 
+ k = 4 n = 2 c = 1
+ each switch - total radix =  7
+ # of switches = 16
+ # of channels = 96
+ # of nodes ( size of network ) = 16
+Class 0:
+Packet latency average = 1663.04
+	minimum = 12
+	maximum = 3602
+Network latency average = 31.9177
+	minimum = 12
+	maximum = 146
+Slowest packet = 5
+Flit latency average = 22.8245
+	minimum = 6
+	maximum = 141
+Slowest flit = 91828
+Fragmentation average = 8.28765
+	minimum = 1
+	maximum = 40
+Injected packet rate average = 0.134738
+	minimum = 0.1324 (at node 15)
+	maximum = 0.1371 (at node 13)
+Accepted packet rate average = 0.1343
+	minimum = 0.1292 (at node 13)
+	maximum = 0.1417 (at node 5)
+Injected flit rate average = 0.673506
+	minimum = 0.6617 (at node 15)
+	maximum = 0.6853 (at node 13)
+Accepted flit rate average= 0.671869
+	minimum = 0.6465 (at node 13)
+	maximum = 0.709 (at node 5)
+Injected packet length average = 4.99865
+Accepted packet length average = 5.00275
+Total in-flight flits = 291 (0 measured)
+latency change    = 1
+throughput change = 1
+Average latency for class 0 exceeded 500 cycles. Aborting simulation.
+Too many sample periods needed to converge
+Simulation unstable, ending ...
+Total run time 0.718631

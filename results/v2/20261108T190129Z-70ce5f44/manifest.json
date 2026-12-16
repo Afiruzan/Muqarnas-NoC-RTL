@@ -1,0 +1,38 @@
+{
+  "run_id": "20261108T190129Z-70ce5f44",
+  "mode": "compile-only",
+  "config": {
+    "source_queue_depth": 128,
+    "overflow_policy": "fail",
+    "drain_limit_cycles": 5000,
+    "warmup_cycles": 100,
+    "measurement_cycles": 500,
+    "rate_per_1000": 200,
+    "seeds": [
+      1,
+      2
+    ],
+    "patterns": [
+      "uniform",
+      "transpose",
+      "hotspot"
+    ],
+    "configurations": {
+      "tree_only": 0,
+      "express": 1
+    },
+    "smoke": {
+      "source_queue_depth": 8,
+      "overflow_policy": "drop_newest",
+      "pattern": "uniform",
+      "seed": 1,
+      "rate_per_1000": 400,
+      "warmup_cycles": 5,
+      "measurement_cycles": 40,
+      "drain_limit_cycles": 2000,
+      "cfg_mode": 0,
+      "rx_stall_cycles": 8
+    }
+  },
+  "cases": []
+}

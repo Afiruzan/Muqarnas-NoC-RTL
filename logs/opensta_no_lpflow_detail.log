@@ -1,0 +1,50 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _58927_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _57655_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _58927_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.55    0.55 ^ _58927_/Q (sky130_fd_sc_hd__dfrtp_1)
+   1.33    1.88 ^ _22740_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.16    2.05 v _27596_/Y (sky130_fd_sc_hd__nand2_1)
+   0.33    2.37 v _27597_/X (sky130_fd_sc_hd__and4_1)
+   0.51    2.89 ^ _28133_/Y (sky130_fd_sc_hd__nor3_1)
+   0.15    3.04 v _28136_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.14    3.18 ^ _28137_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.05    3.24 v _28144_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.15    3.38 ^ _28145_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.05    3.44 v _28146_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.39    3.82 ^ _28147_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.12    3.94 v _28215_/Y (sky130_fd_sc_hd__nand2_1)
+   2.32    6.27 ^ _28216_/Y (sky130_fd_sc_hd__o32ai_1)
+   0.30    6.57 v _28221_/Y (sky130_fd_sc_hd__nor2_1)
+   0.29    6.86 ^ _28240_/Y (sky130_fd_sc_hd__nand2_1)
+   0.18    7.05 v _28242_/Y (sky130_fd_sc_hd__nand2_1)
+   4.03   11.08 ^ _28806_/Y (sky130_fd_sc_hd__nor4_1)
+   0.00   11.08 ^ _57655_/DE (sky130_fd_sc_hd__edfxtp_1)
+          11.08   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.20    9.80   clock uncertainty
+   0.00    9.80   clock reconvergence pessimism
+           9.80 ^ _57655_/CLK (sky130_fd_sc_hd__edfxtp_1)
+  -0.54    9.26   library setup time
+           9.26   data required time
+---------------------------------------------------------
+           9.26   data required time
+         -11.08   data arrival time
+---------------------------------------------------------
+          -1.82   slack (VIOLATED)
+
+

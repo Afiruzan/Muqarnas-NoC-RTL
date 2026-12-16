@@ -1,0 +1,9 @@
+=== variant: ORIGINAL (rtl/original)
+  N=16: walks=16384 delivered=16384 undelivered=0 max_hops=4 illegal_direct_edges=0
+  N=256: walks=136448 delivered=136448 undelivered=0 max_hops=6 illegal_direct_edges=204
+    examples: [{'N': 256, 'src_node': 17, 'next': 34, 'axial': 0, 'diag': 1}, {'N': 256, 'src_node': 18, 'next': 35, 'axial': 0, 'diag': 1}, {'N': 256, 'src_node': 25, 'next': 42, 'axial': 0, 'diag': 1}]
+  out_of_range: {'dst=16 (non-PE) -> err': True, 'cur=21 (>ROOT) -> err': True, 'mesh_mode with cur>=N -> err': True}
+=== variant: FIXED (rtl/routing)
+  N=16: walks=16384 delivered=16384 undelivered=0 max_hops=4 illegal_direct_edges=0
+  N=256: walks=136448 delivered=136448 undelivered=0 max_hops=6 illegal_direct_edges=0
+  out_of_range: {'dst=16 (non-PE) -> err': True, 'cur=21 (>ROOT) -> err': True, 'mesh_mode with cur>=N -> err': True}

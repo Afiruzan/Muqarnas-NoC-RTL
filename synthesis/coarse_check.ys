@@ -1,0 +1,14 @@
+read_verilog -sv -I rtl/common \
+  rtl/common/mq_fifo.sv \
+  rtl/common/mq_rr_arb.sv \
+  rtl/router/mq_switch.sv \
+  rtl/router/mq_tile.sv \
+  rtl/endpoint/mq_pe_endpoint.sv \
+  rtl/top/muqarnas_noc16.sv
+
+hierarchy -check -top muqarnas_noc16
+
+# Run synthesis through the coarse stage, stopping before fine mapping.
+synth -top muqarnas_noc16 -run begin:fine
+
+tee -o synthesis/coarse_stat.txt stat

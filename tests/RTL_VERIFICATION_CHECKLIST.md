@@ -1,0 +1,23 @@
+# چک‌لیست Verification RTL
+برای هر مورد وضعیت PASS/FAIL/NOT RUN و مسیر لاگ را ثبت کنید.
+- [ ] Compile موفق با نسخه ابزار ثبت‌شده
+- [ ] Reset
+- [ ] انتقال packet منفرد و مقصد صحیح
+- [ ] صحت payload
+- [ ] packetهای متوالی
+- [ ] مبدأ/مقصد غیرمجاور
+- [ ] چند مبدأ هم‌زمان
+- [ ] arbitration conflict
+- [ ] FIFO empty/full
+- [ ] backpressure و بازیابی
+- [ ] شمارنده packet loss
+- [ ] checker بسته تکراری
+- [ ] checker payload خراب
+- [ ] مقصد نامعتبر
+- [ ] PE/Routerهای مرزی
+- [ ] لینک غیرفعال/reconfiguration، اگر پیاده‌سازی شده
+- [ ] ترافیک تصادفی با seed ثبت‌شده
+- [ ] watchdog
+- [ ] exit code و لاگ نهایی
+- [ ] waveform، در صورت پشتیبانی
+- [ ] lint و synthesis، در صورت امکان

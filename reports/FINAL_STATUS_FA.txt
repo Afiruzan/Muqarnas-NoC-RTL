@@ -1,0 +1,30 @@
+Muqarnas-NoC RTL — Experimental Final Snapshot
+
+1. Functional verification
+   QUICK regression: PASS
+   Tests passed: 17/17
+   Reported cycles: 12860
+   Reported errors: 0
+
+2. Technology mapping
+   Library: SKY130 HD, typical corner
+   Mapped cell count: 38417
+   Reported cell area: 595165.8112 library area units
+
+3. Pre-layout timing analysis
+   Exploratory clock period: 10 ns
+   Reported setup slack: +1.41 ns
+   Reported hold slack: +0.24 ns
+   Constraint audit: 155 unconstrained endpoints remain
+   A cfg_reject output hold violation was also reported
+   under the assumed minimum output-delay constraint.
+
+4. Limitations
+   Full timing closure has NOT been established.
+   Final physical area has NOT been measured.
+   Power has NOT been measured.
+   Placement and extracted interconnect parasitics are absent.
+
+Status:
+   RTL regression and SKY130 mapping completed successfully.
+   Pre-layout STA is exploratory, not final signoff.

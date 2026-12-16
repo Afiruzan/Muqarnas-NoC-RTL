@@ -1,0 +1,141 @@
+===== mq_defs.svh =====
+     1	// Muqarnas-NoC (working copy) -- shared definitions. DESIGN DECISIONS (not original project spec):
+     2	//   Single-flit packet, 40 bits: [39:36] dst PE id, [35:32] src PE id, [31:16] pid, [15:0] payload.
+     3	//   pid == 0 is reserved (never used by a legal packet).
+     4	`ifndef MQ_DEFS_SVH
+     5	`define MQ_DEFS_SVH
+     6	`timescale 1ns/1ps
+     7	`define MQ_W 40
+     8	`endif
+
+===== All mq_dom / mq_loc definitions and calls =====
+rtl/common/mq_funcs.svh:3:function integer mq_dom;  input integer pe;
+rtl/common/mq_funcs.svh:4:  begin mq_dom = (((pe >> 2) >> 1) << 1) + ((pe & 3) >> 1); end
+rtl/common/mq_funcs.svh:6:function integer mq_loc;  input integer pe;
+rtl/common/mq_funcs.svh:7:  begin mq_loc = (((pe >> 2) & 1) << 1) + (pe & 1); end
+rtl/router/mq_tile.sv:43:    localparam integer MY_DOM = mq_dom(PE);
+rtl/router/mq_tile.sv:44:    localparam integer MY_LOC = mq_loc(PE);
+rtl/router/mq_tile.sv:51:    wire       same_dom = (mq_dom(t_dst) == MY_DOM);
+rtl/router/mq_tile.sv:52:    wire [1:0] diff  = mq_loc(t_dst) ^ MY_LOC;
+rtl/router/mq_switch.sv:38:            wire [3:0] want   = (IS_ROOT != 0) ? mq_dom(dst_pe)
+rtl/router/mq_switch.sv:39:                                               : ((mq_dom(dst_pe) == DOM) ? mq_loc(dst_pe) : 4);
+
+===== mq_switch module parameters =====
+`include "mq_defs.svh"
+// Buffered NxN switch used for the 4 domain switches (NP=5: ports 0..3 = tiles, 4 = uplink to root)
+// and for the root (NP=4: port d = domain d). Input-queued (FIFO per input), per-output round-robin
+// arbitration, valid/ready on every port. Route is purely destination based (tree route).
+module mq_switch #(
+    parameter integer NP      = 5,
+    parameter integer IS_ROOT = 0,
+    parameter integer DOM     = 0,
+    parameter integer DEPTH   = 4
+) (
+    input  wire                    clk,
+    input  wire                    rst_n,
+    input  wire [NP-1:0]           in_valid,
+    input  wire [NP*`MQ_W-1:0]     in_flit,
+    output wire [NP-1:0]           in_ready,
+    output wire [NP-1:0]           out_valid,
+    output wire [NP*`MQ_W-1:0]     out_flit,
+    input  wire [NP-1:0]           out_ready,
+    output wire                    ovf_any,
+    output wire                    unf_any,
+    output wire [3:0]              conflict_cnt,   // #outputs with >=2 simultaneous requesters this cycle
+    output wire [7:0]              occ             // total flits buffered
+);
+    `include "mq_funcs.svh"
+    localparam integer W  = `MQ_W;
+    localparam integer CW = $clog2(DEPTH) + 1;
+
+    wire [NP-1:0]     f_full, f_empty, f_ovf, f_unf, pop;
+    wire [NP*W-1:0]   f_head;
+    wire [NP*CW-1:0]  f_cnt;
+    wire [NP*NP-1:0]  req_m;      // index [o*NP + i]
+    wire [NP*NP-1:0]  gnt_m;
+
+    genvar gi, go;
+    generate
+        for (gi = 0; gi < NP; gi = gi + 1) begin : g_in
+            wire [3:0] dst_pe = f_head[gi*W + 36 +: 4];
+            wire [3:0] want   = (IS_ROOT != 0) ? mq_dom(dst_pe)
+                                               : ((mq_dom(dst_pe) == DOM) ? mq_loc(dst_pe) : 4);
+            mq_fifo #(.W(W), .DEPTH(DEPTH)) u_fifo (
+                .clk(clk), .rst_n(rst_n),
+                .push(in_valid[gi] & ~f_full[gi]), .din(in_flit[gi*W +: W]), .full(f_full[gi]),
+                .pop(pop[gi]), .dout(f_head[gi*W +: W]), .empty(f_empty[gi]),
+                .count(f_cnt[gi*CW +: CW]), .ovf(f_ovf[gi]), .unf(f_unf[gi]));
+            assign in_ready[gi] = ~f_full[gi];
+
+===== mq_tile module parameters =====
+`include "mq_defs.svh"
+// PE/router tile. TERMINAL-ONLY: it injects packets (from its PE) and ejects packets (to its PE); it never
+// forwards transit traffic. A locally injected packet leaves on the tree uplink or, if the destination is in the
+// same domain AND the corresponding configurable link is enabled, on ONE lateral link directly to the destination
+// tile (single-hop express rule). Lateral index k: 0 = H (loc^1), 1 = V (loc^2), 2 = D (loc^3).
+module mq_tile #(
+    parameter integer PE    = 0,
+    parameter integer DEPTH = 4
+) (
+    input  wire                  clk,
+    input  wire                  rst_n,
+    // PE side
+    input  wire                  tx_valid,
+    input  wire [`MQ_W-1:0]      tx_flit,
+    output wire                  tx_ready,
+    output wire                  rx_valid,
+    output wire [`MQ_W-1:0]      rx_flit,
+    input  wire                  rx_ready,
+    // tree uplink / downlink
+    output wire                  up_out_valid,
+    output wire [`MQ_W-1:0]      up_out_flit,
+    input  wire                  up_out_ready,
+    input  wire                  up_in_valid,
+    input  wire [`MQ_W-1:0]      up_in_flit,
+    output wire                  up_in_ready,
+    // lateral links
+    output wire [2:0]            lat_out_valid,
+    output wire [3*`MQ_W-1:0]    lat_out_flit,
+    input  wire [2:0]            lat_out_ready,
+    input  wire [2:0]            lat_in_valid,
+    input  wire [3*`MQ_W-1:0]    lat_in_flit,
+    output wire [2:0]            lat_in_ready,
+    input  wire [2:0]            link_en,
+    // status
+    output wire                  err_pulse,       // illegal injected packet (self-send or wrong src) dropped
+    output wire                  ovf_any,
+    output wire                  unf_any,
+    output wire                  eject_conflict,
+    output wire [7:0]            occ
+);
+    `include "mq_funcs.svh"
+    localparam integer W      = `MQ_W;
+    localparam integer MY_DOM = mq_dom(PE);
+    localparam integer MY_LOC = mq_loc(PE);
+    localparam integer CW     = $clog2(DEPTH) + 1;
+
+    // ---------------- injection ----------------
+    wire [3:0] t_dst = tx_flit[39:36];
+
+===== Top-level counter declarations =====
+25:    output wire [7:0]                conflict_cycle,
+26:    output wire [15:0]               occ_total,
+64:    wire [15:0]      t_err, t_ovf, t_unf, t_conf;
+65:    wire [16*8-1:0]  t_occ;
+67:    wire [15:0]      sw_conf;
+68:    wire [31:0]      sw_occ;
+70:    wire [3:0]       root_conf;
+71:    wire [7:0]       root_occ;
+93:                    .err_pulse(t_err[PE]), .ovf_any(t_ovf[PE]), .unf_any(t_unf[PE]),
+94:                    .eject_conflict(t_conf[PE]), .occ(t_occ[PE*8 +: 8]));
+114:                .ovf_any(sw_ovf[d]), .unf_any(sw_unf[d]), .conflict_cnt(sw_conf[d*4 +: 4]), .occ(sw_occ[d*8 +: 8]));
+129:        .ovf_any(root_ovf), .unf_any(root_unf), .conflict_cnt(root_conf), .occ(root_occ));
+136:        conf_s = {4'd0, root_conf};
+137:        occ_s  = {8'd0, root_occ};
+140:            conf_s = conf_s + t_conf[a];
+141:            occ_s  = occ_s + t_occ[a*8 +: 8];
+142:            err_n  = err_n + t_err[a];
+145:            conf_s = conf_s + sw_conf[a*4 +: 4];
+146:            occ_s  = occ_s + sw_occ[a*8 +: 8];
+149:    assign conflict_cycle = conf_s;
+150:    assign occ_total      = occ_s;

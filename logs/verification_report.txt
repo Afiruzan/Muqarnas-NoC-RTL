@@ -1,0 +1,40 @@
+==============================================
+Muqarnas-NoC RTL Verification Report
+==============================================
+Date: 2026-10-26T00:17:40+03:30
+Mode: QUICK
+Simulator: Icarus Verilog
+
+===== Compile Warnings and Errors =====
+rtl/common/mq_fifo.sv:4: warning: timescale for mq_fifo inherited from another file.
+rtl/common/mq_rr_arb.sv:3: warning: timescale for mq_rr_arb inherited from another file.
+rtl/router/mq_switch.sv:5: warning: timescale for mq_switch inherited from another file.
+rtl/router/mq_tile.sv:6: warning: timescale for mq_tile inherited from another file.
+rtl/endpoint/mq_pe_endpoint.sv:4: warning: timescale for mq_pe_endpoint inherited from another file.
+rtl/top/muqarnas_noc16.sv:8: warning: timescale for muqarnas_noc16 inherited from another file.
+tb/mq_hs_checker.sv:4: warning: timescale for mq_hs_checker inherited from another file.
+build/tb_muqarnas_noc16_progress.sv:6: warning: timescale for tb_muqarnas_noc16 inherited from another file.
+
+===== Test Results =====
+TEST 1 reset_and_startup: PASS
+TEST 2 single_packet_inter_domain: PASS
+TEST 3 adjacent_tree_vs_express: PASS
+TEST 4 diagonal_tree_vs_express: PASS
+TEST 5 all_pairs_tree_only: PASS
+TEST 6 all_pairs_all_links: PASS
+TEST 7 stream_200_in_order: PASS
+TEST 8 simultaneous_transpose: PASS
+TEST 9 hotspot_contention_15_to_1: PASS
+TEST 10 backpressure_fifo_full_recovery: PASS
+TEST 11 random_rx_stall_resume: PASS
+TEST 12 invalid_config_rejected: PASS
+TEST 13 reconfig_under_traffic: PASS
+TEST 14 illegal_packets_dropped_and_counted: PASS
+TEST 15 reset_during_traffic: PASS
+TEST 16 checker_self_test_negative: PASS
+TEST 17 pattern_sweep: PASS
+TB_SUMMARY tests_passed=17 tests_failed=0 total_errors=0 cycles=12860
+TB_RESULT: PASS
+
+===== Final Verification Status =====
+PASS

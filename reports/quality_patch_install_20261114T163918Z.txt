@@ -1,0 +1,7 @@
+patch_version=1.0
+installed_at_utc=20261114T163918Z
+runner_backup=/home/user/Downloads/Muqarnas-NoC-RTL-Final/scripts/run_openloop_v2.py.pre_failure_logging.20261114T163918Z.bak
+runner_sha256=05dadc161e527bb0ba7ac9a32451efee23a6f171f1546663089b5dfd855ba83d
+quality_script_sha256=1f90ca3c7fd2e50004ee6e187533a3b928c72f58494eb897660feff94097e867
+rtl_modified=NO
+old_results_modified=NO
