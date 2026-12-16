@@ -1,0 +1,21 @@
+{
+  "title": "Muqarnas-NoC-RTL: Research RTL, Verification, Simulation, and Provenance",
+  "upload_type": "software",
+  "description": "Research RTL, verification, simulation, and provenance artifacts for the Muqarnas Network-on-Chip project. The active complete buffered RTL implementation is a 16-PE network. The repository also contains routing-decision RTL, testbenches, experiment scripts, model-only results, benchmark harnesses, and historical provenance. When using this software or its results, identify the exact Git commit or release, simulator, configuration, traffic pattern, seed, and measurement window. Python model-only results are not RTL measurements; stock BookSim2 topology baselines are not yet a matched direct comparison against Muqarnas RTL; generic Yosys synthesis does not establish physical PPA.",
+  "creators": [
+    {
+      "name": "Arash Firuzan"
+    }
+  ],
+  "keywords": [
+    "Network-on-Chip",
+    "NoC",
+    "RTL",
+    "Computer Architecture",
+    "CNN Accelerators",
+    "Hardware Design",
+    "Reproducible Research"
+  ],
+  "access_right": "open",
+  "license": "Apache-2.0"
+}
