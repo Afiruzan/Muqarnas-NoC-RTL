@@ -53,9 +53,7 @@
   <rect x="285" y="382" width="240" height="58" rx="13" class="switch"/>
   <text x="405" y="406" text-anchor="middle" class="switchText">DOMAIN SWITCH A</text>
   <text x="405" y="424" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
-  <path class="tree" d="M405 440 V478 H260 V520 M405 478 H550 V520"/>
-  <path class="tree" d="M260 478 V630 M550 478 V630"/>
-  <path class="tree" d="M260 478 H550"/>
+  <path class="tree" d="M345 440 C345 470 260 480 260 520 M465 440 C465 470 550 480 550 520 M315 440 C315 510 260 555 260 630 M495 440 C495 510 550 555 550 630"/>
   <rect x="180" y="520" width="160" height="72" rx="15" class="pe"/>
   <rect x="470" y="520" width="160" height="72" rx="15" class="pe"/>
   <rect x="180" y="630" width="160" height="72" rx="15" class="pe"/>
@@ -80,9 +78,7 @@
   <rect x="1075" y="382" width="240" height="58" rx="13" class="switch"/>
   <text x="1195" y="406" text-anchor="middle" class="switchText">DOMAIN SWITCH B</text>
   <text x="1195" y="424" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
-  <path class="tree" d="M1195 440 V478 H1050 V520 M1195 478 H1340 V520"/>
-  <path class="tree" d="M1050 478 V630 M1340 478 V630"/>
-  <path class="tree" d="M1050 478 H1340"/>
+  <path class="tree" d="M1135 440 C1135 470 1050 480 1050 520 M1255 440 C1255 470 1340 480 1340 520 M1105 440 C1105 510 1050 555 1050 630 M1285 440 C1285 510 1340 555 1340 630"/>
   <rect x="970" y="520" width="160" height="72" rx="15" class="pe"/>
   <rect x="1260" y="520" width="160" height="72" rx="15" class="pe"/>
   <rect x="970" y="630" width="160" height="72" rx="15" class="pe"/>
@@ -101,9 +97,7 @@
   <rect x="285" y="862" width="240" height="58" rx="13" class="switch"/>
   <text x="405" y="886" text-anchor="middle" class="switchText">DOMAIN SWITCH C</text>
   <text x="405" y="904" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
-  <path class="tree" d="M405 920 V958 H260 V1000 M405 958 H550 V1000"/>
-  <path class="tree" d="M260 958 V1110 M550 958 V1110"/>
-  <path class="tree" d="M260 958 H550"/>
+  <path class="tree" d="M345 920 C345 950 260 960 260 1000 M465 920 C465 950 550 960 550 1000 M315 920 C315 990 260 1035 260 1110 M495 920 C495 990 550 1035 550 1110"/>
   <rect x="180" y="1000" width="160" height="72" rx="15" class="pe"/>
   <rect x="470" y="1000" width="160" height="72" rx="15" class="pe"/>
   <rect x="180" y="1110" width="160" height="72" rx="15" class="pe"/>
@@ -122,9 +116,7 @@
   <rect x="1075" y="862" width="240" height="58" rx="13" class="switch"/>
   <text x="1195" y="886" text-anchor="middle" class="switchText">DOMAIN SWITCH D</text>
   <text x="1195" y="904" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
-  <path class="tree" d="M1195 920 V958 H1050 V1000 M1195 958 H1340 V1000"/>
-  <path class="tree" d="M1050 958 V1110 M1340 958 V1110"/>
-  <path class="tree" d="M1050 958 H1340"/>
+  <path class="tree" d="M1135 920 C1135 950 1050 960 1050 1000 M1255 920 C1255 950 1340 960 1340 1000 M1105 920 C1105 990 1050 1035 1050 1110 M1285 920 C1285 990 1340 1035 1340 1110"/>
   <rect x="970" y="1000" width="160" height="72" rx="15" class="pe"/>
   <rect x="1260" y="1000" width="160" height="72" rx="15" class="pe"/>
   <rect x="970" y="1110" width="160" height="72" rx="15" class="pe"/>
