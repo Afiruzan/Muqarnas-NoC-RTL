@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="t d">
+<title id="t">Muqarnas-NoC RTL microarchitecture: tile, switch, buffering and arbitration</title>
+<desc id="d">Detailed RTL block diagram showing tile injection path with destination-based local-link selection or tree uplink, four independent ejection FIFOs and round-robin arbitration; switch input FIFOs, destination route decode, request matrix, per-output round-robin arbiters and output multiplexers; and safe configuration commit control.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf3f9"/></linearGradient>
+ <linearGradient id="navy" x2="0" y2="1"><stop stop-color="#254f7c"/><stop offset="1" stop-color="#173552"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#d6e7fa"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#f1faf4"/><stop offset="1" stop-color="#dcefe3"/></linearGradient>
+ <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#fff7e9"/><stop offset="1" stop-color="#f9e8c9"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#17324d" flood-opacity=".12"/></filter>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#42627f"/></marker>
+ <marker id="arrg" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#39805a"/></marker>
+ <style>
+ .title{font:700 34px 'Inter','Segoe UI',Arial;fill:#17324d}.subtitle{font:400 17px 'Inter','Segoe UI',Arial;fill:#536b83}
+ .panel{fill:#fff;stroke:#cbd9e7;stroke-width:2}.pt{font:700 22px 'Inter','Segoe UI',Arial;fill:#1e4268}
+ .box{fill:url(#blue);stroke:#7fa5cf;stroke-width:2}.green{fill:url(#green);stroke:#7cab8b;stroke-width:2}.amber{fill:url(#amber);stroke:#d6a354;stroke-width:2}
+ .dark{fill:url(#navy);stroke:#102c49;stroke-width:2}.white{font:700 17px 'Inter','Segoe UI',Arial;fill:white}
+ .label{font:700 15px 'Inter','Segoe UI',Arial;fill:#244563}.body{font:500 13px 'Inter','Segoe UI',Arial;fill:#425d75}.tiny{font:500 11px 'Inter','Segoe UI',Arial;fill:#5d7489}
+ .wire{fill:none;stroke:#42627f;stroke-width:3;marker-end:url(#arr)}.wireg{fill:none;stroke:#39805a;stroke-width:3;marker-end:url(#arrg)}
+ .dashed{fill:none;stroke:#d08b34;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arr)}
+ .chip{fill:#f4f7fb;stroke:#d5e0eb;stroke-width:1.5}
+ </style>
+</defs>
+<rect width="1800" height="1320" fill="url(#bg)"/>
+<text x="900" y="52" text-anchor="middle" class="title">Muqarnas-NoC RTL Microarchitecture</text>
+<text x="900" y="82" text-anchor="middle" class="subtitle">Injection, buffering, destination routing, round-robin arbitration and safe run-time reconfiguration</text>
+
+<!-- TILE panel -->
+<rect x="35" y="115" width="850" height="840" rx="22" class="panel" filter="url(#sh)"/>
+<text x="70" y="157" class="pt">A. PE / Router Tile (mq_tile)</text>
+<text x="70" y="183" class="body">Terminal-only tile • packet injection and ejection • no transit forwarding</text>
+
+<!-- Injection lane -->
+<rect x="70" y="215" width="165" height="76" rx="13" class="green"/>
+<text x="152" y="245" text-anchor="middle" class="label">PE TX</text><text x="152" y="267" text-anchor="middle" class="body">tx_valid / tx_flit</text>
+<rect x="280" y="215" width="205" height="76" rx="13" class="box"/>
+<text x="382" y="244" text-anchor="middle" class="label">Header checks</text><text x="382" y="266" text-anchor="middle" class="body">src, dst, self-send</text>
+<rect x="530" y="205" width="300" height="96" rx="13" class="amber"/>
+<text x="680" y="235" text-anchor="middle" class="label">Destination / link selector</text>
+<text x="680" y="258" text-anchor="middle" class="body">same domain? loc XOR; link_en[2:0]</text>
+<text x="680" y="279" text-anchor="middle" class="tiny">one selected egress: tree or H / V / D</text>
+<path d="M235 253 H280" class="wire"/><path d="M485 253 H530" class="wire"/>
+<rect x="80" y="330" width="215" height="72" rx="12" class="chip"/>
+<text x="187" y="358" text-anchor="middle" class="label">Tree uplink</text><text x="187" y="380" text-anchor="middle" class="body">up_out_valid / ready</text>
+<rect x="330" y="330" width="215" height="72" rx="12" class="chip"/>
+<text x="437" y="358" text-anchor="middle" class="label">Lateral H / V / D</text><text x="437" y="380" text-anchor="middle" class="body">lat_out_valid[2:0]</text>
+<path d="M680 301 V315 H187 V330" class="wire"/><path d="M680 315 H437 V330" class="dashed"/>
+<text x="570" y="350" class="tiny">selected only when enabled</text>
+<rect x="600" y="330" width="230" height="72" rx="12" class="green"/>
+<text x="715" y="358" text-anchor="middle" class="label">PE TX handshake</text><text x="715" y="380" text-anchor="middle" class="body">tx_ready = bad OR selected ready</text>
+
+<!-- Ejection -->
+<path d="M70 455 H850" stroke="#dbe5ef" stroke-width="2"/>
+<text x="70" y="490" class="label">Ejection datapath (four independent input channels)</text>
+<rect x="70" y="525" width="150" height="62" rx="11" class="chip"/>
+<text x="145" y="550" text-anchor="middle" class="label">Tree input</text><text x="145" y="570" text-anchor="middle" class="tiny">up_in_valid/flit</text>
+<rect x="70" y="610" width="150" height="62" rx="11" class="chip"/>
+<text x="145" y="635" text-anchor="middle" class="label">Lateral H</text><text x="145" y="655" text-anchor="middle" class="tiny">lat_in[0]</text>
+<rect x="70" y="695" width="150" height="62" rx="11" class="chip"/>
+<text x="145" y="720" text-anchor="middle" class="label">Lateral V</text><text x="145" y="740" text-anchor="middle" class="tiny">lat_in[1]</text>
+<rect x="70" y="780" width="150" height="62" rx="11" class="chip"/>
+<text x="145" y="805" text-anchor="middle" class="label">Lateral D</text><text x="145" y="825" text-anchor="middle" class="tiny">lat_in[2]</text>
+<g>
+ <rect x="280" y="525" width="190" height="62" rx="11" class="box"/><text x="375" y="550" text-anchor="middle" class="label">FIFO 0</text><text x="375" y="570" text-anchor="middle" class="tiny">FWFT • DEPTH=4*</text>
+ <rect x="280" y="610" width="190" height="62" rx="11" class="box"/><text x="375" y="635" text-anchor="middle" class="label">FIFO 1</text><text x="375" y="655" text-anchor="middle" class="tiny">FWFT • DEPTH=4*</text>
+ <rect x="280" y="695" width="190" height="62" rx="11" class="box"/><text x="375" y="720" text-anchor="middle" class="label">FIFO 2</text><text x="375" y="740" text-anchor="middle" class="tiny">FWFT • DEPTH=4*</text>
+ <rect x="280" y="780" width="190" height="62" rx="11" class="box"/><text x="375" y="805" text-anchor="middle" class="label">FIFO 3</text><text x="375" y="825" text-anchor="middle" class="tiny">FWFT • DEPTH=4*</text>
+</g>
+<path d="M220 556 H280 M220 641 H280 M220 726 H280 M220 811 H280" class="wire"/>
+<rect x="535" y="625" width="190" height="115" rx="14" class="amber"/>
+<text x="630" y="662" text-anchor="middle" class="label">4-way RR arbiter</text>
+<text x="630" y="686" text-anchor="middle" class="body">one grant at a time</text>
+<text x="630" y="708" text-anchor="middle" class="tiny">advance = rx_ready</text>
+<path d="M470 556 H505 V650 H535 M470 641 H535 M470 726 H535 M470 811 H505 V715 H535" class="wire"/>
+<rect x="765" y="645" width="95" height="76" rx="12" class="green"/>
+<text x="812" y="675" text-anchor="middle" class="label">PE RX</text><text x="812" y="697" text-anchor="middle" class="tiny">valid / ready</text>
+<path d="M725 682 H765" class="wireg"/>
+<text x="70" y="890" class="tiny">Overflow / underflow and ejection-conflict status are monitored and aggregated by the top-level module.</text>
+<text x="70" y="914" class="tiny">* DEPTH is a parameter (default 4), not hard-wired to four in the module interface.</text>
+
+<!-- SWITCH panel -->
+<rect x="915" y="115" width="850" height="840" rx="22" class="panel" filter="url(#sh)"/>
+<text x="950" y="157" class="pt">B. Buffered NxN Switch (mq_switch)</text>
+<text x="950" y="183" class="body">Domain switch: NP=5 • Root switch: NP=4 • one FIFO per input port</text>
+<text x="950" y="226" class="label">Input ports</text>
+<g>
+ <rect x="950" y="250" width="120" height="62" rx="10" class="chip"/><text x="1010" y="276" text-anchor="middle" class="label">Input 0</text><text x="1010" y="296" text-anchor="middle" class="tiny">valid / flit</text>
+ <rect x="950" y="330" width="120" height="62" rx="10" class="chip"/><text x="1010" y="356" text-anchor="middle" class="label">Input 1</text><text x="1010" y="376" text-anchor="middle" class="tiny">valid / flit</text>
+ <rect x="950" y="410" width="120" height="62" rx="10" class="chip"/><text x="1010" y="436" text-anchor="middle" class="label">Input 2</text><text x="1010" y="456" text-anchor="middle" class="tiny">valid / flit</text>
+ <rect x="950" y="490" width="120" height="62" rx="10" class="chip"/><text x="1010" y="516" text-anchor="middle" class="label">Input 3</text><text x="1010" y="536" text-anchor="middle" class="tiny">valid / flit</text>
+ <rect x="950" y="570" width="120" height="62" rx="10" class="chip"/><text x="1010" y="596" text-anchor="middle" class="label">Input 4*</text><text x="1010" y="616" text-anchor="middle" class="tiny">domain uplink</text>
+</g>
+<g>
+ <rect x="1110" y="250" width="150" height="62" rx="10" class="box"/><text x="1185" y="276" text-anchor="middle" class="label">FIFO 0</text><text x="1185" y="296" text-anchor="middle" class="tiny">input queue</text>
+ <rect x="1110" y="330" width="150" height="62" rx="10" class="box"/><text x="1185" y="356" text-anchor="middle" class="label">FIFO 1</text><text x="1185" y="376" text-anchor="middle" class="tiny">input queue</text>
+ <rect x="1110" y="410" width="150" height="62" rx="10" class="box"/><text x="1185" y="436" text-anchor="middle" class="label">FIFO 2</text><text x="1185" y="456" text-anchor="middle" class="tiny">input queue</text>
+ <rect x="1110" y="490" width="150" height="62" rx="10" class="box"/><text x="1185" y="516" text-anchor="middle" class="label">FIFO 3</text><text x="1185" y="536" text-anchor="middle" class="tiny">input queue</text>
+ <rect x="1110" y="570" width="150" height="62" rx="10" class="box"/><text x="1185" y="596" text-anchor="middle" class="label">FIFO 4*</text><text x="1185" y="616" text-anchor="middle" class="tiny">only NP=5</text>
+</g>
+<g><path d="M1070 281 H1110 M1070 361 H1110 M1070 441 H1110 M1070 521 H1110 M1070 601 H1110" class="wire"/></g>
+<rect x="1300" y="315" width="195" height="240" rx="14" class="amber"/>
+<text x="1397" y="350" text-anchor="middle" class="label">Route decode</text>
+<text x="1397" y="380" text-anchor="middle" class="body">read destination PE</text>
+<text x="1397" y="405" text-anchor="middle" class="body">decode domain / local</text>
+<path d="M1260 281 H1280 V360 H1300 M1260 361 H1300 M1260 441 H1300 M1260 521 H1300 M1260 601 H1280 V510 H1300" class="wire"/>
+<rect x="1530" y="315" width="195" height="240" rx="14" class="box"/>
+<text x="1627" y="350" text-anchor="middle" class="label">Request matrix</text>
+<text x="1627" y="380" text-anchor="middle" class="body">input i requests</text>
+<text x="1627" y="403" text-anchor="middle" class="body">the selected output o</text>
+<text x="1627" y="445" text-anchor="middle" class="tiny">req[o*NP+i]</text>
+<path d="M1495 435 H1530" class="wire"/>
+<path d="M1627 555 V600" class="wire"/>
+<rect x="1480" y="600" width="245" height="150" rx="14" class="amber"/>
+<text x="1602" y="638" text-anchor="middle" class="label">Per-output RR arbiters</text>
+<text x="1602" y="665" text-anchor="middle" class="body">one arbiter per output</text>
+<text x="1602" y="688" text-anchor="middle" class="tiny">N-way • grant lock on stall</text>
+<text x="1602" y="712" text-anchor="middle" class="tiny">advance = output ready</text>
+<rect x="1265" y="790" width="460" height="90" rx="14" class="green"/>
+<text x="1495" y="825" text-anchor="middle" class="label">Output muxes + valid / ready ports</text>
+<text x="1495" y="850" text-anchor="middle" class="body">one selected flit per output • handshake-controlled FIFO pop</text>
+<path d="M1602 750 V790" class="wireg"/>
+<path d="M1185 632 V835 H1265" class="wire"/>
+<text x="950" y="920" class="tiny">* Port 4 exists on each 5-port domain switch (uplink); the 4-port root has no port 4.</text>
+
+<!-- Configuration panel -->
+<rect x="35" y="985" width="1730" height="275" rx="22" class="panel" filter="url(#sh)"/>
+<text x="70" y="1030" class="pt">C. Run-time configuration and network status (muqarnas_noc16)</text>
+<rect x="75" y="1070" width="260" height="115" rx="13" class="box"/>
+<text x="205" y="1105" text-anchor="middle" class="label">cfg_in[23:0], cfg_we</text>
+<text x="205" y="1133" text-anchor="middle" class="body">six link bits per domain</text>
+<text x="205" y="1157" text-anchor="middle" class="tiny">H, H, V, V, diagonal, diagonal</text>
+<rect x="395" y="1070" width="285" height="115" rx="13" class="amber"/>
+<text x="537" y="1105" text-anchor="middle" class="label">Legality validation</text>
+<text x="537" y="1133" text-anchor="middle" class="body">reject both diagonals in a domain</text>
+<text x="537" y="1157" text-anchor="middle" class="tiny">cfg_reject on illegal request</text>
+<rect x="740" y="1070" width="330" height="115" rx="13" class="green"/>
+<text x="905" y="1105" text-anchor="middle" class="label">Pending / safe commit</text>
+<text x="905" y="1133" text-anchor="middle" class="body">wait until no tx_valid && !tx_ready</text>
+<text x="905" y="1157" text-anchor="middle" class="tiny">then update cfg_active</text>
+<path d="M335 1127 H395 M680 1127 H740" class="wire"/>
+<rect x="1130" y="1070" width="260" height="115" rx="13" class="chip"/>
+<text x="1260" y="1105" text-anchor="middle" class="label">Status aggregation</text>
+<text x="1260" y="1133" text-anchor="middle" class="body">errors • occupancy • conflicts</text>
+<text x="1260" y="1157" text-anchor="middle" class="tiny">overflow / underflow • noc_empty</text>
+<rect x="1450" y="1070" width="260" height="115" rx="13" class="dark"/>
+<text x="1580" y="1105" text-anchor="middle" class="white">Observable outputs</text>
+<text x="1580" y="1133" text-anchor="middle" class="white" style="font-size:13px">cfg_active • err_cnt</text>
+<text x="1580" y="1157" text-anchor="middle" class="white" style="font-size:13px">occ_total • conflict_cycle</text>
+<path d="M1390 1127 H1450" class="wire"/>
+<text x="900" y="1230" text-anchor="middle" class="tiny">Source-grounded schematic • RTL hierarchy and handshake behavior, not a physical floorplan or synthesized netlist</text>
+</svg>
