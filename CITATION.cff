@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below and identify the exact Git commit or release used."
+title: "Muqarnas-NoC-RTL"
+type: software
+authors:
+  - family-names: Firuzan
+    given-names: Arash
+license: Apache-2.0
+repository-code: "https://github.com/Afiruzan/Muqarnas-NoC-RTL"
+abstract: >-
+  Research RTL, verification, simulation, and provenance artifacts for the
+  Muqarnas Network-on-Chip project. Cite the exact version, commit, simulator,
+  configuration, and experiment artifacts used in any reported results.
+keywords:
+  - Network-on-Chip
+  - NoC
+  - RTL
+  - CNN accelerators
+  - computer architecture
