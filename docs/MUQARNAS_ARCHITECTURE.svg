@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" role="img" aria-labelledby="title desc">
+<title id="title">Muqarnas-NoC 16-PE hierarchical reconfigurable network architecture</title>
+<desc id="desc">A 16 processing-element network arranged as four four-PE domains. One root switch connects to four regional domain switches. Each regional switch connects to four terminal PE tiles. Six optional single-hop local links are shown in each domain.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#edf3fa"/></linearGradient>
+  <linearGradient id="rootFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244b78"/><stop offset="1" stop-color="#163454"/></linearGradient>
+  <linearGradient id="switchFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0ff"/><stop offset="1" stop-color="#d2e3f8"/></linearGradient>
+  <linearGradient id="peFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf4ef"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#17324d" flood-opacity=".12"/></filter>
+  <style>
+    .h1{font:700 38px 'Inter','Segoe UI',Arial,sans-serif;fill:#17324d;letter-spacing:.2px}
+    .sub{font:400 18px 'Inter','Segoe UI',Arial,sans-serif;fill:#536b83}
+    .rootText{font:700 21px 'Inter','Segoe UI',Arial,sans-serif;fill:#fff}
+    .rootSub{font:500 13px 'Inter','Segoe UI',Arial,sans-serif;fill:#dce9f7}
+    .domainTitle{font:700 20px 'Inter','Segoe UI',Arial,sans-serif;fill:#1e4268}
+    .switchText{font:700 15px 'Inter','Segoe UI',Arial,sans-serif;fill:#204568}
+    .switchSub{font:500 11px 'Inter','Segoe UI',Arial,sans-serif;fill:#54718d}
+    .peText{font:700 16px 'Inter','Segoe UI',Arial,sans-serif;fill:#214d3a}
+    .peSub{font:500 10px 'Inter','Segoe UI',Arial,sans-serif;fill:#5e7b6c}
+    .small{font:500 13px 'Inter','Segoe UI',Arial,sans-serif;fill:#52697e}
+    .tiny{font:500 11px 'Inter','Segoe UI',Arial,sans-serif;fill:#60778c}
+    .tree{fill:none;stroke:#244b78;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .local{fill:none;stroke:#d18a35;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round;opacity:.92}
+    .domainBox{fill:#fff;stroke:#c8d8e8;stroke-width:2}
+    .pe{fill:url(#peFill);stroke:#79a98b;stroke-width:2}
+    .switch{fill:url(#switchFill);stroke:#7fa5cf;stroke-width:2}
+    .root{fill:url(#rootFill);stroke:#102c49;stroke-width:2}
+  </style>
+</defs>
+<rect width="1600" height="1320" fill="url(#bg)"/>
+<text x="800" y="62" text-anchor="middle" class="h1">Muqarnas-NoC: 16-PE Hierarchical Reconfigurable NoC</text>
+<text x="800" y="94" text-anchor="middle" class="sub">RTL-grounded architecture • four 2×2 domains • permanent tree backbone + configurable intra-domain links</text>
+
+<!-- Root-to-domain backbone -->
+<path class="tree" d="M800 205 V245 H405 V322"/>
+<path class="tree" d="M800 245 H1195 V322"/>
+<path class="tree" d="M800 245 V745 H405 V802"/>
+<path class="tree" d="M800 745 H1195 V802"/>
+
+<!-- Root switch -->
+<g filter="url(#shadow)">
+  <rect x="650" y="125" width="300" height="82" rx="18" class="root"/>
+  <text x="800" y="160" text-anchor="middle" class="rootText">ROOT SWITCH</text>
+  <text x="800" y="184" text-anchor="middle" class="rootSub">4 ports • one uplink per domain</text>
+</g>
+<text x="815" y="235" class="tiny">4 permanent root–domain links</text>
+
+<!-- Domain A -->
+<g>
+  <rect x="70" y="322" width="670" height="410" rx="22" class="domainBox" filter="url(#shadow)"/>
+  <text x="100" y="360" class="domainTitle">DOMAIN A</text>
+  <rect x="285" y="382" width="240" height="58" rx="13" class="switch"/>
+  <text x="405" y="406" text-anchor="middle" class="switchText">DOMAIN SWITCH A</text>
+  <text x="405" y="424" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
+  <path class="tree" d="M405 440 V478 H260 V520 M405 478 H550 V520"/>
+  <path class="tree" d="M260 478 V630 M550 478 V630"/>
+  <path class="tree" d="M260 478 H550"/>
+  <rect x="180" y="520" width="160" height="72" rx="15" class="pe"/>
+  <rect x="470" y="520" width="160" height="72" rx="15" class="pe"/>
+  <rect x="180" y="630" width="160" height="72" rx="15" class="pe"/>
+  <rect x="470" y="630" width="160" height="72" rx="15" class="pe"/>
+  <text x="260" y="550" text-anchor="middle" class="peText">PE A0</text><text x="260" y="570" text-anchor="middle" class="peSub">loc 0</text>
+  <text x="550" y="550" text-anchor="middle" class="peText">PE A1</text><text x="550" y="570" text-anchor="middle" class="peSub">loc 1</text>
+  <text x="260" y="660" text-anchor="middle" class="peText">PE A2</text><text x="260" y="680" text-anchor="middle" class="peSub">loc 2</text>
+  <text x="550" y="660" text-anchor="middle" class="peText">PE A3</text><text x="550" y="680" text-anchor="middle" class="peSub">loc 3</text>
+  <!-- six optional local pair links -->
+  <path class="local" d="M340 556 H470"/>
+  <path class="local" d="M340 666 H470"/>
+  <path class="local" d="M260 592 V630"/>
+  <path class="local" d="M550 592 V630"/>
+  <path class="local" d="M340 580 L470 645"/>
+  <path class="local" d="M340 645 L470 580"/>
+</g>
+
+<!-- Domain B -->
+<g>
+  <rect x="860" y="322" width="670" height="410" rx="22" class="domainBox" filter="url(#shadow)"/>
+  <text x="890" y="360" class="domainTitle">DOMAIN B</text>
+  <rect x="1075" y="382" width="240" height="58" rx="13" class="switch"/>
+  <text x="1195" y="406" text-anchor="middle" class="switchText">DOMAIN SWITCH B</text>
+  <text x="1195" y="424" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
+  <path class="tree" d="M1195 440 V478 H1050 V520 M1195 478 H1340 V520"/>
+  <path class="tree" d="M1050 478 V630 M1340 478 V630"/>
+  <path class="tree" d="M1050 478 H1340"/>
+  <rect x="970" y="520" width="160" height="72" rx="15" class="pe"/>
+  <rect x="1260" y="520" width="160" height="72" rx="15" class="pe"/>
+  <rect x="970" y="630" width="160" height="72" rx="15" class="pe"/>
+  <rect x="1260" y="630" width="160" height="72" rx="15" class="pe"/>
+  <text x="1050" y="550" text-anchor="middle" class="peText">PE B0</text><text x="1050" y="570" text-anchor="middle" class="peSub">loc 0</text>
+  <text x="1340" y="550" text-anchor="middle" class="peText">PE B1</text><text x="1340" y="570" text-anchor="middle" class="peSub">loc 1</text>
+  <text x="1050" y="660" text-anchor="middle" class="peText">PE B2</text><text x="1050" y="680" text-anchor="middle" class="peSub">loc 2</text>
+  <text x="1340" y="660" text-anchor="middle" class="peText">PE B3</text><text x="1340" y="680" text-anchor="middle" class="peSub">loc 3</text>
+  <path class="local" d="M1130 556 H1260 M1130 666 H1260 M1050 592 V630 M1340 592 V630 M1130 580 L1260 645 M1130 645 L1260 580"/>
+</g>
+
+<!-- Domain C -->
+<g>
+  <rect x="70" y="802" width="670" height="410" rx="22" class="domainBox" filter="url(#shadow)"/>
+  <text x="100" y="840" class="domainTitle">DOMAIN C</text>
+  <rect x="285" y="862" width="240" height="58" rx="13" class="switch"/>
+  <text x="405" y="886" text-anchor="middle" class="switchText">DOMAIN SWITCH C</text>
+  <text x="405" y="904" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
+  <path class="tree" d="M405 920 V958 H260 V1000 M405 958 H550 V1000"/>
+  <path class="tree" d="M260 958 V1110 M550 958 V1110"/>
+  <path class="tree" d="M260 958 H550"/>
+  <rect x="180" y="1000" width="160" height="72" rx="15" class="pe"/>
+  <rect x="470" y="1000" width="160" height="72" rx="15" class="pe"/>
+  <rect x="180" y="1110" width="160" height="72" rx="15" class="pe"/>
+  <rect x="470" y="1110" width="160" height="72" rx="15" class="pe"/>
+  <text x="260" y="1030" text-anchor="middle" class="peText">PE C0</text><text x="260" y="1050" text-anchor="middle" class="peSub">loc 0</text>
+  <text x="550" y="1030" text-anchor="middle" class="peText">PE C1</text><text x="550" y="1050" text-anchor="middle" class="peSub">loc 1</text>
+  <text x="260" y="1140" text-anchor="middle" class="peText">PE C2</text><text x="260" y="1160" text-anchor="middle" class="peSub">loc 2</text>
+  <text x="550" y="1140" text-anchor="middle" class="peText">PE C3</text><text x="550" y="1160" text-anchor="middle" class="peSub">loc 3</text>
+  <path class="local" d="M340 1036 H470 M340 1146 H470 M260 1072 V1110 M550 1072 V1110 M340 1060 L470 1125 M340 1125 L470 1060"/>
+</g>
+
+<!-- Domain D -->
+<g>
+  <rect x="860" y="802" width="670" height="410" rx="22" class="domainBox" filter="url(#shadow)"/>
+  <text x="890" y="840" class="domainTitle">DOMAIN D</text>
+  <rect x="1075" y="862" width="240" height="58" rx="13" class="switch"/>
+  <text x="1195" y="886" text-anchor="middle" class="switchText">DOMAIN SWITCH D</text>
+  <text x="1195" y="904" text-anchor="middle" class="switchSub">5 ports • 4 PE ports + root uplink</text>
+  <path class="tree" d="M1195 920 V958 H1050 V1000 M1195 958 H1340 V1000"/>
+  <path class="tree" d="M1050 958 V1110 M1340 958 V1110"/>
+  <path class="tree" d="M1050 958 H1340"/>
+  <rect x="970" y="1000" width="160" height="72" rx="15" class="pe"/>
+  <rect x="1260" y="1000" width="160" height="72" rx="15" class="pe"/>
+  <rect x="970" y="1110" width="160" height="72" rx="15" class="pe"/>
+  <rect x="1260" y="1110" width="160" height="72" rx="15" class="pe"/>
+  <text x="1050" y="1030" text-anchor="middle" class="peText">PE D0</text><text x="1050" y="1050" text-anchor="middle" class="peSub">loc 0</text>
+  <text x="1340" y="1030" text-anchor="middle" class="peText">PE D1</text><text x="1340" y="1050" text-anchor="middle" class="peSub">loc 1</text>
+  <text x="1050" y="1140" text-anchor="middle" class="peText">PE D2</text><text x="1050" y="1160" text-anchor="middle" class="peSub">loc 2</text>
+  <text x="1340" y="1140" text-anchor="middle" class="peText">PE D3</text><text x="1340" y="1160" text-anchor="middle" class="peSub">loc 3</text>
+  <path class="local" d="M1130 1036 H1260 M1130 1146 H1260 M1050 1072 V1110 M1340 1072 V1110 M1130 1060 L1260 1125 M1130 1125 L1260 1060"/>
+</g>
+
+<!-- Legend and implementation notes -->
+<rect x="70" y="1230" width="1460" height="66" rx="14" fill="#ffffff" stroke="#cfdae6" stroke-width="1.5"/>
+<path d="M105 1260 H190" class="tree"/><text x="205" y="1265" class="small">Permanent tree backbone (20 bidirectional links)</text>
+<path d="M610 1260 H695" class="local"/><text x="710" y="1265" class="small">Optional local pair links (6 candidates/domain)</text>
+<text x="1100" y="1253" class="tiny">Configuration: 24 bits total</text>
+<text x="1100" y="1272" class="tiny">Two diagonal alternatives cannot both be enabled per domain.</text>
+<text x="800" y="1312" text-anchor="middle" class="tiny">Source: rtl/top/muqarnas_noc16.sv • rtl/router/mq_switch.sv • rtl/router/mq_tile.sv | Schematic, not to scale</text>
+</svg>
