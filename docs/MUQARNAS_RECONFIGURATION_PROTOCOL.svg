@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+<title id="title">Muqarnas-NoC run-time reconfiguration protocol</title>
+<desc id="desc">RTL-grounded flow diagram for configuration request validation, staging, pending state, stall-safe commit, active configuration and rejection behavior.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf3f9"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#edf5ff"/><stop offset="1" stop-color="#d9e9fa"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#f1faf4"/><stop offset="1" stop-color="#dcefe3"/></linearGradient>
+ <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#fff8eb"/><stop offset="1" stop-color="#f8e8c9"/></linearGradient>
+ <linearGradient id="navy" x2="0" y2="1"><stop stop-color="#254f7c"/><stop offset="1" stop-color="#173552"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#17324d" flood-opacity=".12"/></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#42627f"/></marker>
+ <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#39805a"/></marker>
+ <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#b45a52"/></marker>
+ <style>
+ .h{font:700 34px 'Inter','Segoe UI',Arial;fill:#17324d}.sub{font:400 17px 'Inter','Segoe UI',Arial;fill:#536b83}
+ .panel{fill:#fff;stroke:#cbd9e7;stroke-width:2}.section{font:700 22px 'Inter','Segoe UI',Arial;fill:#1e4268}
+ .label{font:700 17px 'Inter','Segoe UI',Arial;fill:#244563}.body{font:500 14px 'Inter','Segoe UI',Arial;fill:#425d75}.small{font:500 12px 'Inter','Segoe UI',Arial;fill:#5d7489}
+ .blue{fill:url(#blue);stroke:#7fa5cf;stroke-width:2}.green{fill:url(#green);stroke:#7cab8b;stroke-width:2}.amber{fill:url(#amber);stroke:#d6a354;stroke-width:2}.dark{fill:url(#navy);stroke:#102c49;stroke-width:2}
+ .white{font:700 17px 'Inter','Segoe UI',Arial;fill:white}.wire{fill:none;stroke:#42627f;stroke-width:3;marker-end:url(#arrow)}.wg{fill:none;stroke:#39805a;stroke-width:3;marker-end:url(#greenArrow)}.wr{fill:none;stroke:#b45a52;stroke-width:3;marker-end:url(#redArrow)}
+ .dash{fill:none;stroke:#8298ad;stroke-width:2;stroke-dasharray:7 6}
+ </style>
+</defs>
+<rect width="1800" height="1180" fill="url(#bg)"/>
+<text x="900" y="52" text-anchor="middle" class="h">Muqarnas-NoC Run-time Reconfiguration Protocol</text>
+<text x="900" y="82" text-anchor="middle" class="sub">Staged configuration update with legality checking and stall-safe activation</text>
+
+<rect x="45" y="115" width="1710" height="665" rx="22" class="panel" filter="url(#shadow)"/>
+<text x="80" y="157" class="section">A. Control flow implemented in muqarnas_noc16.sv</text>
+
+<!-- Inputs -->
+<rect x="95" y="220" width="250" height="120" rx="14" class="blue"/>
+<text x="220" y="255" text-anchor="middle" class="label">Configuration request</text>
+<text x="220" y="284" text-anchor="middle" class="body">cfg_we = 1</text>
+<text x="220" y="308" text-anchor="middle" class="body">cfg_in[23:0]</text>
+<path d="M345 280 H435" class="wire"/>
+
+<!-- validation diamond -->
+<polygon points="565,195 690,280 565,365 440,280" class="amber"/>
+<text x="565" y="266" text-anchor="middle" class="label">Legal?</text>
+<text x="565" y="290" text-anchor="middle" class="body">for each domain</text>
+<text x="565" y="312" text-anchor="middle" class="small">diag[0] &amp; diag[1] == 0</text>
+
+<!-- reject -->
+<path d="M565 365 V435 H440" class="wr"/>
+<text x="575" y="407" class="small" fill="#a14c45">No</text>
+<rect x="180" y="400" width="260" height="92" rx="13" class="amber"/>
+<text x="310" y="436" text-anchor="middle" class="label">Reject this request</text>
+<text x="310" y="463" text-anchor="middle" class="body">cfg_reject = 1</text>
+
+<!-- valid -->
+<path d="M690 280 H800" class="wg"/>
+<text x="725" y="264" class="small" fill="#39805a">Yes</text>
+<rect x="800" y="220" width="260" height="120" rx="14" class="green"/>
+<text x="930" y="255" text-anchor="middle" class="label">Stage new value</text>
+<text x="930" y="284" text-anchor="middle" class="body">cfg_next &lt;= cfg_in</text>
+<text x="930" y="308" text-anchor="middle" class="body">cfg_pend &lt;= 1</text>
+<path d="M1060 280 H1150" class="wire"/>
+
+<!-- pending -->
+<rect x="1150" y="220" width="245" height="120" rx="14" class="blue"/>
+<text x="1272" y="255" text-anchor="middle" class="label">Pending update</text>
+<text x="1272" y="284" text-anchor="middle" class="body">cfg_pending = 1</text>
+<text x="1272" y="308" text-anchor="middle" class="small">active config unchanged</text>
+<path d="M1395 280 H1460" class="wire"/>
+
+<!-- decision -->
+<polygon points="1575,195 1695,280 1575,365 1455,280" class="amber"/>
+<text x="1575" y="260" text-anchor="middle" class="label">Any tile</text>
+<text x="1575" y="284" text-anchor="middle" class="label">stalled?</text>
+<text x="1575" y="308" text-anchor="middle" class="small">tx_valid &amp; ~tx_ready</text>
+
+<!-- wait -->
+<path d="M1575 365 V465 H1420" class="wire"/>
+<text x="1590" y="412" class="small">Yes</text>
+<rect x="1170" y="420" width="250" height="92" rx="13" class="amber"/>
+<text x="1295" y="456" text-anchor="middle" class="label">Wait / retain pending</text>
+<text x="1295" y="482" text-anchor="middle" class="body">cfg_reg not changed</text>
+<path d="M1170 466 H1125 V365 H1272 V340" class="dash"/>
+<text x="1090" y="450" class="small">re-check each cycle</text>
+
+<!-- commit -->
+<path d="M1695 280 H1720 V585 H1570" class="wg"/>
+<text x="1710" y="400" class="small">No</text>
+<rect x="1300" y="550" width="270" height="105" rx="14" class="green"/>
+<text x="1435" y="590" text-anchor="middle" class="label">Commit atomically</text>
+<text x="1435" y="617" text-anchor="middle" class="body">cfg_reg &lt;= cfg_next</text>
+<text x="1435" y="639" text-anchor="middle" class="small">cfg_pend &lt;= 0</text>
+<path d="M1300 603 H1110" class="wg"/>
+<rect x="830" y="550" width="280" height="105" rx="14" class="dark"/>
+<text x="970" y="590" text-anchor="middle" class="white">New active topology</text>
+<text x="970" y="618" text-anchor="middle" class="white" style="font-size:14px">cfg_active = cfg_reg</text>
+<text x="970" y="640" text-anchor="middle" class="white" style="font-size:12px">tile link_en updated</text>
+
+<!-- reset -->
+<rect x="100" y="550" width="300" height="105" rx="14" class="blue"/>
+<text x="250" y="590" text-anchor="middle" class="label">Reset (rst_n = 0)</text>
+<text x="250" y="618" text-anchor="middle" class="body">cfg_reg = 0 • cfg_next = 0</text>
+<text x="250" y="640" text-anchor="middle" class="small">cfg_pend = 0</text>
+<path d="M400 603 H830" class="dash"/>
+<text x="615" y="590" text-anchor="middle" class="small">initial tree-only configuration</text>
+
+<text x="900" y="730" text-anchor="middle" class="small">RTL priority: a legal cfg_we stages/replaces cfg_next; otherwise a pending update may commit when no tile is stalled.</text>
+
+<!-- config layout panel -->
+<rect x="45" y="815" width="1710" height="300" rx="22" class="panel" filter="url(#shadow)"/>
+<text x="80" y="858" class="section">B. Configuration word organization</text>
+<text x="80" y="888" class="body">24-bit active word = four independent 6-bit domain fields. Each bit enables one candidate single-hop local link.</text>
+<g>
+ <rect x="95" y="925" width="380" height="120" rx="13" class="blue"/>
+ <text x="285" y="958" text-anchor="middle" class="label">Domain A • cfg[5:0]</text>
+ <text x="285" y="988" text-anchor="middle" class="body">H01  H23  V02  V13  D03  D12</text>
+ <text x="285" y="1018" text-anchor="middle" class="small">bits 0 … 5</text>
+ <rect x="505" y="925" width="380" height="120" rx="13" class="blue"/>
+ <text x="695" y="958" text-anchor="middle" class="label">Domain B • cfg[11:6]</text>
+ <text x="695" y="988" text-anchor="middle" class="body">H01  H23  V02  V13  D03  D12</text>
+ <text x="695" y="1018" text-anchor="middle" class="small">bits 6 … 11</text>
+ <rect x="915" y="925" width="380" height="120" rx="13" class="blue"/>
+ <text x="1105" y="958" text-anchor="middle" class="label">Domain C • cfg[17:12]</text>
+ <text x="1105" y="988" text-anchor="middle" class="body">H01  H23  V02  V13  D03  D12</text>
+ <text x="1105" y="1018" text-anchor="middle" class="small">bits 12 … 17</text>
+ <rect x="1325" y="925" width="380" height="120" rx="13" class="blue"/>
+ <text x="1515" y="958" text-anchor="middle" class="label">Domain D • cfg[23:18]</text>
+ <text x="1515" y="988" text-anchor="middle" class="body">H01  H23  V02  V13  D03  D12</text>
+ <text x="1515" y="1018" text-anchor="middle" class="small">bits 18 … 23</text>
+</g>
+<text x="900" y="1080" text-anchor="middle" class="small">H01: loc0↔loc1 • H23: loc2↔loc3 • V02: loc0↔loc2 • V13: loc1↔loc3 • D03: loc0↔loc3 • D12: loc1↔loc2</text>
+<text x="900" y="1100" text-anchor="middle" class="small">The two diagonal alternatives (D03 and D12) cannot both be enabled within the same domain.</text>
+</svg>
